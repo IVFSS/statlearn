@@ -1,0 +1,12 @@
+{
+  "builds": [
+    {
+      "src": "package.json",
+      "use": "npm",
+      "config": {
+        "buildCommand": "node scripts/vercel-build.js",
+        "installCommand": "npm install"
+      }
+    }
+  ]
+}
