@@ -1,0 +1,710 @@
+COMP1016 Mathematical Methods for
+Business Computing
+PROBABILITY DISTRIBUTION
+
+BY DR. WILSON YU
+2024-25 2ND SEMESTER
+
+Types of Statistics
+Statistics
+The branch of mathematics that transforms data into useful information for decision makers.
+
+Descriptive Statistics
+Collecting, summarizing, and describing data
+
+Inferential Statistics
+Drawing conclusions and/or making decisions concerning a population based only on sample data
+
+L01 ­ OVERVIEW AND INTRODUCTION
+
+COMP1016's focus
+
+COMP1016
+
+2
+
+Descriptive Statistics Collect data
+ e.g., Survey
+Present data
+ e.g., Tables and graphs
+Characterize data
+ e.g., Sample mean =  Xi
+n
+L01 ­ OVERVIEW AND INTRODUCTION
+
+COMP1016
+
+3
+
+Inferential Statistics
+
+Estimation  e.g., Estimate the population mean
+weight using the sample mean weight
+Hypothesis testing  e.g., Test the claim that the
+population mean weight is 120 pounds
+
+Drawing conclusions about a large group of individuals based on a subset of the large group.
+
+L01 ­ OVERVIEW AND INTRODUCTION
+
+COMP1016
+
+4
+
+Types of Data
+Data
+
+Categorical
+
+Numerical
+
+Examples:
+ Marital Status  Political Party  Eye Color
+(Defined categories)
+
+Discrete
+
+Continuous
+
+Examples:
+ Number of Children  Defects per hour
+(Counted items)
+
+Examples:
+ Weight  Voltage
+(Measured characteristics)
+
+Data Type is important ­ Descriptive Statistics
+Data
+
+Categorical
+
+Numerical
+
+Examples:
+ Marital Status  Political Party  Eye Color
+(Defined categories)
+
+Discrete
+
+Continuous
+
+Examples:
+ Number of Children  Defects per hour
+(Counted items)
+
+Examples:
+ Weight  Voltage
+(Measured characteristics)
+
+Data Type is important ­ Descriptive Statistics
+Data
+
+Categorical
+
+Numerical
+
+Examples:
+ Marital Status  Political Party  Eye Color
+(Defined categories)
+
+Discrete
+
+Continuous
+
+Examples:
+ Number of Children  Defects per hour
+(Counted items)
+
+Examples:
+ Weight  Voltage
+(Measured characteristics)
+
+Data Type is Important in Inferential Statistics
+Z-test? T-test? Chi-square Test? ANOVA? F-test?
+Why use Z-test? Should we use ANOVA or F-test in a two sample test?
+
+Data Type is Important in Inferential Statistics
+
+Z-test? T-test? Chi-square Test? ANOVA? F-test?
+Continuous
+
+Test of Means Test of Variance
+
+One sample (if unknown popul.
+s.d.)
+One sample (if known popul. s.d.)
+Two independent samples (equal
+variance)
+Two paired samples
+
+Categorical
+
+Test for Independence
+Goodness of Fit
+
+Three or more independent
+samples
+
+Lecture 1 Outline
+· Section 1: Random Variables · Section 2: Mean and Standard Deviation of a
+Random Variable · Section 3: Binominal Distributions · Section 4: Geometric Distributions · Section 5: Normal Distributions
+· Textbook: Chapter 7, Introduction to Statistics and Data Analysis
+
+Section 1
+
+Random Variables
+
+Random Variables (1 of 2)
+DEFINITIONS
+Random variable: A numerical variable whose value depends on the outcome of a chance experiment. A random variable associates a numerical value with each outcome of a chance experiment.
+Discrete random variable: A random variable is discrete if its set of possible values is a collection of isolated points along the number line.
+Continuous random variable: A random variable is continuous if its set of possible values includes an entire interval on the number line.
+
+Random Variables (2 of 2)
+Two different types of random variables.
+In practice, a discrete random variable (x, y, ...) is usually the result of counting (for example, the number of items purchased, the number of gas pumps in use, or the number of broken eggs in a carton). A continuous random variable is one whose value is typically obtained by measurement (temperature in a freezer, weight of a pineapple, amount of time spent in a store, etc.).
+
+Example ­ Energy Efficient Refrigerators (1 of 5)
+Suppose that each of four randomly selected customers purchasing a refrigerator at a large appliance store chooses either an energy efficient model (E) or one from a less expensive group of models (G).
+Suppose that these customers make their choices independently of one another and that 40% of all customers select an energy efficient model. This implies P(E) = 0.4 and P(G) = 0.6.
+14
+
+Example ­ Energy Efficient Refrigerators (2 of 5)
+One possible outcome is EGGE, where the first and fourth customers select E and the other two choose G. Because the customers make their choices independently, the multiplication rule for independent events implies that
+P(EGGE) = P(1st chooses E and 2nd chooses G and 3rd chooses G and 4th chooses E)
+= P(E)P(G)P(G)P(E) = (0.4)(0.6)(0.6)(0.4) = 0.0576
+15
+
+Example ­ Energy Efficient Refrigerators (3 of 5)
+
+x = the number of energy efficient refrigerators purchased by the four customers
+
+Table displays the 16 possible outcomes, the probability of each outcome, and the value of the random variable x that is associated with each outcome.
+
+Outcome GGGG EGGG GEGG GGEG GGGE EEGG EGEG EGGE
+
+Probability 0.1296 0.0864 0.0864 0.0864 0.0864 0.0576 0.0576 0.0576
+
+x Value 0 1 1 1 1 2 2 2
+
+Outcome GEEG GEGE GGEE GEEE EGEE EEGE EEEG EEEE
+
+Probability 0.0576 0.0576 0.0576 0.0384 0.0384 0.0384 0.0384 0.0256
+
+x Value 2 2 2 3 3 3 3 4
+
+Outcomes and Probabilities for Energy Efficient Refrigerators
+16
+
+Example ­ Energy Efficient Refrigerators (4 of 5)
+The only outcome for which x = 0 is GGGG, so P(0) = P(x = 0) = P(GGGG) = 0.1296 P(1) = P(x = 1) = P(EGGG or GEGG or GGEG or GGGE)
+= P(EGGG) + P(GEGG) + P(GGEG) + P(GGGE) = 4(0.0864) = 0.3456 Similarly, p(2) = P(EEGG) + ... + P(GGEE) = 6(0.0576) = 0.3456 p(3) = 4(0.0384) = 0.1536 p(4) = 0.0256
+17
+
+Example ­ Energy Efficient Refrigerators (5 of 5)
+For example, the probability that at least two of the four customers choose energy efficient models is
+P(x  2) = P(x = 2 or x = 3 or x = 4) = p(2) + p(3) + p(4) = 0.5248
+This means that, in the long run, a group of four refrigerator purchasers will include at least two who select energy efficient models 52.48% of the time.
+18
+
+Example ­ Discrete Probability Distribution
+
+The probability distribution of x is summarized in the following table:
+
+x Value 0
+
+1
+
+2
+
+3
+
+4
+
+p(x) = Probability of Value 0.1296 0.3456 0.3456 0.1536 0.0256
+
+Two key properties in a probability plot:
+1. Sum of all p(x) = 1 2. Any p(x) >= 0
+19
+
+Probability Distributions for Continuous Random Variables
+20
+
+In the case of a continuous distribution
+
+Probability histogram
+
+0 Probability histogram
+
+P(x=2), the area of the bar
+
+02
+
+P(0<x<2), the area under
+
+the bar
+
+21
+
+Probability Distributions for Continuous Random Variables
+A probability distribution for a continuous random variable x is specified by a curve called a density curve. The function that defines this curve is denoted by f(x) and it is called the density function.
+For example, we want to find out the probability that the height of a mouse is less than 0.5m.
+
+The probability = the area under the bounded density curve
+The probability that x falls in any particular interval is equal to the area under the density curve and above the interval.
+Many probability calculations are the following three types:
+1. a < x < b, the event that the random variable x assumes a value between two given numbers, a and b
+2. P(x < a), the event that the random variable x assumes a value less than a given number a
+3. P(x > b), the event that the random variable x assumes a value greater than a given number b
+
+Case a
+
+Case b
+
+Case c
+
+Section 2
+
+Mean and Standard Deviation of a Random Variable
+
+Mean and Standard Deviation of a Random Variable
+The mean value of a random variable x, denoted by x, describes where the probability distribution of x is centered.
+The standard deviation of a random variable x, denoted by x, describes variability in the probability distribution. When the value of x is small, observed values of x will tend to be close to the mean value (little variability). When the value of x is large, there will be more variability in observed x values.
+25
+
+Discrete Random Variable
+26
+
+Example ­ Exam Attempts
+Suppose that students taking an online course must take an exam and they are allowed to retake the exam up to three additional times. Hence, the maximum is 4 times. x = the number of times the selected student took the exam
+Suppose the probability distribution of x is as follows: x 1234
+p(x) 0.10 0.20 0.30 0.40
+Then x has the mean value.
+27
+
+Example ­ Exam Attempts
+= (1)p(1) + (2)p(2) + (3)p(3) + (4)p(4) = (1)(0.10) + (2)(0.20) + (3)(0.30) + (4)(0.40) = 0.10 + 0.40 + 0.90 + 1.60 = 3.00 This means that for students in the online course, the mean number of times the exam is taken is 3. The mean = expected value E(x) = weighted average of the value according to the discrete distribution
+28
+
+Mean Value of a Discrete Random Variable (1 of 1)
+DEFINITION Mean value of a discrete random variable: The mean value of a discrete random variable x, denoted by x, is calculated by first multiplying each possible x value by the probability of observing that value and then adding the resulting quantities:
+The term expected value is sometimes used in place of mean value, and E(x) is another way to denote x.
+29
+
+Standard Deviation of a Discrete Random Variable (2 of 3)
+DEFINITION Variance of a discrete random variable: The variance of a discrete random variable x, denoted by is calculated by
+1. subtracting the mean from each possible x value to obtain the deviations 2. squaring each deviation 3. multiplying each squared deviation by the probability of the corresponding x value
+30
+
+Standard Deviation of a Discrete Random Variable (3 of 3)
+DEFINITION 4. adding these quantities
+Standard deviation of a discrete random variable: The standard deviation of a discrete random variable x, denoted by x, is the square root of the variance.
+Standard deviation value x of a discrete distribution = weighted average of
+the variance in each outcome.
+31
+
+Example ­ Glass Panels (the first supplier)
+
+For x = number of flaws in a glass panel (i.e. monitor screen) from the first supplier,
+
+x0
+
+1
+
+2
+
+3
+
+4
+
+p(x) 0.4 0.3 0.2 0.1 0
+
+= (1)(0.4) + (0)(0.3) + (1)(0.2) + (4)(0.1) = 1.0 The mean (expected value) of x is 1. The standard deviation of x is then
+32
+
+Example ­ Glass Panels (the second supplier)
+
+For y = the number of flaws in a glass panel from the second supplier, the mean of y is 1 (same as the first supplier).
+
+y0
+
+1
+
+2
+
+3
+
+4
+
+p(y) 0.2 0.6 0.2 0
+
+0
+
+Then
+The fact that x is greater than y confirms the impression about the variability in x and y conveyed by the probability distributions shown in the next slide.
+33
+
+Example ­ Glass Panels Comparison
+
+First supplier
+
+Second supplier
+
+Probability distribution for the number of flaws in a glass panel in Example: (a) Supplier 1; (b) Supplier 2.
+34
+
+Mean and Standard Deviation When x Is Continuous
+35
+
+Example ­ Body Mass Index
+
+Body mass index (BMI) is a continuous variable calculated from height and weight
+x = BMI based on self-reported height and weight and
+y = BMI based on measured height and weight
+
+They have the following means and standard deviations:
+
+x = 24.2 x = 2.6
+
+y = 24.5 y = 3.9
+
+Reference "Concordance of Self-Report and Measured Height and Weight of College Students"
+(Journal of Nutrition Education and Behavior [2015]:
+36
+
+Example ­ Body Mass Index Interpretation
+This suggests that if you were to observe self-reported and measured BMI for a large number of these college students, you would not see much difference in the means of the observations for these variables.
+But because the standard deviation of y = measured BMI is larger than the standard deviation of x = self-reported BMI, there would be more variability in the values of the measured BMI than the BMI that was based on self-reported height and weight.
+
+Mean=24.2
+
+Mean=24.5
+
+Self-reported BMI
+
+measured BMI
+
+37
+
+Various forms of Probability Distributions
+
+https://medium.com/swlh/understanding-probability-distribution-b5c041f5d564
+
+38
+
+Various forms of Probability Distributions
+
+Uniform, Binomial, Geometric and Normal Distribution to be discussed
+
+To be discussed in Statistical Inference section
+39
+
+Section 3
+
+Binomial and Geometric Distributions
+
+Geometric Distribution
+Question: What is Geometric Distribution?
+
+Review of High School Maths
+Geometric Series (r = 0.5)
+0.60 0.50 0.40 0.30 0.20 0.10 0.00
+1 2 3 4 5 6 7 8 9 10
+Question: What is the sum of 1/2, 1/4, 1/8, 1/16, +...+ infinity?
+
+Geometric Distributions (1 of 2)
+Suppose an experiment consists of a sequence of trials with the following conditions: 1. The trials are independent. 2. Each trial can result in one of two possible outcomes, success and
+failure. 3. The probability of success is the same for all trials.
+A geometric random variable is defined as x = number of trials until the first success is observed (including the success trial)
+The probability distribution of x is called the geometric probability distribution.
+43
+
+Geometric Distributions (2 of 2)
+The formula for the geometric probability distribution. Geometric Probability Distribution If x is a geometric random variable with probability of success = p for each trial, then
+
+Say p (ratio) = 0.5
+Apply the formula, you can obtain the value of nth term, such that: P(1) = 0.5 P(2) = 0.5*0.5 = 0.25
+
+Geometric Series (p = 0.5)
+0.60
+
+0.50
+
+0.40
+
+0.30
+
+0.20
+
+0.10
+
+0.00 1 2 3 4 5 6 7 8 9 10
+
+44
+
+Example ­ Jumper Cables (1 of 2)
+Your car has a dead battery. You need helps from other students with a jumper cable. Suppose that, p = 0.4, because 40% of the students who drive to campus carry jumper cables. The probability distribution of
+x = number of students who must be stopped before finding a student with jumper cables
+is
+The probability distribution can now be used to calculate various probabilities.
+45
+
+Example ­ Jumper Cables (2 of 2)
+For example, the probability that the first student stopped has jumper cables (that is, x = 1) is
+The probability that three or fewer students must be stopped is P(x  3) = p(1) + p(2) + p(3)
+= 0.4 + 0.24 + 0.144 = 0.784
+46
+
+Binomial Distributions
+
+Binomial Distributions
+The binomial distribution arises when the chance experiment of interest is a binomial experiment (like tossing a coin, male or female) ­ only 2 possible outcomes. Properties of a Binomial Experiment A binomial experiment consists of a sequence of trials with the following conditions: 1. There are a fixed number of trials. 2. Each trial can result in one of only two possible outcomes, labeled
+success (S) and failure (F). 3. Outcomes of different trials are independent. 4. The probability that a trial results in a success is the same for each trial.
+48
+
+Binomial Distributions
+The Binomial Distribution is the probability distribution (x) that x = number of successes observed when a binomial experiment is performed Notation:
+n = number of independent trials in a binomial experiment p = probability of success for each trial Then P(x) = P(x successes among n trials)
+
+Formula will be provided in the exam. You need to learn how to
+
+compute using your own calculator.
+
+49
+
+Binomial Distributions
+
+The expressions
+
+are sometimes used in place of
+
+Both are read as "n choose x" and represent the
+
+number of ways of choosing x items from a set of n.
+
+Using this notation, the binomial probability function can also be written as
+
+or
+
+50
+
+Example ­ Computer Sales (1 of 4)
+Suppose that 60% of all computers sold at an electronics store are laptops and 40% are desktop models. The type of computer purchased by each of the next 12 customers will be noted. Define a random variable x as
+x = number of computers among these 12 that are laptops
+Because x counts the number of laptops, we use S to denote the sale of a laptop. Then x is a binomial random variable with n = 12 and p = P(S) = 0.60.
+51
+
+Example ­ Computer Sales (2 of 4)
+The probability distribution of x is given by The probability that exactly four computers are laptops is
+52
+
+Example ­ Computer Sales (3 of 4)
+If group after group of 12 purchases is examined, the long-run percentage of those with exactly four laptops will be 4.2%. The probability that between four and seven (inclusive) are laptops is
+P(4  x  7) = P(x = 4 or x = 5 or x = 6 or x = 7) Since these outcomes are mutually exclusive, this is equal to
+53
+
+Example ­ Computer Sales (4 of 4)
+Notice that P(4 < x < 7) = P(x = 5 or x = 6) = p(5) + p(6) = 0.278
+so the probability depends on whether < or  appears in the inequality. (This is typical of discrete random variables.)
+54
+
+Section 4 Normal Distributions
+
+Normal Distributions (1 of 2)
+Normal distributions are continuous probability distributions that are bell-shaped and symmetric, as shown in figure.
+A normal distribution.
+Normal distributions are sometimes referred to as normal curves. There are many different normal distributions, and they are distinguished from one another by their mean  and standard deviation .
+56
+
+Normal Distributions (2 of 2)
+DEFINITIONS Standard normal distribution: The normal distribution with
+ = 0 and  = 1 The corresponding density curve is called the standard normal curve. The letter z is used to represent a variable whose distribution is described by the standard normal curve. The term z curve is often used in place of standard normal curve.
+57
+
+The Standard Normal Distribution
+58
+
+The Standard Normal Distribution (1 of 3)
+The standard normal or z curve is shown in figure.
+A standard normal (z) curve.
+It is centered at  = 0, and the standard deviation,  = 1, is a measure of the extent to which it spreads out about its mean.
+59
+
+The Standard Normal Distribution (2 of 3)
+Using the Table of Standard Normal Curve Areas (A separated sheet called z-table.pdf in Moodle) For any number z* between -3.89 and 3.89 and rounded to two decimal places, The table gives: (area under z curve to the left of z*) = P(z < z*) = P(z  z*) where the letter z is used to represent a random variable whose distribution is the standard normal distribution.
+60
+
+The Standard Normal Distribution (3 of 3)
+To find this probability using the table, locate the following: 1. The row labeled with the sign of z* and the digit to either
+side of the decimal point (for example, -1.7 or 0.5)
+2. The column identified with the second digit to the right of the decimal point in z* (for example, .06 if z* = -1.76)
+The number at the intersection of this row and column is the probability, P(z < z*).
+61
+
+Standard Normal Table (Convert relative standing to percentile)
+62
+
+Standard Normal Table (Convert your relative standing to percentile)
+
+· Example 1: if you have a standard score of 1.31, this implies that you are at 90.49th Percentile. (top 10% student)
+
+Z
+
+0.00
+
+0.01
+
+0.02
+
+· Example 2: if you have a standard score of -0.8, this implies that you are at 21.19th Percentile. (bottom 21% student)
+63
+
+Tutorial
+· Vice versa, you can find out the value of standard score, providing that you have the value of a percentile.
+· Exercise 1: if the result is 60th percentile, the standard score should be:
+· ______________________________________
+· Exercise 2: if the result is 30th percentile, the standard score should be:
+· ______________________________________
+64
+
+Example ­Standard Normal Curve Areas (1 of 2)
+The probability P(z < -1.76) is found at the intersection of the -1.7 row and the .06 column of the z table. The result is
+P(z < -1.76) = 0.0392 as shown in the following figure:
+In other words, in a long sequence of observations, approximately 3.9% of the observed z values will be smaller than -1.76. Similarly, P(z  0.58) = entry in 0.5 row and .08 column of z-table
+= 0.7190 as shown in the following figure:
+65
+
+Example ­Standard Normal Curve Areas (2 of 2)
+Now consider P(z < -4.12). This probability does not appear in z-table; there is no -4.1 row. However, it must be less than P(z < -3.89), the smallest z value in the table, because -4.12 is farther out in the lower tail of the z curve. Since P(z < -3.89)  0 (that is, zero when rounded to four decimal places), it follows that
+P(z < -4.12)  0
+Similarly, P(z < 4.18) > P(z < 3.89)  1
+from which we conclude that P(z < 4.18)  1
+66
+
+Other Normal Distributions
+67
+
+Other Normal Distributions (1 of 2)
+
+Finding Normal Distribution Probabilities
+To calculate probabilities for any normal distribution, standardize the appropriate interval endpoints and then use technology or the table of z curve areas. More specifically, if x is a variable whose behavior is described by a normal distribution with mean  and standard deviation , then
+
+P(x < b) = P(z < b*)
+
+P(x > a) = P(z > a*)
+
+Other Normal Distribution
+
+Standard Normal Distribution
+
+68
+
+Other Normal Distributions (2 of 2)
+P(a < x < b) = P(a* < z < b*)
+Other Normal Distribution Standard Normal Distribution
+where z is a variable whose distribution is standard normal and
+69
+
+Example ­ Newborn Birth Weights (1 of 4)
+In a paper, it suggests that a normal distribution with mean  = 3500 grams and standard deviation  = 600 grams is a reasonable probability model for x = birth weight of a randomly selected full-term baby born in Canada.
+What proportion of birth weights in Canada are between 2900 and 4700 grams?
+70
+
+Example ­ Newborn Birth Weights (2 of 4)
+Find P(2900 < x < 4700). First, we translate the interval endpoints to equivalent endpoints for the standard normal distribution:
+P(2900 < x < 4700) = P(-1.00 < z < 2.00) = 0.9772 - 0.1587 = 0.8185
+71
+
+Example ­ Newborn Birth Weights (3 of 4)
+If birth weights were observed for many babies born in Canada, about 82% of them would fall between 2900 and 4700 grams. What is the probability that a randomly selected baby born in Canada will have a birth weight greater than 4500? To evaluate P(x > 4500), we first calculate
+72
+
+Example ­ Newborn Birth Weights (4 of 4)
+Then (see figure)
+P(x > 4500) = P(z > 1.67) = 1 - (z curve area to the left of 1.67) = 1 - 0.9525 = 0.0475
+73
+
+Section 5
+
+Normal Approximation to a Binomial Distribution
+
+Normal Distribution can represent Binomial Distribution approximately
+75
+
+The Normal Curve and Discrete Variables
+The probability distribution of a discrete random variable x is represented graphically by a probability histogram. Possible values of x are isolated points on the number line, usually whole numbers.
+The probability of a particular value is equal to the area of the rectangle centered at that value.
+76
+
+Express Mail Packages (1 of 3)
+Suppose the number of express mail packages mailed at a certain post office on a randomly selected day is approximately normally distributed with mean 18 and standard deviation 6. Let's look at how to approximate the probability that x = 20. Figure shows a portion of the probability histogram for x with the approximating normal curve superimposed.
+77
+
+Express Mail Packages (2 of 3)
+The area of the shaded rectangle is equal to P(x = 20). The left edge of this rectangle is at 19.5 on the horizontal scale, and the right edge is at 20.5. Therefore, the desired probability is approximately the area under the normal curve between 19.5 and 20.5. Standardizing these limits gives
+from which we get P(x = 20)  P(0.25 < z < 0.42) = 0.6628 - 0.5987 = 0.0641
+78
+
+Express Mail Packages (3 of 3)
+In a similar fashion, figure shows that P(x  10) is approximately the area under the normal curve to the left of 10.5.
+The normal approximation
+Then
+79
+
+Normal Approximation to a Binomial Distribution (1 of 3)
+Figure shows the probability histograms for two binomial distributions, one with n = 25, p = 0.4, and the other with n = 25, p = 0.1.
+Question: Which curve fits better to a binomial distribution?
+
+Normal Approximation to a Binomial Distribution (2 of 3)
+
+For each distribution (what are n? and p?), we calculated  = np and
+
+and then we superimposed a normal curve with the corresponding  and  on the probability histogram.
+
+A normal curve fits the probability histogram well in the first case a. In the second case b, the normal curve does not give a good approximation because the probability histogram is skewed, whereas the normal curve is symmetric.
+
+Criteria for forming a good normal approximation: If n and p are such that
+
+np  5 and n(1 - p)  5
+
+In case b, does it satisfy the criteria? Nope, because np < 5.
+
+then the distribution of x is approximately normal.
+
+Normal Approximation to a Binomial Distribution (3 of 3)
+Combining this result with the continuity correction implies that
+That is, the probability that x is between a and b inclusive is approximately the area under the approximating normal curve between
+
+Example
+Suppose we want to measure the probability of the shaded area: We look into the normal curve area between 19.5 < x < 20.5
+In this case, measure the probability of the shaded area: Look into the normal curve area between 0 < x < 10.5
+
+Premature Babies (1 of 2)
+The paper "Some Thoughts on the True Value of Ultrasound" (Ultrasound in Obstetrics and Gynecology [2007] reported that 2% of births in the United States occur before 34 weeks. Suppose that 1000 births are randomly selected and that the number of these births that occurred prior to 34 weeks, x, is to be determined. Because
+np = 1000(0.02) = 20  5 n(1 - p) = 1000(0.98) = 980  5 the distribution of x is approximately normal with  = np = 1000(0.02) = 20
+
+Premature Babies (2 of 2)
+The probability that the number of babies in a sample of 1000 born prior to 34 weeks will be between 10 and 25 (inclusive) is
+as shown in the following figure: = P(- 2.37  z  1.29) = 0.9015 - 0.0089 = 0.8926
+
+Lecture 1 Summary
+
+Section
+Random Variables and Probability Distributions
+
+What we learnt
+Calculate the probability of variables in various distributions
+
+Geometric Distribution Binominal Distributions
+
+Properties and some use cases
+Properties of binominal distributions Compute the probabilities of events using binominal distributions
+
+Normal Distributions
+
+Standard Normal Distributions Other Normal Distributions Compute the area under of curves
+
+Normal Approximation A normal curve fits the probability histogram to Binomial Distribution Criteria: np  5 and n(1 - p)  5
+
+

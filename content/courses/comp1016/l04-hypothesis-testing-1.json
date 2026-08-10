@@ -1,0 +1,651 @@
+{
+  "slug": "l04-hypothesis-testing-1",
+  "title": "Hypothesis Testing — One Sample Test",
+  "lectureNumber": "L04",
+  "unit": "Hypothesis Testing",
+  "order": 4,
+  "estimatedMinutes": 50,
+  "prerequisiteKnowledge": [
+    "Sampling distributions",
+    "Standard error",
+    "Confidence intervals",
+    "Normal and t distributions"
+  ],
+  "learningObjectives": [
+    "Formulate null and alternative hypotheses for one-sample tests",
+    "Compute test statistics (z and t) and compare them to critical values",
+    "Interpret p-values and make decisions at a given significance level alpha",
+    "Perform hypothesis tests for proportions",
+    "Distinguish between Type I and Type II errors and understand statistical power"
+  ],
+  "formulas": [
+    {
+      "asciimath": "Z_(STAT) = (bar(X) - mu_0) / (sigma / sqrt(n))",
+      "label": "Z-Test Statistic (sigma Known)",
+      "plainEnglish": "Test statistic for comparing a sample mean to a hypothesized population mean when sigma is known.",
+      "variables": [
+        {
+          "symbol": "X_bar",
+          "name": "Sample mean",
+          "description": "Computed from the sample data."
+        },
+        {
+          "symbol": "mu_{0}",
+          "name": "Hypothesized mean",
+          "description": "The value stated in the null hypothesis H_{0}."
+        },
+        {
+          "symbol": "sigma",
+          "name": "Population standard deviation",
+          "description": "Known standard deviation of the population."
+        },
+        {
+          "symbol": "n",
+          "name": "Sample size",
+          "description": "Number of observations."
+        }
+      ]
+    },
+    {
+      "asciimath": "t_(STAT) = (bar(X) - mu_0) / (s / sqrt(n))",
+      "label": "t-Test Statistic (sigma Unknown)",
+      "plainEnglish": "Test statistic when sigma is unknown and estimated by the sample standard deviation s. Follows a t-distribution with df = n - 1.",
+      "variables": [
+        {
+          "symbol": "s",
+          "name": "Sample standard deviation",
+          "description": "Estimated from the sample, replacing unknown sigma."
+        },
+        {
+          "symbol": "df",
+          "name": "Degrees of freedom",
+          "description": "df = n - 1."
+        }
+      ]
+    },
+    {
+      "asciimath": "Z_(STAT) = (p - pi_0) / sqrt(pi_0(1 - pi_0) / n)",
+      "label": "Z-Test for Proportion",
+      "plainEnglish": "Test statistic for a population proportion when both `n pi_0 >= 5` and `n(1 - pi_0) >= 5`.",
+      "variables": [
+        {
+          "symbol": "p",
+          "name": "Sample proportion",
+          "description": "p = X/n, the proportion in the sample with the characteristic of interest."
+        },
+        {
+          "symbol": "pi_{0}",
+          "name": "Hypothesized proportion",
+          "description": "The proportion stated in the null hypothesis."
+        },
+        {
+          "symbol": "n",
+          "name": "Sample size",
+          "description": "Number of observations."
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "type": "heading",
+      "text": "Section 1: Concept of Hypothesis Testing",
+      "level": 2
+    },
+    {
+      "type": "definition",
+      "term": "Hypothesis",
+      "content": "A claim (assumption) about a population parameter — for example, the population mean or population proportion."
+    },
+    {
+      "type": "prose",
+      "content": "A hypothesis test evaluates whether sample data contradicts a specific claim about a population parameter. The process begins with assuming the null hypothesis is true, similar to the notion of innocent until proven guilty."
+    },
+    {
+      "type": "definition",
+      "term": "Null Hypothesis (H_{0})",
+      "content": "States the claim or assertion to be tested. Always about a population parameter (not a sample statistic). Always `=`, `<=`, or `>=`. May or may not be rejected.",
+      "examples": [
+        "H_{0}: `mu = 3` (the average number of TV sets in US homes is three)",
+        "H_{0}: `pi = 0.68` (the proportion of adults with cell phones is 0.68)"
+      ]
+    },
+    {
+      "type": "definition",
+      "term": "Alternative Hypothesis (H_{1})",
+      "content": "The complement of H_{0}. Contains strict inequality: !=, <, or >. Can be two-tailed (!=), lower-tail (<), or upper-tail (>)."
+    },
+    {
+      "type": "heading",
+      "text": "The Hypothesis Testing Process",
+      "level": 3
+    },
+    {
+      "type": "example",
+      "title": "TV Sets in US Homes — Testing Process",
+      "steps": [
+        {
+          "label": "Claim",
+          "content": "The population mean age is 50. H_{0}: `mu = 50`, H_{1}: mu != 50."
+        },
+        {
+          "label": "Sample",
+          "content": "Suppose the sample mean is X_bar = 20. This is significantly lower than the claimed 50."
+        },
+        {
+          "label": "Decision",
+          "content": "If H_{0} were true, the probability of getting such a different sample mean would be very small. So we reject H_{0} — the population mean must not be 50."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Test Statistic and Critical Values",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "If the sample mean is close to the hypothesized population mean, H_{0} is not rejected. If it is far enough away, H_{0} is rejected. The critical value determines how far is 'far enough'."
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Rejection Region",
+      "content": "For a two-tail test with `H_{0}: mu = mu_0` and `H_{1}: mu != mu_0`, the rejection region is split into two tails of the sampling distribution, each with area `alpha/2`. The critical values divide the rejection and non-rejection regions."
+    },
+    {
+      "type": "heading",
+      "text": "Section 2: Hypothesis Tests for the Mean",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Z-Test (sigma Known)",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "When sigma is known, convert the sample statistic X_bar to a Z_STAT test statistic using `Z = (X_bar - `mu_0`) / (sigma / sqrt(n))`."
+    },
+    {
+      "type": "example",
+      "title": "Z-Test: TV Sets in US Homes",
+      "steps": [
+        {
+          "label": "Step 1: Hypotheses",
+          "content": "H_{0}: `mu = 3`, H_{1}: mu != 3 (two-tail test).",
+          "formula": "H_{0}: `mu = 3`, H_{1}: mu != 3"
+        },
+        {
+          "label": "Step 2: Significance and Sample",
+          "content": "`alpha = 0.05`, n = 100. Assume `sigma = 0.8` is known.",
+          "formula": ""
+        },
+        {
+          "label": "Step 3: Test Statistic",
+          "content": "Sample results: X_bar = 2.84, `sigma = 0.8`, n = 100.",
+          "formula": "Z_STAT = (2.84 - 3) / (0.8/sqrt100) = -0.16 / 0.08 = -2.0"
+        },
+        {
+          "label": "Step 4: Critical Values",
+          "content": "For `alpha = 0.05`, the critical Z values are `+-$1`",
+          "formula": ""
+        },
+        {
+          "label": "Step 5: Decision",
+          "content": "Z_STAT = -2.0 < -1.96, so the test statistic is in the rejection region. Reject H_{0}. There is sufficient evidence that the mean number of TVs in US homes is not equal to 3.",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Steps in Hypothesis Testing (Critical Value)",
+      "level": 3
+    },
+    {
+      "type": "table",
+      "title": "Six-Step Procedure",
+      "headers": [
+        "Step",
+        "Action"
+      ],
+      "rows": [
+        [
+          "1",
+          "State H_{0} and H_{1}"
+        ],
+        [
+          "2",
+          "Choose alpha and sample size n"
+        ],
+        [
+          "3",
+          "Determine the appropriate test statistic and sampling distribution"
+        ],
+        [
+          "4",
+          "Determine the critical values that divide rejection and non-rejection regions"
+        ],
+        [
+          "5",
+          "Collect data and compute the test statistic"
+        ],
+        [
+          "6",
+          "Make the statistical decision and state the managerial conclusion"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "p-Value Approach",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "The p-value is the probability of obtaining a test statistic equal to or more extreme than the observed sample value, given H_{0} is true. Also called the observed level of significance."
+    },
+    {
+      "type": "callout",
+      "variant": "remember",
+      "title": "p-Value Decision Rule",
+      "content": "If p-value <= alpha: reject H_{0}. If p-value > alpha: do not reject H_{0}."
+    },
+    {
+      "type": "example",
+      "title": "p-Value: TV Sets in US Homes",
+      "steps": [
+        {
+          "label": "Same Setup",
+          "content": "H_{0}: `mu = 3`, H_{1}: mu != 3, `alpha = 0.05`, n = 100, X_bar = 2.84, `sigma = 0.8.` Z_STAT = -2.0.",
+          "formula": ""
+        },
+        {
+          "label": "Calculate p-value",
+          "content": "P(Z < -2.0) = 0.0228. Since it's a two-tail test: p-value = 2(0.0228) = 0.0456.",
+          "formula": "p-value = 0.0456"
+        },
+        {
+          "label": "Decision",
+          "content": "p-value = 0.0456 < `alpha = 0.05.` Reject H_{0}. There is sufficient evidence that the average number of TVs in US homes is not equal to 3.",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "t-Test (sigma Unknown)",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "When sigma is unknown, use the t-statistic: `t = (X_bar - `mu_0`) / (s / sqrt(n))`, which follows a t-distribution with `df = n - 1`."
+    },
+    {
+      "type": "example",
+      "title": "t-Test: Hotel Room Costs",
+      "steps": [
+        {
+          "label": "Problem",
+          "content": "The average cost of a hotel room in New York is said to be $168 per night. A random sample of 25 hotels gives X_bar = $172.50 and S = $15.40. Test at `alpha = 0.05.` Assume normal population.",
+          "formula": "H_{0}: `mu = 168`, H_{1}: mu != 168"
+        },
+        {
+          "label": "Test Statistic",
+          "content": "sigma is unknown, so use t-test. df = 25 - 1 = 24.",
+          "formula": "t_STAT = (172.50 - 168) / (15.40/sqrt25) = 4.50 / 3.08 = 1.46"
+        },
+        {
+          "label": "Critical Value",
+          "content": "For `alpha = 0.05`, df = 24, two-tail: critical values are `+-$1`",
+          "formula": ""
+        },
+        {
+          "label": "Decision",
+          "content": "t_STAT = 1.46 is between -2.0639 and 2.0639. Do not reject H_{0}. Insufficient evidence that the true mean cost differs from $168.",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Connection to Confidence Intervals",
+      "content": "For `X_bar = 172.5, S = 15.40, n = 25`, the 95% CI for `mu` is `172.5 +- (2.0639)(15.4/sqrt(25)) = (166.14, 178.86)`. Since this interval contains the hypothesized mean 168, we do not reject `H_{0}` at `alpha = 0.05`."
+    },
+    {
+      "type": "heading",
+      "text": "One-Tail Tests",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "In many cases, the alternative hypothesis focuses on a particular direction. A lower-tail test has `H_{1}: mu < mu_0` (rejection region in the lower tail). An upper-tail test has `H_{1}: mu > mu_0` (rejection region in the upper tail)."
+    },
+    {
+      "type": "example",
+      "title": "Upper-Tail t-Test: Cell Phone Bills",
+      "steps": [
+        {
+          "label": "Problem",
+          "content": "A phone industry manager thinks customer monthly cell phone bills have increased, averaging over $52 per month. A sample of 25 gives X_bar = $53.1, S = $10. Test at `alpha = 0.10.`",
+          "formula": "H_{0}: mu <= 52, H_{1}: mu > 52 (upper-tail)"
+        },
+        {
+          "label": "Test Statistic",
+          "content": "df = 25 - 1 = 24.",
+          "formula": "t_STAT = (53.1 - 52) / (10/sqrt25) = 1.1 / 2 = 0.55"
+        },
+        {
+          "label": "Critical Value",
+          "content": "For `alpha = 0.10`, df = 24, upper-tail: critical value = 1.318.",
+          "formula": ""
+        },
+        {
+          "label": "Decision",
+          "content": "t_STAT = 0.55 < 1.318. Do not reject H_{0}. There is not sufficient evidence that the mean bill is over $52.",
+          "formula": ""
+        },
+        {
+          "label": "p-value",
+          "content": "p-value = 0.2937 > `alpha = 0.10.` Do not reject H_{0}.",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Section 3: Hypothesis Tests for Proportions",
+      "level": 2
+    },
+    {
+      "type": "prose",
+      "content": "Hypothesis tests for proportions involve categorical variables with two possible outcomes. The sample proportion `p = X/n` approximates the population proportion pi. When `n pi >= 5` and `n(1-pi) >= 5`, the sampling distribution of p is approximately normal."
+    },
+    {
+      "type": "example",
+      "title": "Z-Test: Marketing Company Response Rate",
+      "steps": [
+        {
+          "label": "Problem",
+          "content": "A marketing company claims 8% response rate from its mailing. A random sample of 500 gives 25 responses. Test at `alpha = 0.05.`",
+          "formula": "H_{0}: `pi = 0.08`, H_{1}: pi != 0.08"
+        },
+        {
+          "label": "Check Conditions",
+          "content": "n`pi = 500`(0.08) = 40 >= 5 ✓\nn(1-pi) = 500(0.92) = 460 >= 5 ✓",
+          "formula": ""
+        },
+        {
+          "label": "Test Statistic",
+          "content": "p = 25/500 = 0.05.",
+          "formula": "Z_STAT = (0.05 - 0.08) / sqrt(0.08 * 0.92 / 500) = -0.03 / 0.01213 = -2.47"
+        },
+        {
+          "label": "Critical Values",
+          "content": "For `alpha = 0.05`, critical values are `+-$1`",
+          "formula": ""
+        },
+        {
+          "label": "Decision",
+          "content": "Z_STAT = -2.47 < -1.96. Reject H_{0}. There is sufficient evidence to reject the company's claim of 8% response rate.",
+          "formula": ""
+        },
+        {
+          "label": "p-value",
+          "content": "P(Z < -2.47) = 0.0068. Two-tail p-value = 2(0.0068) = 0.0136. Since 0.0136 < 0.05, reject H_{0}.",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Type I and Type II Errors",
+      "level": 2
+    },
+    {
+      "type": "table",
+      "title": "Possible Hypothesis Test Outcomes",
+      "headers": [
+        "Decision",
+        "H_{0} is TRUE",
+        "H_{0} is FALSE"
+      ],
+      "rows": [
+        [
+          "Do Not Reject H_{0}",
+          "No Error (probability 1-alpha)",
+          "Type II Error (probability beta)"
+        ],
+        [
+          "Reject H_{0}",
+          "Type I Error (probability alpha)",
+          "`No Error (probability 1-beta = Power)`"
+        ]
+      ]
+    },
+    {
+      "type": "definition",
+      "term": "Type I Error",
+      "content": "Rejecting H_{0} when H_{0} is true. Probability = alpha (the significance level). By setting `alpha = 0.05`, we allow 5% chance of a false positive."
+    },
+    {
+      "type": "definition",
+      "term": "Type II Error",
+      "content": "Failing to reject H_{0} when H_{0} is false. Probability = beta. The power of the test is 1 - beta, the probability of correctly rejecting a false H_{0}."
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Type I and Type II Error Relationship",
+      "content": "Type I and Type II errors cannot happen at the same time. A Type I error can only occur if H_{0} is true; a Type II error can only occur if H_{0} is false. When alpha decreases, beta increases (and vice versa), unless sample size increases."
+    },
+    {
+      "type": "example",
+      "title": "Calculating Type II Error (beta)",
+      "steps": [
+        {
+          "label": "Setup",
+          "content": "H_{0}: mu >= 52, H_{1}: mu < 52. n = 64, `sigma = 6`, `alpha = 0.05.` Suppose the true mean is `mu = 50.`",
+          "formula": ""
+        },
+        {
+          "label": "Find Cutoff",
+          "content": "`cutoff = mu_0 - Z * (sigma/sqrt(n)) = 52 - 1.645(6/sqrt(64)) = 52 - 1.234 = 50.766`.",
+          "formula": ""
+        },
+        {
+          "label": "Calculate beta",
+          "content": "`beta = P(X_bar >= 50.766 | mu = 50)` = `P(Z >= (50.766 - 50)/(6/sqrt(64)))` = `P(Z >= 1.02)` = `1 - 0.8461` = 0.1539.",
+          "formula": "`beta = 0.1539`"
+        },
+        {
+          "label": "Power",
+          "content": "Power = 1 - `beta = 0.8461.` The probability of correctly rejecting a false H_{0} is about 84.6%.",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Effect of Sample Size on beta",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "Increasing the sample size n reduces beta (increases power) because the standard error `sigma / sqrt(n)` shrinks, making it easier to detect a true difference."
+    },
+    {
+      "type": "example",
+      "title": "Type II Error with n = 100",
+      "steps": [
+        {
+          "label": "Same Setup",
+          "content": "H_{0}: mu >= 52, H_{1}: mu < 52. `sigma = 6`, `alpha = 0.05.` True mean is `mu = 50.` But now n = 100 (instead of 64).",
+          "formula": ""
+        },
+        {
+          "label": "Cutoff (unchanged)",
+          "content": "The cutoff depends on H_{0}, alpha, sigma, and n under H_{0} — all unchanged. So the cutoff remains 50.766. Only the standard error used to compute beta changes.",
+          "formula": ""
+        },
+        {
+          "label": "Calculate beta",
+          "content": "`beta = P(X_bar >= 50.766 | mu = 50)` = `P(Z >= (50.766 - 50)/(6/sqrt(100)))` = `P(Z >= 1.27)` = `1 - 0.8980` = 0.102.",
+          "formula": "`beta = 0.102`"
+        },
+        {
+          "label": "Compare",
+          "content": "With n = 64: `beta = 0.1539.` With n = 100: `beta = 0.102.` Increasing n from 64 to 100 reduced beta by about 34%, boosting power from 84.6% to 89.8%.",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Reducing beta",
+      "content": "beta decreases when: (1) the true parameter differs more from the hypothesized value, (2) alpha increases, or (3) sample size n increases."
+    },
+    {
+      "type": "heading",
+      "text": "Lecture Summary",
+      "level": 2
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Topic",
+        "Key Points"
+      ],
+      "rows": [
+        [
+          "Hypothesis Testing",
+          "Null (H_{0}) and Alternative (H_{1}) hypotheses about population parameters"
+        ],
+        [
+          "Z-Test",
+          "`Use when sigma is known. Z_STAT = (X_bar - `mu_0`)/(sigma / sqrt(n))`"
+        ],
+        [
+          "t-Test",
+          "`Use when sigma is unknown. t_STAT = (X_bar - `mu_0`)/(s / sqrt(n)), df = n-1`"
+        ],
+        [
+          "p-Value",
+          "Probability of observing a result as extreme as the sample, given H_{0}. Compare to alpha."
+        ],
+        [
+          "One-Tail Tests",
+          "Lower-tail: H_{1}: mu < mu_{0}. Upper-tail: H_{1}: mu > mu_{0}."
+        ],
+        [
+          "Proportion Test",
+          "`Z-test for proportions when n pi >= 5 and n(1-pi) >= 5`"
+        ],
+        [
+          "Type I Error",
+          "`Rejecting H_0 when true. Probability = alpha`"
+        ],
+        [
+          "Type II Error",
+          "`Failing to reject H_0 when false. Probability = beta`"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Tutorials",
+      "level": 2
+    },
+    {
+      "type": "example",
+      "title": "Tutorial 1: Hilltop Coffee",
+      "steps": [
+        {
+          "label": "Problem",
+          "content": "FTC wants to check Hilltop's claim that its large can contains 3 pounds of coffee. The director thinks Hilltop is underfilling. Use `alpha = 0.01.` Sample: n = 36, X_bar = 2.92 pounds. Population `sigma = 0.18` pounds (known). Normal distribution holds.",
+          "formula": ""
+        },
+        {
+          "label": "Step 1: Hypotheses",
+          "content": "This is a lower-tail test (director thinks underfilling, i.e., mu < 3).",
+          "formula": "H_{0}: mu >= 3, H_{1}: mu < 3"
+        },
+        {
+          "label": "Step 2: Test Statistic",
+          "content": "sigma is known, so use Z-test.",
+          "formula": "Z = (2.92 - 3) / (0.18/sqrt36) = -0.08 / 0.03 = -2.67"
+        },
+        {
+          "label": "Step 3: p-value",
+          "content": "For Z = -2.67, lower tail area = 0.0038. p-value = 0.0038.",
+          "formula": ""
+        },
+        {
+          "label": "Step 4: Decision",
+          "content": "p-value = 0.0038 < `alpha = 0.01.` Reject H_{0}. We conclude that Hilltop Coffee is underfilling cans.",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "example",
+      "title": "Tutorial 2: Heathrow Airport Rating",
+      "steps": [
+        {
+          "label": "Problem",
+          "content": "A business travel magazine classifies airports as 'superior service' if population mean rating > 7. Sample of 60 business travelers at Heathrow: X_bar = 7.25, S = 1.052. `alpha = 0.05.`",
+          "formula": ""
+        },
+        {
+          "label": "Step 1: Hypotheses",
+          "content": "Upper-tail test (testing if mean > 7).",
+          "formula": "H_{0}: mu <= 7, H_{1}: mu > 7"
+        },
+        {
+          "label": "Step 2: Test Statistic",
+          "content": "sigma unknown, use t-test. df = 60 - 1 = 59.",
+          "formula": "t = (7.25 - 7) / (1.052/sqrt60) = 0.25 / 0.1358 = 1.84"
+        },
+        {
+          "label": "Step 3: Decision",
+          "content": "For t = 1.84, the p-value is less than 0.05 (since t_{0}._{0}_{5},_{5}_{9} ≈ 1.671). Reject H_{0}. Heathrow should be classified as a superior service airport.",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "example",
+      "title": "Tutorial 3: Women Golfers at Pine Creek",
+      "steps": [
+        {
+          "label": "Problem",
+          "content": "Over the past year, 20% of players at Pine Creek were women. A special promotion was implemented. Sample of 400 players: 100 were women. `alpha = 0.05.`",
+          "formula": ""
+        },
+        {
+          "label": "Step 1: Hypotheses",
+          "content": "Upper-tail test (testing if proportion has increased).",
+          "formula": "H_{0}: pi <= 0.20, H_{1}: pi > 0.20"
+        },
+        {
+          "label": "Step 2: Test Statistic",
+          "content": "p = 100/400 = 0.25.",
+          "formula": "sigma_p = sqrt(0.20 * 0.80 / 400) = 0.02\nZ = (0.25 - 0.20) / 0.02 = 2.50"
+        },
+        {
+          "label": "Step 3: p-value",
+          "content": "For Z = 2.50, lower tail area = 0.9938. p-value = 1 - 0.9938 = 0.0062.",
+          "formula": ""
+        },
+        {
+          "label": "Step 4: Decision",
+          "content": "p-value = 0.0062 < `alpha = 0.05.` Reject H_{0}. The proportion of women players has increased.",
+          "formula": ""
+        }
+      ]
+    }
+  ]
+}

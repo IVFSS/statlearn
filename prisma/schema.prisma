@@ -1,0 +1,110 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String?
+  passwordHash String
+  studentId    String?  @unique
+  createdAt    DateTime @default(now())
+
+  lessons      LessonProgress[]
+  exercises    ExerciseAttempt[]
+  quizResults  QuizResult[]
+  profile      UserProfile?
+  achievements UserAchievement[]
+  reviewItems  ReviewItem[]
+}
+
+model LessonProgress {
+  id             String    @id @default(cuid())
+  userId         String
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lessonSlug     String
+  status         String    @default("not_started")
+  masteryPercent Int       @default(0)
+  timeSpentMs    Int       @default(0)
+  lastAccessAt   DateTime  @updatedAt
+  completedAt    DateTime?
+
+  @@unique([userId, lessonSlug])
+}
+
+model ExerciseAttempt {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exerciseId  String
+  lessonSlug  String
+  attempt     Int
+  correct     Boolean
+  answerGiven String?
+  xpEarned    Int      @default(0)
+  createdAt   DateTime @default(now())
+}
+
+model QuizResult {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  topics      String
+  difficulty  Int
+  score       Int
+  total       Int
+  timeSpentMs Int
+  questions   String
+  results     String
+  createdAt   DateTime @default(now())
+}
+
+model UserProfile {
+  id                  String   @id @default(cuid())
+  userId              String   @unique
+  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  totalXp             Int      @default(0)
+  currentStreak       Int      @default(0)
+  longestStreak       Int      @default(0)
+  lastActiveAt        DateTime?
+  preferredDifficulty Int      @default(2)
+  updatedAt           DateTime @updatedAt
+}
+
+model UserAchievement {
+  id            String   @id @default(cuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  achievementId String
+  unlockedAt    DateTime @default(now())
+
+  @@unique([userId, achievementId])
+}
+
+model ReviewItem {
+  id             String   @id @default(cuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  questionId     String
+  questionType   String   @default("quiz")
+  questionData   String
+  topic          String
+  difficulty     Int      @default(2)
+  nextReviewAt   DateTime
+  reviewCount    Int      @default(0)
+  easeFactor     Float    @default(2.5)
+  intervalDays   Int      @default(1)
+  status         String   @default("pending")
+  lastReviewedAt DateTime?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@unique([userId, questionId])
+  @@index([userId, nextReviewAt])
+  @@index([userId, status])
+}

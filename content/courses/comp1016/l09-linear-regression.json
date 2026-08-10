@@ -1,0 +1,875 @@
+{
+  "slug": "l09-linear-regression",
+  "title": "Linear Regression",
+  "lectureNumber": "L09",
+  "unit": "Regression & Analysis",
+  "order": 9,
+  "estimatedMinutes": 50,
+  "prerequisiteKnowledge": [
+    "Covariance and correlation",
+    "Sum of squares",
+    "Hypothesis testing",
+    "Normal distribution"
+  ],
+  "learningObjectives": [
+    "Formulate a simple linear regression model and interpret its coefficients",
+    "Compute the OLS estimators for slope and intercept",
+    "Calculate r^2 and understand the coefficient of determination",
+    "Perform residual diagnostics to assess model fit",
+    "Test the significance of the regression slope using a t-test"
+  ],
+  "formulas": [
+    {
+      "asciimath": "Y_i = beta_0 + beta_1 X_i + epsilon_i",
+      "label": "Simple Linear Regression Model (Population)",
+      "plainEnglish": "The true population relationship between Y and X, where beta_{0} is the intercept, beta_{1} is the slope, and epsilon is the random error term.",
+      "variables": [
+        {
+          "symbol": "Y_i",
+          "name": "Dependent variable",
+          "description": "The variable we wish to predict or explain."
+        },
+        {
+          "symbol": "X_i",
+          "name": "Independent variable",
+          "description": "The variable used to predict or explain Y."
+        },
+        {
+          "symbol": "beta_{0}",
+          "name": "Population Y intercept",
+          "description": "The population intercept."
+        },
+        {
+          "symbol": "beta_{1}",
+          "name": "Population slope coefficient",
+          "description": "The population slope."
+        },
+        {
+          "symbol": "epsilon_i",
+          "name": "Random error term",
+          "description": "The random error component for observation i."
+        }
+      ]
+    },
+    {
+      "asciimath": "hat(Y)_i = b_0 + b_1 X_i",
+      "label": "Estimated Regression Equation",
+      "plainEnglish": "The estimated (predicted) Y value for observation i, where b_{0} is the estimated intercept and b_{1} is the estimated slope.",
+      "variables": [
+        {
+          "symbol": "hat(Y)_i",
+          "name": "Estimated Y value",
+          "description": "Predicted value of Y for observation i."
+        },
+        {
+          "symbol": "b_0",
+          "name": "Regression intercept",
+          "description": "Estimate of the population intercept."
+        },
+        {
+          "symbol": "b_1",
+          "name": "Regression slope",
+          "description": "Estimate of the population slope."
+        }
+      ]
+    },
+    {
+      "asciimath": "min sum (Y_i - hat(Y)_i)^2 = min sum (Y_i - (b_0 + b_1 X_i))^2",
+      "label": "Least Squares Method",
+      "plainEnglish": "b_{0} and b_{1} are obtained by finding the values that minimise the sum of the squared differences between observed Y and predicted Y.",
+      "variables": []
+    },
+    {
+      "asciimath": "e_i = Y_i - hat(Y)_i",
+      "label": "Residual",
+      "plainEnglish": "The residual for observation i is the difference between its observed and predicted value.",
+      "variables": []
+    },
+    {
+      "asciimath": "SST = SSR + SSE",
+      "label": "Sum of Squares Decomposition",
+      "plainEnglish": "Total variation is made up of two parts: regression (explained) and error (unexplained).",
+      "variables": [
+        {
+          "symbol": "SST",
+          "name": "Total Sum of Squares",
+          "description": "Measures the variation of the Yᵢ values around their mean ȳ: SST = Σ(Yᵢ - ȳ)^2."
+        },
+        {
+          "symbol": "SSR",
+          "name": "Regression Sum of Squares",
+          "description": "Variation attributable to the relationship between X and Y: SSR = Σ(Ŷᵢ - ȳ)^2."
+        },
+        {
+          "symbol": "SSE",
+          "name": "Error Sum of Squares",
+          "description": "Variation in Y attributable to factors other than X: SSE = Σ(Yᵢ - Ŷᵢ)^2."
+        }
+      ]
+    },
+    {
+      "asciimath": "r^2 = (SSR)/(SST)",
+      "label": "Coefficient of Determination (R^2)",
+      "plainEnglish": "The portion of the total variation in the dependent variable that is explained by variation in the independent variable. Note: 0 <= r^2 <= 1.",
+      "variables": []
+    },
+    {
+      "asciimath": "S_(YX) = sqrt((SSE)/(n-2)) = sqrt((sum(Y_i - hat(Y)_i)^2)/(n-2))",
+      "label": "Standard Error of Estimate",
+      "plainEnglish": "The standard deviation of the variation of observations around the regression line.",
+      "variables": [
+        {
+          "symbol": "SSE",
+          "name": "Error sum of squares",
+          "description": "Unexplained variation."
+        },
+        {
+          "symbol": "n",
+          "name": "Sample size",
+          "description": "Number of observations."
+        }
+      ]
+    },
+    {
+      "asciimath": "S_(b_1) = (S_(YX))/(SSX) = (S_(YX))/(sqrt(sum(X_i - bar(X))^2))",
+      "label": "Standard Error of Slope Coefficient",
+      "plainEnglish": "Estimate of the standard error of the slope coefficient.",
+      "variables": [
+        {
+          "symbol": "S_(b_1)",
+          "name": "Standard error of slope",
+          "description": "Estimate of the standard error of the slope coefficient b_{1}."
+        },
+        {
+          "symbol": "S_(YX)",
+          "name": "Standard error of estimate",
+          "description": "sqrt(SSE / (n-2))."
+        },
+        {
+          "symbol": "SSX",
+          "name": "Sum of squares of X",
+          "description": "Σ(Xᵢ - X_bar)^2."
+        }
+      ]
+    },
+    {
+      "asciimath": "t_(STAT) = (b_1 - beta_1)/(S_(b_1))",
+      "label": "t-Test for Slope",
+      "plainEnglish": "Tests whether the slope is significantly different from zero. Degrees of freedom = n - 2.",
+      "variables": [
+        {
+          "symbol": "b_1",
+          "name": "Regression slope coefficient",
+          "description": "The estimated slope."
+        },
+        {
+          "symbol": "beta_{1}",
+          "name": "Hypothesized slope",
+          "description": "The hypothesized population slope (typically 0 under H_{0})."
+        },
+        {
+          "symbol": "S_(b_1)",
+          "name": "Standard error of slope",
+          "description": "The standard error of the slope coefficient."
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "type": "heading",
+      "text": "Introduction to Regression Analysis",
+      "level": 2
+    },
+    {
+      "type": "prose",
+      "content": "Regression analysis is used to predict the value of a dependent variable based on the value of at least one independent variable, and to explain the impact of changes in an independent variable on the dependent variable."
+    },
+    {
+      "type": "definition",
+      "term": "Dependent variable",
+      "content": "The variable we wish to predict or explain."
+    },
+    {
+      "type": "definition",
+      "term": "Independent variable",
+      "content": "The variable used to predict or explain the dependent variable."
+    },
+    {
+      "type": "callout",
+      "variant": "note",
+      "title": "Simple vs Multiple Linear Regression",
+      "content": "Simple Linear Regression — one independent variable, X (Linear Impact). Multiple Linear Regression (Optional) — two or more independent variables, `X_1 + X_2`."
+    },
+    {
+      "type": "heading",
+      "text": "Types of Relationships",
+      "level": 2
+    },
+    {
+      "type": "prose",
+      "content": "Relationships between variables can be linear or curvilinear. In a linear relationship, Y changes at a constant rate with X. In a curvilinear relationship, Y changes at a non-constant rate with X."
+    },
+    {
+      "type": "heading",
+      "text": "Simple Linear Regression",
+      "level": 1
+    },
+    {
+      "type": "heading",
+      "text": "Simple Linear Regression Model",
+      "level": 2
+    },
+    {
+      "type": "formula",
+      "formulaId": "simple-linear-regression-model",
+      "label": "Simple Linear Regression Model"
+    },
+    {
+      "type": "prose",
+      "content": "The model consists of: a dependent variable (the variable we wish to predict or explain), an independent variable (the variable used to predict or explain Y), a population Y intercept (`beta_0`), a population slope coefficient (`beta_1`), and a random error term (`epsilon_i`). The linear component `beta_0 + beta_1 X_i` describes the systematic relationship, while the random error component `epsilon_i` captures the noise."
+    },
+    {
+      "type": "heading",
+      "text": "Simple Linear Regression Model (Prediction)",
+      "level": 2
+    },
+    {
+      "type": "prose",
+      "content": "The simple linear regression equation provides an estimate of the population regression line. `hat(Y)_i = b_0 + b_1 X_i` gives the estimated (or predicted) Y value for observation i, where b_0 is the estimate of the regression intercept and b_1 is the estimate of the regression slope."
+    },
+    {
+      "type": "formula",
+      "formulaId": "estimated-regression-equation",
+      "label": "Estimated Regression Equation"
+    },
+    {
+      "type": "heading",
+      "text": "The Least Squares Method",
+      "level": 2
+    },
+    {
+      "type": "prose",
+      "content": "b_0 and b_1 are obtained by finding the values that minimise the sum of the squared differences between Y and `hat(Y)`. The coefficients b_0 and b_1, and other regression results in this chapter, will be found using Excel."
+    },
+    {
+      "type": "formula",
+      "formulaId": "least-squares-method",
+      "label": "Least Squares Method"
+    },
+    {
+      "type": "heading",
+      "text": "Simple Linear Regression Example",
+      "level": 2
+    },
+    {
+      "type": "example",
+      "title": "House Price vs Square Footage",
+      "steps": [
+        {
+          "label": "Problem",
+          "content": "A real estate agent wishes to examine the relationship between the selling price of a home and its size (measured in square feet). A random sample of 10 houses is selected. Dependent variable (Y) = house price in $1000s. Independent variable (X) = square feet.",
+          "formula": ""
+        },
+        {
+          "label": "Data",
+          "content": "House Price ($1000s): 245, 312, 279, 308, 199, 219, 405, 324, 319, 255. Square Feet (X): 1400, 1600, 1700, 1875, 1100, 1550, 2350, 2450, 1425, 1700.",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "House Price Data",
+      "headers": [
+        "House Price in $1000s (Y)",
+        "Square Feet (X)"
+      ],
+      "rows": [
+        [
+          "245",
+          "1400"
+        ],
+        [
+          "312",
+          "1600"
+        ],
+        [
+          "279",
+          "1700"
+        ],
+        [
+          "308",
+          "1875"
+        ],
+        [
+          "199",
+          "1100"
+        ],
+        [
+          "219",
+          "1550"
+        ],
+        [
+          "405",
+          "2350"
+        ],
+        [
+          "324",
+          "2450"
+        ],
+        [
+          "319",
+          "1425"
+        ],
+        [
+          "255",
+          "1700"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Excel Output",
+      "level": 2
+    },
+    {
+      "type": "table",
+      "title": "Regression Statistics",
+      "headers": [
+        "Statistic",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Multiple R",
+          "0.76211"
+        ],
+        [
+          "R Square",
+          "0.58082"
+        ],
+        [
+          "Adjusted R Square",
+          "0.52842"
+        ],
+        [
+          "Standard Error",
+          "41.33032"
+        ],
+        [
+          "Observations",
+          "10"
+        ]
+      ]
+    },
+    {
+      "type": "prose",
+      "content": "The regression equation is: house price = 98.24833 + 0.10977 (square feet)."
+    },
+    {
+      "type": "table",
+      "title": "ANOVA Table",
+      "headers": [
+        "Source",
+        "df",
+        "SS",
+        "MS",
+        "F",
+        "Significance F"
+      ],
+      "rows": [
+        [
+          "Regression",
+          "1",
+          "18934.9348",
+          "18934.9348",
+          "11.0848",
+          "0.01039"
+        ],
+        [
+          "Residual",
+          "8",
+          "13665.5652",
+          "1708.1957",
+          "",
+          ""
+        ],
+        [
+          "Total",
+          "9",
+          "32600.5000",
+          "",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Coefficients Table",
+      "headers": [
+        "Variable",
+        "Coefficients",
+        "Standard Error",
+        "t Stat",
+        "P-value",
+        "Lower 95%",
+        "Upper 95%"
+      ],
+      "rows": [
+        [
+          "Intercept",
+          "98.24833",
+          "58.03348",
+          "1.69296",
+          "0.12892",
+          "-35.57720",
+          "232.07386"
+        ],
+        [
+          "Square Feet",
+          "0.10977",
+          "0.03297",
+          "3.32938",
+          "0.01039",
+          "0.03374",
+          "0.18580"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Interpretation of b_1 and b_0",
+      "level": 2
+    },
+    {
+      "type": "prose",
+      "content": "house price = 98.24833 + 0.10977 (square feet). b_0 is the estimated average value of Y when the value of X is zero (if `X = 0` is in the range of observed X values). Because a house cannot have a square footage of 0, b_0 has no practical application. b_1 estimates the change in the average value of Y as a result of a one-unit increase in X. Here, b_1 = 0.10977 tells us that the mean value of a house increases by 0.10977($1000) = $109.77, on average, for each additional one square foot of size."
+    },
+    {
+      "type": "heading",
+      "text": "Making Predictions",
+      "level": 2
+    },
+    {
+      "type": "example",
+      "title": "Predicting House Price",
+      "steps": [
+        {
+          "label": "Problem",
+          "content": "Predict the price for a house with 2000 square feet.",
+          "formula": ""
+        },
+        {
+          "label": "Calculation",
+          "content": "house price = 98.25 + 0.1098 (sq.ft.) = 98.25 + 0.1098(2000) = 317.85.",
+          "formula": ""
+        },
+        {
+          "label": "Result",
+          "content": "The predicted price for a house with 2000 square feet is 317.85($1,000s) = $317,850.",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Residual Analysis and Autocorrelation",
+      "level": 1
+    },
+    {
+      "type": "heading",
+      "text": "Residual Analysis",
+      "level": 2
+    },
+    {
+      "type": "formula",
+      "formulaId": "residual",
+      "label": "Residual"
+    },
+    {
+      "type": "prose",
+      "content": "The residual for observation i, `e_i`, is the difference between its observed and predicted value. Check the assumptions of regression by examining the residuals: examine for linearity assumption, evaluate independence assumption, evaluate normal distribution assumption, and examine for constant variance for all levels of X (homoscedasticity). Graphical analysis of residuals can plot residuals vs. X."
+    },
+    {
+      "type": "heading",
+      "text": "1. Residual Analysis for Linearity",
+      "level": 2
+    },
+    {
+      "type": "prose",
+      "content": "When residuals are plotted against X, a linear relationship will show residuals randomly scattered around zero with no pattern. A non-linear relationship will show a systematic curved pattern in the residuals."
+    },
+    {
+      "type": "heading",
+      "text": "2. Residual Analysis for Independence",
+      "level": 2
+    },
+    {
+      "type": "prose",
+      "content": "Independent residuals will show no systematic pattern when plotted against X. Non-independent residuals will show a trend or clustering, indicating the observations are not independent."
+    },
+    {
+      "type": "heading",
+      "text": "3. Residual Analysis for Normality",
+      "level": 2
+    },
+    {
+      "type": "prose",
+      "content": "When using a normal probability plot, normal errors will approximately display in a straight line."
+    },
+    {
+      "type": "heading",
+      "text": "4. Residual Analysis for Equal Variance",
+      "level": 2
+    },
+    {
+      "type": "prose",
+      "content": "When residuals are plotted against X, constant variance (homoscedasticity) will show residuals with a roughly even spread across all levels of X. Non-constant variance (heteroscedasticity) will show a funnel or fan shape."
+    },
+    {
+      "type": "callout",
+      "variant": "remember",
+      "title": "Summary of Residual Checks",
+      "content": "1. Linearity assumption — it should be a linear model. 2. Independence assumption — residual is not dependent on the independent variable. 3. Normality assumption — residuals are scattered like a normal distribution. 4. Equal variance assumption — the residual variance does not change with the independent variable."
+    },
+    {
+      "type": "heading",
+      "text": "Measure of Variation",
+      "level": 1
+    },
+    {
+      "type": "heading",
+      "text": "Measures of Variation",
+      "level": 2
+    },
+    {
+      "type": "formula",
+      "formulaId": "sum-of-squares-decomposition",
+      "label": "Sum of Squares Decomposition"
+    },
+    {
+      "type": "prose",
+      "content": "Total variation is made up of two parts: `SST = SSR + SSE`, where `SST = sum (Y_i - bar(Y))^2` is the Total Sum of Squares, `SSR = sum (hat(Y)_i - bar(Y))^2` is the Regression Sum of Squares, and `SSE = sum (Y_i - hat(Y)_i)^2` is the Error Sum of Squares. Here, `bar(Y)` = Mean value of the dependent variable, Y_i = Observed value of the dependent variable, `hat(Y)_i` = Predicted value of Y for the given X_i value."
+    },
+    {
+      "type": "heading",
+      "text": "SST, SSR, and SSE Interpretation",
+      "level": 2
+    },
+    {
+      "type": "table",
+      "title": "Measures of Variation",
+      "headers": [
+        "Measure",
+        "Full Name",
+        "Interpretation"
+      ],
+      "rows": [
+        [
+          "SST",
+          "Total Sum of Squares (Total Variation)",
+          "Measures the variation of the Y_i values around their mean bar(Y)"
+        ],
+        [
+          "SSR",
+          "Regression Sum of Squares (Explained Variation)",
+          "Variation attributable to the relationship between X and Y"
+        ],
+        [
+          "SSE",
+          "Error Sum of Squares (Unexplained Variation)",
+          "Variation in Y attributable to factors other than X"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Coefficient of Determination, r^2",
+      "level": 2
+    },
+    {
+      "type": "formula",
+      "formulaId": "coefficient-of-determination",
+      "label": "Coefficient of Determination (R^2)"
+    },
+    {
+      "type": "prose",
+      "content": "The coefficient of determination is the portion of the total variation in the dependent variable that is explained by variation in the independent variable. The coefficient of determination is also called r-squared and is denoted as r^2. Note: `0 <= r^2 <= 1`."
+    },
+    {
+      "type": "heading",
+      "text": "Examples of Approximate r^2 Values",
+      "level": 2
+    },
+    {
+      "type": "prose",
+      "content": "`r^2 = 1` indicates a perfect linear fit (all points lie exactly on the line). `0 < r^2 < 1` indicates a partial linear fit (points scatter around the line). `r^2 = 0` indicates no linear relationship (the regression line explains none of the variation)."
+    },
+    {
+      "type": "heading",
+      "text": "r^2 from Excel Output",
+      "level": 2
+    },
+    {
+      "type": "prose",
+      "content": "From the Excel output: `r^2 = SSR / SST = 18934.9348 / 32600.5000 = 0.58082`. 58.08% of the variation in house prices is explained by variation in square feet. (Model Fit)"
+    },
+    {
+      "type": "heading",
+      "text": "Standard Error of Estimate",
+      "level": 2
+    },
+    {
+      "type": "formula",
+      "formulaId": "standard-error-of-estimate",
+      "label": "Standard Error of Estimate"
+    },
+    {
+      "type": "prose",
+      "content": "The standard deviation of the variation of observations around the regression line is estimated by `S_(YX) = sqrt(SSE / (n - 2))`. Where SSE = error sum of squares, n = sample size."
+    },
+    {
+      "type": "prose",
+      "content": "From the Excel output: S_(YX) = 41.33032."
+    },
+    {
+      "type": "heading",
+      "text": "Comparing Standard Errors",
+      "level": 2
+    },
+    {
+      "type": "prose",
+      "content": "S_(YX) is a measure of the variation of observed Y values from the regression line. A small S_(YX) indicates points are close to the line; a large S_(YX) indicates points are far from the line. The magnitude of S_(YX) should always be judged relative to the size of the Y values in the sample data. i.e., S_(YX) = $41.33K is moderately small relative to house prices in the $200K – $400K range."
+    },
+    {
+      "type": "heading",
+      "text": "Inferences About the Slope",
+      "level": 1
+    },
+    {
+      "type": "heading",
+      "text": "Standard Error of the Slope",
+      "level": 2
+    },
+    {
+      "type": "formula",
+      "formulaId": "standard-error-of-slope",
+      "label": "Standard Error of Slope Coefficient"
+    },
+    {
+      "type": "prose",
+      "content": "The standard error of the regression slope coefficient (b_1) is estimated by `S_(b_1) = S_(YX) / SSX = S_(YX) / sqrt(sum (X_i - bar(X))^2)`. Where S_(b_1) = estimate of the standard error of the slope, `S_(YX) = sqrt(SSE / (n - 2))` = standard error of the estimate."
+    },
+    {
+      "type": "heading",
+      "text": "t-Test for the Slope",
+      "level": 2
+    },
+    {
+      "type": "prose",
+      "content": "t test for a population slope: Is there a linear relationship between X and Y?"
+    },
+    {
+      "type": "callout",
+      "variant": "note",
+      "title": "Hypotheses",
+      "content": "H0: `beta_1 = 0` (no linear relationship). H1: `beta_1 != 0` (linear relationship does exist)."
+    },
+    {
+      "type": "formula",
+      "formulaId": "t-test-for-slope",
+      "label": "t-Test for Slope"
+    },
+    {
+      "type": "prose",
+      "content": "Where: b_1 = regression slope coefficient, `beta_1` = hypothesized slope, S_(b_1) = standard error of the slope, d.f. = n - 2."
+    },
+    {
+      "type": "heading",
+      "text": "t-Test Example",
+      "level": 2
+    },
+    {
+      "type": "example",
+      "title": "Testing the Slope in the House Price Model",
+      "steps": [
+        {
+          "label": "Data",
+          "content": "House Price ($1000s): 245, 312, 279, 308, 199, 219, 405, 324, 319, 255. Square Feet: 1400, 1600, 1700, 1875, 1100, 1550, 2350, 2450, 1425, 1700. Estimated Regression Equation: house price = 98.25 + 0.1098 (sq.ft.). The slope of this model is 0.1098.",
+          "formula": ""
+        },
+        {
+          "label": "From Excel output",
+          "content": "b_1 = 0.10977, S_(b_1) = 0.03297, t Stat = 3.32938, P-value = 0.01039.",
+          "formula": ""
+        },
+        {
+          "label": "Step 1: Hypotheses",
+          "content": "H0: `beta_1 = 0`. H1: `beta_1 != 0`.",
+          "formula": ""
+        },
+        {
+          "label": "Step 2: Test statistic",
+          "content": "t = b_1 / S_(b_1) = 0.10977 / 0.03297 = 3.33. d.f. = 10 - 2 = 8. alpha/2 = 0.025.",
+          "formula": "t = (b_1) / (S_(b_1))"
+        },
+        {
+          "label": "Step 3: Decision",
+          "content": "Critical t(8, alpha/2 = 0.025) = +/-2.30. t = 3.33 > 2.30. Reject H0. There is sufficient evidence that square footage affects house price.",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Summary",
+      "level": 1
+    },
+    {
+      "type": "prose",
+      "content": "The key purpose of linear regression is to model the relationship between predictors (also known as independent variables) and the outcome (dependent variable). In Linear Regression: Independent variables (continuous/discrete), Dependent variables (continuous)."
+    },
+    {
+      "type": "callout",
+      "variant": "remember",
+      "title": "Model Building, Evaluation, and Deployment",
+      "content": "Model Building: Least Square Method. Model Evaluation: R-square, standard error. Model Deployment: Prediction."
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Important Note",
+      "content": "Least Square Calculation is not required in COMP1016. Learning Focus: Concepts, How to interpret findings from output, measure of variation (SSR, SST, R-square value, standard error of estimate, standard error of slope coefficient). Question: What are the outputs from Least Square Method?"
+    },
+    {
+      "type": "heading",
+      "text": "Lecture Summary",
+      "level": 2
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Topic",
+        "Key Points"
+      ],
+      "rows": [
+        [
+          "Simple Linear Regression",
+          "`hat(Y) = b_0 + b_1 X`. Predicts dependent variable from one independent variable."
+        ],
+        [
+          "Least Squares Method",
+          "Minimizes `sum (Y_i - hat(Y)_i)^2`. Calculation NOT required — focus on interpreting output."
+        ],
+        [
+          "R-Square",
+          "`r^2 = SSR/SST. Proportion of variance in Y explained by X. Range: 0 to 1.`"
+        ],
+        [
+          "Standard Error",
+          "`S_e = sqrt(SSE/(n-2)). Measures average distance of observed values from the regression line.`"
+        ],
+        [
+          "Slope Significance",
+          "`t = b_1/S_(b_1). If |t| > t_critical, reject H0: beta_1 = 0 (X affects Y).`"
+        ],
+        [
+          "Assumptions",
+          "Linearity, independence, normality of residuals, equal variance (homoscedasticity)."
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Tutorials",
+      "level": 2
+    },
+    {
+      "type": "example",
+      "title": "Tutorial 1: Cholesterol and Exercise",
+      "steps": [
+        {
+          "label": "Problem",
+          "content": "Data on levels of cholesterol in a group of people doing daily exercise for three months. Physical exercises tend to be associated with lower cholesterol levels.",
+          "formula": ""
+        },
+        {
+          "label": "Q1: Dependent Variable",
+          "content": "Cholesterol level is the dependent variable (outcome). Exercise is the independent variable (predictor). We want to understand how exercise explains or predicts cholesterol levels, not the other way around.",
+          "formula": ""
+        },
+        {
+          "label": "Q2: Model Components",
+          "content": "Y = cholesterol level (dependent variable)\nX = minutes of daily exercise (independent variable)\ne = error term (random variation not explained by X)\nb_{0} = intercept (predicted cholesterol when X = 0)\nb_{1} = slope (change in cholesterol per additional minute of exercise)",
+          "formula": ""
+        },
+        {
+          "label": "Q3: Prediction",
+          "content": "To predict cholesterol for X = 15 minutes of daily exercise, we first need the estimated regression equation ŷ = b_{0} + b_{1}X from fitting the model to the cholesterol data. Once we have b_{0} and b_{1}, substitute X = 15:\n\nŷ = b_{0} + b_{1} * 15\n\nThe specific numerical answer depends on the regression coefficients obtained from the cholesterol dataset. Without the fitted equation, we cannot compute a numerical prediction. The key point is the method: plug X = 15 into the estimated regression line."
+        },
+        {
+          "label": "Note",
+          "content": "In practice, after fitting the regression model to the cholesterol data, you would obtain b_{0} (intercept) and b_{1} (slope). A negative b_{1} would indicate that more exercise is associated with lower cholesterol, consistent with the expectation that physical exercise reduces cholesterol levels."
+        }
+      ]
+    },
+    {
+      "type": "example",
+      "title": "Tutorial 2: Interpreting Regression Output",
+      "steps": [
+        {
+          "label": "Given Output",
+          "content": "Regression Statistics: Multiple R = 0.76211, R Square = 0.58082, Adjusted R Square = 0.52842, Standard Error = 41.33032, Observations = 10. ANOVA: Regression SS = 18934.9348, Residual SS = 13665.5652, Total SS = 32600.5000. Coefficients: Intercept = 98.24833, Square Feet = 0.10977 (SE = 0.03297, t = 3.329, p = 0.01039).",
+          "formula": ""
+        },
+        {
+          "label": "Q1: R-Square Interpretation",
+          "content": "R^2 = 0.58082 means that approximately 58% of the variation in the dependent variable (e.g., house price) is explained by the independent variable (square footage). The remaining 42% is unexplained variation captured by the error term.",
+          "formula": ""
+        },
+        {
+          "label": "Q2: Identify Statistics",
+          "content": "SST (Total Sum of Squares) = 32600.5000\nSSR (Regression Sum of Squares) = 18934.9348\nSSE (Error Sum of Squares) = 13665.5652\nb_{1} (Slope) = 0.10977\nb_{0} (Intercept) = 98.24833\nS_YX (Standard Error of Estimate) = 41.33032\nS_b1 (Standard Error of Slope) = 0.03297",
+          "formula": ""
+        },
+        {
+          "label": "Verification",
+          "content": "Check: R^2 = SSR/SST = 18934.9348/32600.5 = 0.5808 ✓\nCheck: t = b_{1}/S_b1 = 0.10977/0.03297 = 3.329 ✓\nSince p = 0.01039 < 0.05, the slope is statistically significant."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Interactive Tools",
+      "level": 2
+    },
+    {
+      "type": "interactive",
+      "toolType": "regression-playground",
+      "config": {},
+      "caption": "Switch X/Y axes, toggle OLS regression, and watch formulas update in real time"
+    },
+    {
+      "type": "heading",
+      "text": "Practice Exercises",
+      "level": 2
+    },
+    {
+      "type": "exercise-ref",
+      "exerciseId": "l09-mcq-1",
+      "prompt": "Test your understanding of R-squared."
+    },
+    {
+      "type": "exercise-ref",
+      "exerciseId": "l09-numerical-1",
+      "prompt": "Calculate R-squared from SST and SSR."
+    },
+    {
+      "type": "exercise-ref",
+      "exerciseId": "l09-formula-match-1",
+      "prompt": "Identify the least squares slope estimate."
+    }
+  ]
+}

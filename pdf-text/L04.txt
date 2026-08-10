@@ -1,0 +1,1262 @@
+COMP1016 Mathematical Methods for
+Business Computing
+HYPOTHESIS TESTING ­ ONE SAMPLE TEST
+
+BY DR. WILSON YU 2024-25 2ND SEMESTER
+1
+
+Lecture 4 Outline
+· Section 1: Concept of Hypothesis Testing
+· Section 2: Hypothesis Tests for the Mean - Critical Value Approach - p-value Approach
+· Section 3: Hypothesis Tests for Proportions
+
+Learning Path
+
+Data Types
+
+Continuous Categorical
+
+Test of Means
+Test of Proportions
+Test of Variance
+Test for Independence
+
+Z-test
+
+One Sample
+
+T-test ANOVA Z-test
+
+One Sample
+Two Samples
+2+ Samples (Effects of Factors)
+
+Independent Samples
+Paired Samples
+
+F-Test Chi-square Test
+
+Goodness of Fit Test
+Test for Independence
+
+Section 1
+
+Concept of Hypothesis Testing
+
+4
+
+What is a Hypothesis?
+A hypothesis is a claim (assumption) about a population parameter:
+ population mean Example: The mean monthly cell phone bill in this city is  = $42
+ population proportion Example: The proportion of adults in this city with cell phones is  = 0.68
+5 Chap 9-5
+
+The Null Hypothesis, H0
+
+1. States the claim or assertion to be tested
+
+Example: The average number of TV sets in U.S. Homes is equal
+to three, H0 :  = 3
+2. Is always about a population parameter, not about a sample statistic
+
+H0 :  = 3
+
+H0 : X = 3
+
+3. Begin with the assumption that the null hypothesis is true, similar to the notion of innocent until proven guilty.
+4. Always contains "=" , "" or "" sign. May or may not be rejected
+6 Chap 9-6
+
+The Hypothesis Testing Process
+Claim: The population mean age is 50.  H0:  = 50, H1:   50 Sample the population and find sample mean.
+Suppose the sample mean age was X = 20. This is significantly lower than the claimed mean population age of 50. If the null hypothesis were true, the probability of getting such a different sample mean would be very small, so you reject the null hypothesis . In other words, getting a sample mean of 20 is so unlikely if the population mean was 50, you conclude that the population mean must not be 50.
+7 Chap 9-7
+
+The Hypothesis Testing Process
+(continued)
+Sampling Distribution of X
+
+20
+If it is unlikely that you would get a sample mean of this value ...
+
+ = 50 If H0 is true
+... When in fact this were the population mean...
+
+X ... then you reject the null hypothesis
+that  = 50.
+8 Chap 9-8
+
+The Test Statistic and Critical Values
+If the sample mean is close to the assumed population mean, the null hypothesis is not rejected.
+If the sample mean is far from the assumed population mean, the null hypothesis is rejected.
+How far is "far enough" to reject H0?
+The critical value of a test statistic answers the question of how far is far enough.
+9 Chap 9-9
+
+The Test Statistic and Critical Values
+Sampling Distribution of the test statistic
+
+Region of Rejection
+
+Region of Non-Rejection
+Critical Values
+
+Region of Rejection
+
+"Too Far Away" From Mean of Sampling Distribution
+10 Chap 9-
+10
+
+Level of Significance and the Rejection Region
+
+H0:  = 3 H1:   3
+ /2
+
+Level of significance =   /2
+
+0
+
+Critical values
+
+Rejection Region
+
+This is a two-tail test because there is a rejection region in both tails
+
+Suppose H0 is true, what is the chance that the result falls into rejection region?
+
+11 Chap 9-
+11
+
+Section 2
+
+Hypothesis Tests for the Mean
+
+12
+
+Hypothesis Tests for the Mean
+
+Hypothesis Tests for 
+
+ Known (Z test)
+
+ Unknown (t test)
+
+13 Chap 9-
+13
+
+Z Test of Hypothesis for the Mean ( Known)
+Convert sample statistic ( X ) to a ZSTAT test statistic
+Hypothesis Tests for 
+
+KKnnoowwnn (Z test)
+The test statistic is:
+
+ZSTAT =
+
+X- 
+
+n
+
+UUnnkknnoowwnn (t test)
+14 Chap 9-
+14
+
+Critical Value Approach to Testing
+For a two-tail test for the mean,  known:
+Convert sample statistic ( X) to test statistic (ZSTAT)
+Determine the critical Z values for a specified level of significance  from a table or computer Decision Rule: If the test statistic falls in the rejection region, reject H0 ; otherwise do not reject H0
+15 Chap 9-
+15
+
+Two-Tail Tests
+
+ There are two
+
+cutoff values
+
+(critical values),
+
+defining the regions of
+
+/2
+
+rejection
+
+Reject H0
+-Z/2
+Lower critical value
+
+H0:  = 3 H1:   3
+3
+Do not reject H0
+0
+
+/2
+
+X
+
+Reject H0
+
++Z/2
+
+Z
+
+Upper critical value
+
+16 Chap 9-
+16
+
+Steps in Hypothesis Testing (Critical Value)
+1. State the null hypothesis, H0 and the alternative hypothesis, H1 2. Choose the level of significance, , and the sample size, n 3. Determine the appropriate test statistic and sampling distribution 4. Determine the critical values that divide the rejection and
+nonrejection regions 5. Collect data and compute the value of the test statistic 6. Make the statistical decision and state the managerial conclusion.
+If the test statistic falls into the nonrejection region, do not reject the null hypothesis H0. If the test statistic falls into the rejection region, reject the null hypothesis. Express the managerial conclusion in the context of the problem
+17 Chap 9-
+17
+
+Hypothesis Testing Example
+Test the claim that the true mean # of TV sets in US homes is equal to 3. (Assume  = 0.8)
+1. State the appropriate null and alternative hypotheses
+ H0:  = 3 H1:   3 (This is a two-tail test) 2. Specify the desired level of significance and the
+sample size  Suppose that  = 0.05 and n = 100 are chosen
+for this test
+
+Hypothesis Testing Example
+
+3. Determine the appropriate technique   is assumed known so this is a Z test.
+4. Determine the critical values
+
+(continued)
+
+ For  = 0.05 the critical Z values are ±1.96
+
+5. Collect the data and compute the test statistic
+
+ Suppose the sample results are
+
+n = 100, X = 2.84 ( = 0.8 is assumed known)
+
+So the test statistic is:
+
+ZSTAT =
+
+X- 
+
+=
+
+2.84 - 3 0.8
+
+= - .16 = -2.0 .08
+
+n
+
+100
+
+19 Chap 9-
+19
+
+Hypothesis Testing Example
+6. Is the test statistic in the rejection region? (continued)
+
+/2 = 0.025
+
+Reject H0 if ZSTAT < -1.96 or ZSTAT > 1.96; otherwise do
+not reject H0
+
+Reject H0
+-Z/2 = -1.96
+
+/2 = 0.025
+
+Do not reject H0
+
+Reject H0
+
+0 +Z/2 = +1.96
+
+Here, ZSTAT = -2.0 < -1.96, so the test statistic is in the rejection region
+
+Since ZSTAT = -2.0 < -1.96, reject the null hypothesis and conclude statistically that the mean number of TVs in US homes
+is not equal to 3
+
+p-Value Approach to Testing
+p-value: Probability of obtaining a test statistic equal to or more extreme than the observed sample value given H0 is true  The p-value is also called the observed level of significance
+Compare the p-value with 
+ If p-value <  , reject H0  If p-value   , do not reject H0
+21 Chap 9-
+21
+
+Steps in Hypothesis Testing (p-value)
+1. State the null hypothesis, H0 and the alternative hypothesis, H1
+2. Choose the level of significance, , and the sample size, n
+3. Determine the appropriate test statistic and sampling distribution
+4. Collect data and compute the value of the test statistic and the p-value
+5. Make the statistical decision and state the managerial conclusion. If the p-value is <  then reject H0, otherwise do not reject H0. State the managerial conclusion in the context of the problem
+22 Chap 9-
+22
+
+p-value Hypothesis Testing Example
+Test the claim that the true mean # of TV sets in US homes is equal to 3. (Assume  = 0.8)
+1. State the appropriate null and alternative hypotheses
+ H0:  = 3 H1:   3 (This is a two-tail test) 2. Specify the desired level of significance and the
+sample size  Suppose that  = 0.05 and n = 100 are chosen
+for this test
+
+p-value Hypothesis Testing Example
+(continued)
+3. Determine the appropriate technique   is assumed known so this is a Z test.
+4. Collect the data, compute the test statistic and the p-value  Suppose the sample results are n = 100, X = 2.84 ( = 0.8 is assumed known) So the test statistic is:
+
+ZSTAT =
+
+X -  = 2.84 - 3 = - .16 = -2.0
+
+
+
+0.8
+
+.08
+
+n
+
+100
+
+24 Chap 9-
+24
+
+p-Value Hypothesis Testing Example: Calculating the p-value
+4. (continued) Calculate the p-value.
+ How likely is it to get a ZSTAT of -2 (or something further from the mean (0), in either direction) if H0 is true?
+
+P(Z < -2.0) = 0.0228
+
+P(Z > 2.0) = 0.0228
+
+-2.0
+
+0
+
+2.0
+
+Z
+
+p-value = 0.0228 + 0.0228 = 0.0456
+
+5. Is the p-value < ?
+
+ Since p-value = 0.0456 <  = 0.05 Reject H0
+
+ There is sufficient evidence to conclude the average number of TVs
+
+in US homes is not equal to 3.
+
+25 Chap 9-
+25
+
+t Test of Hypothesis for the Mean ( Unknown)
+ Convert sample statistic ( X ) to a tSTAT test statistic
+Hypothesis Tests for 
+
+KKnnoowwnn (Z test)
+
+UUnnkknnoowwnn (t test)
+The test statistic is:
+
+tSTAT =
+
+X- S
+
+n
+
+26 Chap 9-
+26
+
+Example: Two-Tail Test ( Unknown)
+
+The average cost of a hotel room in New York is said to be $168 per night. To determine if this is true, a random sample of 25 hotels is taken and resulted in an sample mean of $172.50 and an S of $15.40. Test the appropriate hypotheses at  = 0.05. (Assume the population distribution is normal)
+
+H0:  = 168 H1:   168
+
+27 Chap 9-
+27
+
+Example Solution: Two-Tail t Test
+
+H0:  = 168 H1:   168
+
+/2=.025
+
+/2=.025
+
+ = 0.05 n = 25, df = 25-1=24  is unknown, so use a t statistic Critical Value:
+±t24,0.025 = ± 2.0639
+
+Reject H0
+-t 24,0.025 -2.0639
+
+Do not reject H0
+0
+1.46
+
+t
+
+Reject 24,0.025
+
+H0
+
+2.0639
+
+tSTAT =
+
+X- S
+
+=
+
+172.50 -168 15.40
+
+= 1.46
+
+n
+
+25
+
+Do not reject H0: insufficient evidence that true mean cost is different than $168
+
+28 Chap 9-
+28
+
+Connection of Two Tail Tests to Confidence Intervals
+ For X = 172.5, S = 15.40 and n = 25, the 95% confidence interval for µ is:
+172.5 - (2.0639) 15.4/ 25 to 172.5 + (2.0639) 15.4/ 25
+166.14    178.86
+ Since this interval contains the Hypothesized mean (168), we do not reject the null hypothesis at  = 0.05
+29 Chap 9-
+29
+
+One-Tail Tests
+
+In many cases, the alternative hypothesis focuses on a
+
+particular direction
+
+H0:   3 H1:  < 3
+
+This is a lower-tail test since the alternative hypothesis is focused on the lower tail below the mean of 3
+
+H0:   3 H1:  > 3
+
+This is an upper-tail test since the alternative hypothesis is focused on the upper tail above the mean of 3
+
+30 Chap 9-
+30
+
+Lower-Tail Tests (test if  < 3)
+
+ There is only one critical value, since the rejection area is in only one tail
+
+
+H0:   3 Want to H1:  < 3 prove  < 3
+
+ Determine if there is
+
+Reject H0
+
+sufficient evidence to
+
+-Z or -t
+
+reject the null
+
+Do not reject H0
+0
+
+
+hypothesis in favor of the alternative
+
+Critical value
+
+hypothesis.
+
+Z or t
+31 Chap 9-
+31
+
+Upper-Tail Tests (test if  > 3)
+
+ There is only one critical value, since the rejection area is in only one tail
+ Determine if there is sufficient evidence to reject the null hypothesis in favor of the alternative hypothesis.
+
+H0:   3 H1:  > 3
+
+Want to prove  > 3
+
+
+
+Do not reject H0
+0
+
+
+Reject H0
+Z or t
+
+Critical value
+
+32 Chap 9-
+32
+
+Example: Upper-Tail t Test for Mean ( unknown)
+A phone industry manager thinks that customer monthly cell phone bills have increased, and now average over $52 per month. The company wishes to test this claim. Assume a normal population from 25 samples, where the sample mean is $53.1. So what to do now?
+Step 1: Form a hypothesis test:
+H0:   52 the average is not over $52 per month H1:  > 52 the average is greater than $52 per month
+(i.e., sufficient evidence exists to support the manager's claim)
+33 Chap 9-
+33
+
+Example Solution: Find Rejection Region
+
+Step 2: Form the rejection region
+
+(continued)
+
+Suppose that  = 0.10 is chosen for this test and n = 25. Find
+
+the rejection region:
+
+Reject H0
+
+ = 0.10
+
+Do not reject H0
+
+Reject H0
+
+0
+
+1.318
+
+Reject H0 if tSTAT > 1.318
+
+34 Chap 9-
+34
+
+Example Solution: Test Statistic and decision
+
+Step 3: compute the test statistic
+
+(continued)
+
+A sample of 25 is taken with the following results: n = 25,  = 53.1, and
+
+S = 10. Then the test statistic is:
+
+X -  53.1 - 52
+
+t = STAT
+
+= S
+
+10
+
+= 0.55
+
+n
+
+25
+
+Step 4: Reach a decision
+
+Reject H0
+ = 0.10
+
+Do not reject H0
+0
+
+1.318 Reject H0
+
+tSTAT = 0.55
+
+Do not reject H0 since tSTAT  1.318. There is not sufficient evidence that the mean bill is over $52
+35 Chap 9-
+35
+
+Example: Utilizing The p-value for The Test
+Calculate the p-value and compare to 
+
+p-value = .2937
+Reject H0  = .10
+
+0
+
+Do not reject H0
+
+1.318
+
+tSTAT = .55
+
+Reject H0
+
+Do not reject H0 since p-value = .2937 >  = .10
+
+36 Chap 9-
+36
+
+Section 3
+
+Hypothesis Tests for Proportions
+
+37 37
+
+Hypothesis Tests for Proportions
+Involves categorical variables Two possible outcomes  Possesses characteristic of interest  Does not possess characteristic of interest Fraction or proportion of the population in the category of interest is denoted by 
+38
+
+Proportions
+
+Sample proportion in the category of interest is denoted by p
+
+p=
+
+X
+
+number in category of interest in sample =
+
+n
+
+sample size
+
+When both n and n(1-) are at least 5, p can be approximated by a normal distribution with mean and standard deviation
+
+p = 
+
+p =
+
+ (1- )
+n
+
+39 Chap 9-
+39
+
+Hypothesis Tests for Proportions
+
+The sampling distribution of p is approximately normal, so the test statistic is a ZSTAT value:
+
+ZSTAT =
+
+p- (1 - )
+n
+
+Hypothesis Tests for p
+
+n  5 and
+n(1-)  5
+
+n < 5 or
+n(1-) < 5
+Not discussed here
+
+40 Chap 9-
+40
+
+Example: Z Test for Proportion
+
+A marketing company claims that it receives 8% responses from its mailing. To test this claim, a random sample of 500 were surveyed with 25 responses. Test at the  = 0.05 significance level.
+
+Check:
+ n  = (500)(.08) = 40
+n(1-) = (500)(.92) = 460
+
+41 Chap 9-
+41
+
+Z Test for Proportion: Solution
+
+H0:  = 0.08 H1:   0.08
+ = 0.05
+
+ZSTAT =
+
+n = 500, p = 0.05 Critical Values: ± 1.96
+
+Reject
+
+Reject
+
+.025
+-1.96 0
+-2.47
+
+.025
+1.96 z
+
+Test Statistic:
+
+p -  = .05 - .08 = -2.47  (1 -  ) .08(1 - .08)
+
+n
+
+500
+
+Decision:
+Reject H0 at  = 0.05
+Conclusion:
+There is sufficient evidence to reject the company's claim of 8% response rate.
+42
+
+p-Value Solution
+
+Calculate the p-value and compare to 
+(For a two-tail test the p-value is always two-tail)
+
+Reject H0 /2 = .025
+
+Do not reject H0
+
+Reject H0 /2 = .025
+
+0.0068
+
+0.0068
+
+-1.96
+
+0
+
+1.96
+
+p-value = 0.0136:
+P(Z  -2.47) + P(Z  2.47) = 2(0.0068) = 0.0136
+
+Z = -2.47
+
+Z = 2.47
+
+Reject H0 since p-value = 0.0136 <  = 0.05
+
+43 Chap 9-
+43
+
+Possible Errors in Hypothesis Test Decision Making
+
+Possible Hypothesis Test Outcomes
+
+Actual Situation
+
+Decision
+
+H0 True
+
+H0 False
+
+Do Not Reject H0
+Reject H0
+
+No Error Probability 1 - 
+Type I Error Probability 
+
+Type II Error Probability 
+No Error Probability 1 - 
+
+The confidence coefficient (1-) is the probability of not rejecting H0 when it is true.
+
+The confidence level of a hypothesis test is (1-)*100%.
+
+The power of a statistical test (1-) is the probability of rejecting H0 when it is
+
+false.
+
+44 Chap 9-
+44
+
+Type I & II Error Relationship
+
+Type I and Type II errors cannot happen at the same time
+ A Type I error can only occur if H0 is true  A Type II error can only occur if H0 is false If Type I error probability (  ) , then Type II error probability (  )
+
+All else equal,
+
+
+
+when the difference between hypothesized
+
+parameter and its true value
+
+  when 
+
+  when 
+
+  when n
+
+45 Chap 9-
+45
+
+Possible Errors in Hypothesis Test (Confusion Matrix)
+
+Possible Hypothesis Test Outcomes
+
+Actual Situation
+
+Decision
+
+H0 True
+
+H0 False
+
+FALSE NEGATIVE
+
+Do Not Reject H0
+Reject H0
+FALSE POSITIVE
+
+No Error Probability 1 - 
+Type I Error Probability 
+
+Type II Error Probability 
+No Error Probability 1 - 
+
+The confidence coefficient (1-) is the probability of not rejecting H0 when it is true.
+
+The confidence level of a hypothesis test is (1-)*100%.
+
+The power of a statistical test (1-) is the probability of rejecting H0
+
+when it is false.
+
+46 Chap 9-
+46
+
+Confusion Matrix ­ Type I error
+
+Possible Hypothesis Test Outcomes
+
+Decision
+Do Not Reject H0 Reject H0
+
+H0 True
+No Error Probability 1 -  Type I Error Probability 
+
+H0 False
+By setting up the test at
+Type0I.I0E5rlreoverl of Prsoigbnaifibcailnitcye,the test
+allows 5% error (Type I
+No Errorerror).
+Probability 1 - 
+
+H0:  >= 52 H1:   52
+
+
+50.766
+
+Cut-off point
+
+52
+
+47 Chap 9-
+47
+
+Confusion Matrix ­ Type II error
+
+Possible Hypothesis Test Outcomes
+
+Decision
+
+H0 True
+
+Do Not Reject No Error
+
+H0
+
+Probability 1 - 
+
+Reject H0
+
+Type I Error Probability 
+
+H0 False (Say, true mean=50) Type II Error Probability 
+No Error Probability 1 - 
+
+Prob. of type II
+
+
+
+error = 
+
+50
+
+52
+
+Reject
+
+Do not reject
+
+H0:   52
+
+H0 :   52
+
+48
+
+Type II Error, 
+
+Suppose we do not reject H0:   52 when in fact the true mean is  = 50
+
+This is the true distribution of X if  = 50
+
+This is the range of X where H0 is not rejected
+Prob. of type II error = 
+
+50
+
+52
+
+Reject H0:   52
+
+Do not reject H0 :   52
+
+49
+
+Type II Error, 
+
+(continued)
+
+Suppose we do not reject H0:   52 when in fact the true mean is  = 50
+
+Here,  = P( X  cutoff ) if  = 50
+
+
+
+
+
+50
+
+52
+
+Reject H0:   52
+
+Do not reject H0 :   52
+
+50
+
+Calculating Type II error, 
+
+Suppose n = 64 ,  = 6 , and  = .05. True mean is  = 50
+
+
+
+6
+
+cutoff = X =  - Z
+(for H0 :   52)
+
+= 52 -1.645 n
+
+= 50.766 64
+
+So  = P( x  50.766 ) if  = 50
+
+
+
+50 50.766
+
+52
+
+Reject H0:   52
+
+Do not reject H0 :   52
+
+51
+
+Calculating Type II error, 
+(continued) Suppose n = 64 ,  = 6 , and  = 0.05. True mean is  = 50
+
+P(
+
+X
+
+
+
+50.766
+
+|
+
+
+
+=
+
+50)
+
+=
+
+ P
+ 
+
+Z
+
+
+
+50.766 -
+6 64
+
+50
+
+   
+
+=
+
+P(Z
+
+
+
+1.02)
+
+=
+
+1.0
+
+-
+
+0.8461
+
+=
+
+0.1539
+
+Power =1- = 0.8461
+
+Probability of type II error:
+ = 0.1539
+
+The probability of
+
+50 50.766
+
+52
+
+correctly rejecting a
+
+false null hypothesis is 0.8641
+
+Reject H0:   52
+
+Do not reject H0 :   52
+
+52
+
+If the level of significance increases
+
+BEFORE
+
+Reject H0:   52
+
+Do not reject H0 :   52
+
+
+
+50 50.766
+
+52
+
+AFTER
+
+increase
+
+ to 0.1
+
+
+
+ will drop (the area of  decreases)
+
+50
+Reject H0:   52
+
+52
+Do not reject H0 :   52
+
+53 Chap 9-
+53
+
+If the sample size increases...
+
+Reject H0:   52
+
+Do not reject H0 :   52
+
+
+
+50 50.766
+
+52
+
+n
+
+= 64
+P( X
+
+
+
+50.766
+
+|
+
+
+
+=
+
+50)
+
+=
+
+ P
+ 
+
+Z
+
+
+
+50.766 -
+6 64
+
+50
+
+   
+
+=
+
+P(Z
+
+
+
+1.02)
+
+=
+
+1.0
+
+-
+
+0.8461
+
+=
+
+0.1539
+
+n = 100
+50.766 - 50 P X  50.766  = 50 = P Z  6 100  = 0.102 ,    .
+
+= P Z  1.27
+
+= 1.0 - 0.8980
+
+54 Chap 9-
+54
+
+Tutorial 1
+Example: Hilltop Coffee
+FTC wants to check Hilltop's claim that its large can of coffee contains 3 pounds of coffee. The FTC director wants to perform a hypothesis test, with a .01 level of significance, to challenge Hilltop's claim as the director thinks that Hilltop is underfilling.
+Suppose a random sample of 36 cans provides a sample mean of,  = 2.92 pounds. Previous FTC tests show that the population standard deviation can be assumed to be 0.18 pounds. Also, normal distribution holds for the data.
+Hint:
+Step 1: what is the level of significance?
+Step 2: Is this a two-tails or one-tail test? What is H0? What is H1? Step 3: Calculate the test-statistic. Do you want to use t-test or z-test?
+Step 4: Choose either critical value approach or p-value approach
+55
+
+Tutorial 2
+A business travel magazine wants to classify transatlantic gateway airports according to the mean rating for the population of business travelers. A rating scale with a low score of 0 and a high score of 10 will be used, and airports with a population mean rating greater than 7 will be designated as superior service airports. A sample of 60 business travelers were surveyed at London's Heathrow Airport, which provided a sample mean rating of  =7.25, and a sample standard deviation of s = 1.052. Set the level of significance at 0.05. Do the data indicate that Heathrow should be designated as a superior service airport?
+· Hint:
+· Step 1: what is the level of significance?
+· Step 2: Is this a two-tails or one-tail test? What is H0? What is H1?
+· Step 3: Calculate the test-statistic. Do you want to use t-test or z-test?
+· Step 4: Choose either critical value approach or p-value approach
+56
+
+Tutorial 3
+Over the past year, 20% of the players at Pine Creek were women. In an effort to increase the proportion of women players, Pine Creek implemented a special promotion design to attract women golfers. The manager now wants to determine if the proportion of women players has increased. A random sample of 400 players were selected and 100 of the players were women. The level of significance is 0.05.
+· Hint: · Step 1: what is the level of significance? · Step 2: Is this a two-tails or one-tail test? What is H0? What is H1? · Step 3: Calculate the test-statistic. Do you want to use t-test or z-test? · Step 4: Choose either critical value approach or p-value approach
+57
+
+Lecture Summary
+Concept of Hypothesis Testing - Null Hypothesis and Alternative Hypothesis
+Hypothesis Tests for the Mean - Critical Value Approach and p-valued Approach - Can be two-tails or one-tail - Can be z-test or t-test
+Hypothesis Tests for Proportions - Always z-test, Critical Value Approach and p-valued Approach - Can be two-tails or one-tail
+Type I error and Type II error
+58
+
+Solution to Tutorial 1
+
+Example: Hilltop Coffee
+
+p -Value and Critical Value Approaches
+
+1. Develop the hypotheses.
+
+H0 : µ  3 Ha : µ  3
+
+2. Specify the level of significance.
+
+ = .01
+
+3. Compute the value of the test statistic.
+
+z = x - 0 = 2.92 - 3 = -2.67  n .18 36
+
+59
+
+Solution to Tutorial 1
+4. Compute p-value: For z=-2.67, we find that the lower tail area is 0.0038 5. Determine whether to reject H0 Because p-value .0038 <  = .01 We reject H0
+We conclude that Hilltop Coffee is underfilling cans.
+60
+
+Solution to Tutorial 2 (p-value approach)
+
+p-value approaches
+
+1. Determine the hypotheses.
+H0 :   7 Ha :   7 2. Specify the level of significance.
+ = .05
+
+3. Compute the value of the test statistic. t = x - 0 = 7.25 - 7 = 1.84 s n 1.052 60
+
+4. Compute the p-value. For t = 1.84, the p-value must be less than .05 (for t = 1.671) and greater than 0.25 (for t = 2.001).
+
+5. Determine whether to reject H0.
+
+Because p-value   = .05, we reject H0.
+
+Reject the null hypothesis. Heathrow should be classified as a superior
+
+service airport.
+
+61
+
+Solution to Tutorial 3
+
+1. Determine the hypotheses
+
+H0: p  .20 and Ha: p >.20
+
+2. Specify the level of significance.  = .05
+
+3. Compute the value of the test statistic.
+
+p =
+
+p0 (1- p0 ) =
+n
+
+.2(1- .2)
+= .02 400
+
+z = p - p0 = (.25) - .20 = 2.50
+
+p
+
+.02
+
+62
+
+Solution to Tutorial 3
+p-value Approach 4. Compute the p-value.
+For z = 2.5, lower tail area = .9938.
+p-value = (1- .9938) = .0062
+5. Determine whether to reject H0.
+Because p-value = .0062 < = .05, we reject H0.
+We conclude that the proportion of women players has increased.
+
+

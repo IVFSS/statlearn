@@ -1,0 +1,113 @@
+[
+  {
+    "id": "l03-mcq-1",
+    "type": "mcq",
+    "questionText": "What is the correct interpretation of a 95% confidence interval?",
+    "topicTags": ["confidence-interval", "interpretation"],
+    "difficulty": 1,
+    "timeEstimateSeconds": 60,
+    "explanationCorrect": "If we repeated the sampling process many times, 95% of the resulting confidence intervals would capture the true population parameter.",
+    "explanationIncorrect": "The parameter μ is fixed, not random. We cannot say there is a 95% probability μ is in a specific interval.",
+    "hints": [
+      { "level": 1, "text": "Think about what happens if we repeat the sampling process many times." },
+      { "level": 2, "text": "The 95% refers to the long-run capture rate of the procedure, not a probability statement about a single interval." }
+    ],
+    "config": {
+      "options": [
+        "If we repeated the sampling many times, 95% of the intervals would contain the true parameter",
+        "There is a 95% probability that the true parameter is in this specific interval",
+        "95% of the sample data falls within the interval",
+        "The interval contains 95% of the population"
+      ],
+      "correctIndex": 0,
+      "distractorExplanations": [
+        "",
+        "The parameter is fixed; the interval is random. The correct interpretation is about the long-run capture rate.",
+        "The interval is about the parameter, not about individual data points.",
+        "The interval estimates the parameter, not the range of individual values."
+      ]
+    }
+  },
+  {
+    "id": "l03-numerical-1",
+    "type": "numerical",
+    "questionText": "A sample of n = 64 has x̄ = 52 and σ = 16. Construct a 95% confidence interval for μ. What is the lower bound? (Round to 2 decimal places)",
+    "topicTags": ["confidence-interval", "z-interval"],
+    "difficulty": 2,
+    "timeEstimateSeconds": 90,
+    "explanationCorrect": "SE = 16/√64 = 2. Margin of error = 1.96 × 2 = 3.92. Lower bound = 52 - 3.92 = 48.08.",
+    "hints": [
+      { "level": 1, "text": "First find the standard error, then the margin of error using z* = 1.96 for 95%." },
+      { "level": 2, "text": "SE = σ/√n = 16/8 = 2. ME = 1.96 × 2 = 3.92." }
+    ],
+    "config": {
+      "correctValue": 48.08,
+      "tolerance": 0.01,
+      "unit": ""
+    }
+  },
+  {
+    "id": "l03-numerical-2",
+    "type": "numerical",
+    "questionText": "A sample of n = 25 has x̄ = 74 and s = 10. Construct a 95% confidence interval for μ (σ unknown). What is the margin of error? Use t* = 2.064. (Round to 2 decimal places)",
+    "topicTags": ["confidence-interval", "t-interval"],
+    "difficulty": 3,
+    "timeEstimateSeconds": 90,
+    "explanationCorrect": "SE = 10/√25 = 2. ME = t* × SE = 2.064 × 2 = 4.13.",
+    "hints": [
+      { "level": 1, "text": "With σ unknown, use t* instead of z* for the margin of error." },
+      { "level": 2, "text": "SE = s/√n = 10/5 = 2. ME = 2.064 × 2 = 4.128." }
+    ],
+    "config": {
+      "correctValue": 4.13,
+      "tolerance": 0.01,
+      "unit": ""
+    }
+  },
+  {
+    "id": "l03-mcq-2",
+    "type": "mcq",
+    "questionText": "How many degrees of freedom does the t-distribution have when n = 30?",
+    "topicTags": ["confidence-interval", "t-distribution"],
+    "difficulty": 1,
+    "timeEstimateSeconds": 60,
+    "explanationCorrect": "For a one-sample t-interval, df = n - 1 = 30 - 1 = 29.",
+    "explanationIncorrect": "The degrees of freedom for a one-sample t-test is always n - 1.",
+    "hints": [
+      { "level": 1, "text": "For a one-sample t-interval, df = n - 1." }
+    ],
+    "config": {
+      "options": [
+        "29",
+        "30",
+        "28",
+        "31"
+      ],
+      "correctIndex": 0,
+      "distractorExplanations": [
+        "",
+        "df = n - 1, not n.",
+        "28 would be n - 2.",
+        "31 would be n + 1."
+      ]
+    }
+  },
+  {
+    "id": "l03-numerical-3",
+    "type": "numerical",
+    "questionText": "You want a margin of error of at most 2 points with σ = 10 and 95% confidence (z* = 1.96). What minimum sample size is needed? (Round up to the nearest integer)",
+    "topicTags": ["confidence-interval", "sample-size"],
+    "difficulty": 3,
+    "timeEstimateSeconds": 90,
+    "explanationCorrect": "n = (z* × σ / m)² = (1.96 × 10 / 2)² = (9.8)² = 96.04. Round up to 97.",
+    "hints": [
+      { "level": 1, "text": "Use the sample size formula n = (z* × σ / m)²." },
+      { "level": 2, "text": "n = (1.96 × 10 / 2)² = 9.8² = 96.04. Always round up." }
+    ],
+    "config": {
+      "correctValue": 97,
+      "tolerance": 0,
+      "unit": ""
+    }
+  }
+]

@@ -1,0 +1,697 @@
+COMP1016 - Mathematical Methods for Business Computing
+VECTORS AND LINEAR TRANSFORMATION
+
+By Dr. Wilson YU 2024-25 2nd semester
+
+Section 1
+
+Vector Space
+
+2
+
+The Vector Space Rn
+Definition 1.
+Let (u1, u2 , ..., un ) be a sequence of n real numbers. The set of all such sequences is called n-space (or n-dimensional. space) and is denoted Rn.
+u1 is the first component of (u1, u2 , ..., un ) . u2 is the second component and so on.
+Example 1 · R2 is the collection of all sets of two ordered real numbers.
+For example, (0, 0) , (1, 2) and (-2, -3) are elements of R2.
+· R3 is the collection of all sets of three ordered real numbers. For example, (0, 0, 0) and (-1, 3, 4) are elements of R3.
+3
+
+The Vector Space Rn
+
+Definition 2.
+Let u = (u1, u2 , ..., un ) and v = (v1, v2 , ..., vn ) be two elements of Rn .
+We say that u and v are equal if u1 = v1, ..., un = vn. Thus two elements of Rn are equal if their corresponding components are equal.
+
+Definition 3.
+
+Let u = (u1, u2 , ..., un ) and v = (v1, v2 , ..., vn ) be elements of Rn and let c be a scalar. Addition and scalar multiplication are performed as follows:
+
+Addition: Scalar multiplication :
+
+u + v = (u1 + v1, ..., un + vn ) cu = (cu1, ..., cun )
+
+Question: If u = (1, 0), v = (1, 0, 3)  can u + v addition be performed?
+
+4
+
+The Vector Space Rn
+The set Rn with operations of componentwise addition and scalar multiplication is an example of a vector space, and its elements are called vectors. We shall henceforth interpret Rn to be a vector space. (We say that Rn is closed under addition and scalar multiplication).
+In general, if u and v are vectors in the same vector space, then u + v is the diagonal of the parallelogram defined by u and v.
+5
+
+Same Vector Space (Same Length)
+(0, 0) , (1, 2) and (-2, -3)  Same Length, belong to R2 (0, 1, 0) , (-2, -3)  Not the same vector space
+
+Possible actions in same vector space
+Vector Addition, Scalar multiplication
+Dot product, norm, angle, distance, Linear transformation
+Lecture 12's focus
+
+Actions can be performed if they ARE NOT in same vector space
+Projection or embedding ­ Map R3  R2
+Interesting topics in machine learning (Reduce dimensionality)
+
+Example 2
+Let u = ( ­1, 4, 3) and v = ( ­2, ­3, 1) be elements of R3. Find u + v and 3u.
+Solution: u + v = (­1, 4, 3) + (­ 2, ­3, 1) = (-3 ,1 ,4) 3u = 3 (­1, 4, 3) = (-3 ,12 ,9)
+Example 3 (addition)
+In R2 , consider the two elements (4, 1) and (2, 3). Find their sum and give a geometrical interpretation of this sum. we get (4, 1) + (2, 3) = (6, 4). The vector (6, 4), the sum, is the diagonal of the parallelogram.
+7
+
+Example 4 (Scalar multiplication) Consider the scalar multiple of the vector (3, 2) by 2, we get
+2(3, 2) = (6, 4) Observe in Figure below that (6, 4) is a vector in the same direction as (3, 2), and 2 times it in length.
+8
+
+Zero Vector
+The vector (0, 0, ..., 0), having n zero components, is called the zero vector of Rn and is denoted 0.
+Negative Vector The vector (­1)u is writing ­u and is called the negative of u. It is a vector having the same length (or magnitude) as u, but lies in the opposite direction to u.
+u
+-u Subtraction Subtraction is performed on element of Rn by subtracting corresponding components.
+9
+
+Theorem 1
+Let u, v, and w be vectors in Rn and let c and d be scalars. (a) u + v = v + u (b) u + (v + w) = (u + v) + w (c) u + 0 = 0 + u = u (d) u + (­u) = 0 (e) c(u + v) = cu + cv (f) (c + d)u = cu + du (g) c(du) = (cd)u (h) 1u = u
+Commutativity of vector addition
+u+v=v+u
+10
+
+Example 5 Let u = (2, 5, ­3), v = ( ­4, 1, 9), w = (4, 0, 2) in the vector space R3. Determine the vector 2u ­ 3v + w. Solution
+2u - 3v + w = 2(2, 5, - 3) - 3(-4,1, 9) + (4, 0, 2) = (4,10, - 6) - (-12, 3, 27) + (4, 0, 2) = (4 +12 + 4,10 - 3 + 0, - 6 - 27 + 2) = (20, 7, - 31)
+11
+
+Column vector
+
+Row vector: u = (u1, u2, ..., un )
+
+u1 
+
+Column vector:
+
+ 
+
+
+
+ 
+
+un 
+
+We defined addition and scalar multiplication of column vectors in Rn in a component-wise manner:
+
+u1  v1   u1 + v1 
+
+u1  cu1 
+
+   +    =    and c   =   
+
+un  vn  un + vn 
+
+un  cun 
+
+12
+
+Section 2
+
+Dot Product, Norm, Angle and Distance
+
+13
+
+Dot Product, Norm, Angle, and Distance
+
+Definition
+
+Let u = (u1, u2 , ..., un ) and v = (v1, v2 , ..., vn ) be two vectors in Rn.
+
+The dot product of u and v is denoted u.v and is defined
+
+by
+
+u  v = u1v1 +.  + unvn
+
+The dot product assigns a real number to each pair of vectors.
+
+Example 6
+
+Find the dot product of
+
+Solution
+
+u = (1, ­2, 4) and v = (3, 0, 2)
+
+u  v = (1 3) + (-2  0) + (4  2)
+
+= 3+ 0+8
+
+= 11 14
+
+Properties of the Dot Product
+
+Let u, v, and w be vectors in Rn and let c be a scalar. Then 1. u.v = v.u 2. (u + v).w = u.w + v.w 3. cu.v = c(u.v) = u.cv 4. u.u  0, and u.u = 0 if and only if u = 0
+
+Proof
+
+1. Let u = (u1, u2 , ..., un ) and v = (v1, v2 , ..., vn ). We get u  v = u1v1 +  + unvn = v1u1 +  + vnun by the commutativ e property of real numbers
+
+= vu
+
+4. u  u = u1u1 +  + unun = (u1 )2 +  + (un )2
+
+(u1 )2 +  + (un )2  0, thus u  u  0.
+
+(u1 )2 +  + (un )2 = 0, if and only if u1 = 0, , un = 0.
+
+Thus u u = 0 if and only if u = 0.
+
+15
+
+Norm of a Vector in Rn
+
+Norm of u = length of u
+
+Definition
+The norm (length or magnitude) of a vector u = (u1, ..., un) in Rn is denoted ||u|| and defined by
+u = (u1 )2 ++ (un )2
+Note: The norm of a vector can also be written in terms of the dot product u = u u
+16
+
+Example 7
+Find the norm of each of the vectors u = (1, 3, 5) of R3 and v = (3, 0, 1, 4) of R4. Solution u = (1)2 + (3)2 + (5)2 = 1+ 9 + 25 = 35
+v = (3)2 + (0)2 + (1)2 + (4)2 = 9 + 0 +1+16 = 26
+
+Definition
+
+A unit vector is a vector whose norm is 1.
+
+If v is a nonzero vector, then the vector
+
+is
+
+a
+
+unit
+
+vector
+
+in
+
+the
+
+direction u
+
+=
+
+of1 v
+v
+
+v.
+
+This procedure of constructing a unit vector in the same direction as a given vector is called normalizing the vector.
+
+Question: What is the benefit of normalization? 17
+
+Example 8
+
+(a) Show that the vector (1, 0) is a unit vector. (i.e. norm = 1)
+
+(b) Find the norm of the vector (2, ­1, 3). Normalize this vector.
+
+Solution
+
+Solution of Example 8
+
+(a) (1, 0) = 12 + 02 = 1. Thus (1, 0) is a unit vector. It can be similarly shown that (0, 1) is a unit vector in R2.
+
+(b) (2, -1, 3) = 22 + (-1)2 + 32 = 14. The norm of (2, ­1, 3) is 14.
+
+The normalized vector is
+
+1 (2, -1, 3) 14
+
+The vector may also be written  
+
+2 , -1 , 14 14
+
+3 14
+
+. 
+
+This vector is a unit vector in the direction of (2, ­1, 3).
+
+18
+
+Orthogonal Vectors
+
+Definition
+Two nonzero vectors are orthogonal if the angle between them is a right angle .
+
+Theorem 2
+
+Two nonzero vectors u and v are orthogonal if and only if u  v = 0.
+
+Proof
+u,v are orthogonal  cos = 0  u  v = 0
+
+· (1, 0), (0,1) are orthogonal unit vectors in R2.
+
+· (1, 0, 0), (0, 1, 0), (0, 0, 1) are orthogonal unit vectors in R3.
+
+· (1, 0, ..., 0), (0, 1, 0, ..., 0), ..., (0, ..., 0, 1) are orthogonal
+
+unit vectors in Rn.
+
+19
+
+Angle between Vectors ( in R2)
+The law of cosines gives:
+20
+
+Angle between Vectors ( in Rn)
+Definition
+Let u and v be two nonzero vectors in Rn.
+The cosine of the angle  between these vectors is cos = u  v 0    
+uv
+Example 10 Determine the angle between the vectors u = (1, 0, 0) and v = (1, 0, 1) in R3. Solution u  v = (1, 0, 0)  (1, 0,1) = 1
+u = 12 + 02 + 02 = 1 v = 12 + 02 +12 = 2
+Thus cos = u  v = 1 , the angle between u and v is 45.
+uv 2
+21
+
+Example 10 Show that the following pairs of vectors are orthogonal. (a) (1, 0) and (0, 1). (b) (2, ­3, 1) and (1, 2, 4).
+Solution of Example 10 SolCuhtieocnk the dot product, if dot product = 0, then they are (a) (1, 0).(0o, r1t)h=o(g1on0a)l+(a(0lso1k)n=o0w. n as perpendicular)
+The vectors are orthogonal.
+(b) (2, ­3, 1).(1, 2, 4) = (2  1) + (­3  2) + (1  4) = 2 ­ 6 + 4 = 0.
+The vectors are orthogonal.
+22
+
+Example 11
+Determine a vector in R2 that is orthogonal to (3, ­1). Show that there are many such vectors and that they all lie on a line.
+Solution
+Let the vector (a, b) be orthogonal to (3, ­1). We get (a, b)  (3, -1) = 0
+(a  3) + (b  (-1)) = 0 3a - b = 0 b = 3a
+Thus any vector of the form (a, 3a) is orthogonal to the vector (3, ­1). Any vector of this form can be written
+a(1, 3) The set of all such vectors lie on the line defined by the vector (1, 3).
+23
+
+Distance between Points
+
+Let x = (x1, x2 , ..., xn ) and y = ( y1, y2 , ..., yn ) be two points in Rn.
+
+The distance between x and y is denoted d(x, y) and is defined by
+
+d (x, y) = (x1 - y1)2 ++ (xn - yn )2
+Note: We can also write this distance as follows. d (x, y) = x - y
+
+x x-y y
+
+Note: It is clear that d(x, y) = d(y,x) (the symmetric property)
+Example 12. Determine the distance between the points x = (1,­2 , 3, 0) and y = (4, 0, ­3, 5) in R4.
+Solution d (x, y) = (1- 4)2 + (-2 - 0)2 + (3 + 3)2 + (0 - 5)2
+= 9 + 4 + 36 + 25 = 74
+24
+
+Section 3
+
+Linear Transformation of Vectors
+
+Linear Transformation Input vector
+
+Transformation matrix
+
+Output vector
+
+ =
+
+ 0
+
+0 1
+
+1 1
+
+=
+
+ 1
+
+ =
+
+1 0
+
+0 
+
+1 1
+
+=
+
+1 
+
+ =
+
+1 0
+
+ 1
+
+1 1
+
+=
+
+1 +  0
+
+ =
+
+0 0
+
+0 1
+
+1 1
+
+=
+
+0 1
+
+*projected on y-axis
+
+Linear Transformation (more exercises in Lab 7)
+
+ =
+
+-1 0
+
+0 1
+
+1 1
+
+=
+
+-1 1
+
+ =
+
+0 1
+
+1 0
+
+1 1
+
+=
+
+1 1
+
+ =
+
+0 1
+
+1 0
+
+2 1
+
+=
+
+1 2
+
+ =
+
+ 
+
+- 
+
+1 1
+
+=
+
+ -   + 
+
+Linear Transformation Exercise
+
+Show the effect of the three transformations on a unit square.
+
+Unit square can be represented by an input vector
+
+1 1
+
+a. 3 0
+
+b. 2 0
+
+c. 0.866 -0.5
+
+00
+
+02
+
+0.5 0.866
+
+Quick Exercise (Draw them in a coordinate system)
+
+3 0
+
+0 0
+
+1 1
+
+=?
+
+20 02
+
+1 1
+
+=?
+
+0.866 0.5
+
+-0.5 0.866
+
+1 1
+
+=?
+
+Lecture 11 Summary (Vector and Dot Product)
+
+· Vector is one special case of a matrix (with only one column
+
+or one row)
+
+· Norm of a vector (distance) : u = u u
+
+· Dot product:
+
+u  v = u1v1 +  + unvn
+
+· Theorem 1: Scalar and Arithmetic operation of Vector
+
+· Theorem 2: Dot product, norm, angle and distance
+
+· Angle:
+
+cos = u  v
+uv
+
+0 
+
+· Different ways of linear transformations
+
+29
+
+Tutorial 1
+Solution
+Solution: v + w = (3, -2, 1) + (­1, 4, 2) = (2 , 2, 2) Solution: 2u - 3v = 2*(2, -1) + 3*(­3, 4) = (4, -2) + (­9, 12) = (-5, 10)
+
+Tutorial 2
+· a. Determine whether u = (2,2) and v = (1,-2) are orthogonal or not.
+· b. Compute the distance between p = (1, -1, 2) and q = (0, 3, 4).
+Solution · a. Since u·v = -2  0, the vectors are not orthogonal. · b.
+
+Tutorial 3 (Dot Product)
+· a. Let u = ( ­1, 2, 3) and v = ( ­2, ­2, 1) be elements of R3. Find u + 2v.
+· b. Determine the angle between the vectors u = (2, 0, 0) and v = (1, 0, 2) in R3.
+cos = u  v 0    
+uv
+· c. Determine the distance between the two points, x = (3,­2 , 2) and y = (2, 0, ­3)
+
+Tutorial 3 solution
+
+a. 2v = 2 (-2, -2, 1) = (-4, -4, 2) u + 2v = (-1 + (-4), 2 + (-4), 3 + 2) = (-5, -2, 5)
+
+b. u·v = 2·1 + 0·0 + 0·2 = 2
+
+u = 2^2 + 0^2 + 0^2 = 4 = 2
+
+v = 1^2 + 0^2 + 2^2 = 1 + 4 = 5
+
+cos = 2 25
+
+ = 63.4o
+
+Tutorial 4
+· Let u = ( 1, 1) be elements of R2. Consider two linear transformations: T1 and T2
+· T1: Rotate (anti-clockwise) about the origin by 60 degrees. · T2: Rotate (anti-clockwise) about the origin by 30 degrees.
+a. Calculate the new vector,  with 60 degree of rotation about the origin, to the vector 
+b. Find the matrix representation of the combined transformation  =  
+c. Calculate the new vector,  applying the combined transformation  to the vector 
+
+Tutorial 4 solution
+a. b.
+c.
+
+Linear Transformation Applications
+Digital graphics and image
+https://www.3blue1brown.com/lessons/linear-transformations
+Rotation:
+https://demonstrations.wolfram.com/2DRotationUsingMatrices/
+Other Transformations:
+https://demonstrations.wolfram.com/LinearTransformationsAndBasicComputerGra phics/
+Image Resizing
+https://workerlv.medium.com/practical-examples-of-image-transformations-withopencv-3x3-matrices-and-tomography-in-streamlit-b42f3c5f48af
+Noise filtering
+https://medium.com/@anishaswain/noise-filtering-in-digital-image-processingd12b5266847c
+Reference ONLY
+
+Good interactive tools for demonstration
+https://seeing-theory.brown.edu/probability-distributions/index.html#section2 https://seeing-theory.brown.edu/regression-analysis/index.html#section3 https://demonstrations.wolfram.com/search?query=matrix https://poe.com/LinearAlgebraGod
+Reference ONLY
+
+Bonus Section Intuition of Matrix and Vector
+38
+
+Better Understand Matrix and Vector
+
+Visualize inputs, operations, and outputs as below:
+
+2nd column of outputs
+
+Matrix
+
+2nd column of inputs
+
+   
+
+=
+
+   0   0 
+
+2nd column of inputs
+
+Output
+
+Matrix (Transformation)
+
+Input
+
+Better Understand Matrix and Vector
+When you pour input into operation, you obtain output
+
+Matrix = Operations to be performed
+
+Explained by Finance Case
+· Let's practice linear algebra in the real world: · Input data: stock portfolios with dollars in Apple, Google and Mircosoft · Operations: the changes in company values after a news event · Output: updated portfolios
+· Suppose a secret iDevice is launched: · Apple jumps 20%, Google drops 5%, and Microsoft remains unchanged. · We want to adjust each stock value, using the below matrix:
+
+1 1
+
+1.2 0 0
+
+2 3
+
+2 3
+
+=
+
+0 0
+
+0.95 0 01
+
+4 4
+
+0.2 -0.05 0
+
+1 1 2 2 3 3
+
+Explained by Finance Case
+
+1 1
+
+1.2
+
+2 3
+
+2 3
+
+=
+
+0 0
+
+4 4
+
+0.2
+
+Operation 3: Changes in Microsoft
+
+Operation 1: Changes in Apple
+
+00 0.95 0
+01 -0.05 0
+
+Operation 2: Changes in Google
+1 1 2 2 3 3
+
+Operation 4: Net Profit
+
+Any implication of this value?
+
+1 1
+
+1.2 0 0
+
+2 3
+
+2 3
+
+=
+
+0 0
+
+0.95 0 01
+
+4 4
+
+0.2 -0.05 0
+
+1 1 2 2 3 3
+
+Explained by Finance Case
+
+· Suppose Mary holds $100 of Apple, $100 of Google and $100 of Microsoft (x1, x2, x3)
+
+· Peter holds $50 of Apple, $20 of Google and $50 stocks of Microsoft (y1, y2, y3)
+
+· Apple jumps 20%, Google drops 5%, and Microsoft remains unchanged.
+
+· Can you explain the last row of the matrix?
+
+Mary's holding
+
+Peter's holding
+
+1 1
+
+1.2 0 0
+
+2 3
+
+2 3
+
+=
+
+0 0
+
+0.95 0 01
+
+4 4
+
+0.2 -0.05 0
+
+100 50 100 20 100 50
+
+· OUTPUT: Mary has $120 in AAPL, $95 in GOOG, $100 in MSFT, with a net profit of ____________.
+· Peter has $60 in Apple, $19 in Google, and $50 in MSFT, with a net profit of ________________.
+
+

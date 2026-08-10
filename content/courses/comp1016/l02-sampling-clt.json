@@ -1,0 +1,709 @@
+{
+  "slug": "l02-sampling-clt",
+  "title": "Sampling and Central Limit Theorem",
+  "lectureNumber": "L02",
+  "unit": "Sampling & Inference",
+  "order": 2,
+  "estimatedMinutes": 40,
+  "prerequisiteKnowledge": [
+    "Basic probability concepts",
+    "Normal distribution and Z-scores",
+    "Mean and standard deviation of a population"
+  ],
+  "learningObjectives": [
+    "The concept of the sampling distribution",
+    "The importance of the Central Limit Theorem",
+    "To compute probabilities related to the sample mean and the sample proportion"
+  ],
+  "formulas": [
+    {
+      "asciimath": "sigma_(bar(X)) = (sigma)/(sqrt(n))",
+      "label": "Standard Error of the Mean",
+      "plainEnglish": "The standard deviation of the sampling distribution of the sample mean. It measures how much sample means vary from sample to sample.",
+      "variables": [
+        {
+          "symbol": "sigma",
+          "name": "Population standard deviation",
+          "description": "The spread of the original population."
+        },
+        {
+          "symbol": "n",
+          "name": "Sample size",
+          "description": "Number of observations in each sample."
+        },
+        {
+          "symbol": "sigma_X_bar",
+          "name": "Standard error",
+          "description": "The variability of the sample mean across repeated samples."
+        }
+      ]
+    },
+    {
+      "asciimath": "Z = (bar(X) - mu)/(sigma / sqrt(n))",
+      "label": "Z-value for Sampling Distribution of the Mean",
+      "plainEnglish": "Standardizes a sample mean relative to its sampling distribution, telling us how many standard errors the sample mean is from the population mean.",
+      "variables": [
+        {
+          "symbol": "X_bar",
+          "name": "Sample mean",
+          "description": "The average computed from a single sample."
+        },
+        {
+          "symbol": "mu",
+          "name": "Population mean",
+          "description": "The true average of the entire population."
+        },
+        {
+          "symbol": "sigma",
+          "name": "Population standard deviation",
+          "description": "Known standard deviation of the population."
+        },
+        {
+          "symbol": "n",
+          "name": "Sample size",
+          "description": "Number of observations in the sample."
+        }
+      ]
+    },
+    {
+      "asciimath": "p = X / n",
+      "label": "Sample Proportion",
+      "plainEnglish": "The proportion of items in the sample having the characteristic of interest. It provides an estimate of the population proportion `pi`.",
+      "variables": [
+        {
+          "symbol": "p",
+          "name": "Sample proportion",
+          "description": "Proportion of the sample having the characteristic of interest."
+        },
+        {
+          "symbol": "X",
+          "name": "Number of items with characteristic",
+          "description": "Number of items in the sample having the characteristic of interest."
+        },
+        {
+          "symbol": "n",
+          "name": "Sample size",
+          "description": "Number of observations in the sample."
+        }
+      ]
+    },
+    {
+      "asciimath": "Z = (p - pi) / sqrt((pi * (1 - pi)) / n)",
+      "label": "Z-value for Sampling Distribution of Proportion",
+      "plainEnglish": "Standardizes a sample proportion relative to the population proportion, used when `n pi >= 5` and `n(1-pi) >= 5`.",
+      "variables": [
+        {
+          "symbol": "p",
+          "name": "Sample proportion",
+          "description": "Proportion of the sample having the characteristic of interest."
+        },
+        {
+          "symbol": "pi",
+          "name": "Population proportion",
+          "description": "The true proportion in the population."
+        },
+        {
+          "symbol": "n",
+          "name": "Sample size",
+          "description": "Number of observations in the sample."
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "type": "heading",
+      "text": "Lecture 2 Outline",
+      "level": 2
+    },
+    {
+      "type": "prose",
+      "content": "Section 1: What is Sampling and Sampling Variability\nSection 2: The Sampling Distribution of a Sample Mean\nSection 3: The Sampling Distribution of Proportion"
+    },
+    {
+      "type": "heading",
+      "text": "Why Sampling?",
+      "level": 2
+    },
+    {
+      "type": "prose",
+      "content": "A census (measuring every member of the population) is often impractical. Sampling is preferred because:"
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Why Sample Instead of Census?",
+      "content": "1. A complete list of the population may not exist or be accessible.\n2. Sampling is faster and cheaper than a census.\n3. Analyzing a sample is less cumbersome and more practical than analyzing the entire population.\n4. In some cases, testing is destructive (e.g., crash-testing cars), making a census impossible."
+    },
+    {
+      "type": "heading",
+      "text": "A Sampling Process Begins With A Sampling Frame",
+      "level": 2
+    },
+    {
+      "type": "definition",
+      "term": "Sampling Frame",
+      "content": "A listing of items that make up the population — such as a directory, map, or database. The frame must accurately represent the population; if it excludes certain groups, the results will be biased."
+    },
+    {
+      "type": "heading",
+      "text": "Types of Samples",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Nonprobability Samples",
+      "level": 3
+    },
+    {
+      "type": "definition",
+      "term": "Nonprobability Sample",
+      "content": "Items are chosen without regard to their probability of occurrence."
+    },
+    {
+      "type": "prose",
+      "content": "Two common types: (1) Convenience sampling — items are selected because they are easy or cheap to reach. (2) Judgment sampling — experts select the items they consider most representative."
+    },
+    {
+      "type": "heading",
+      "text": "Probability Samples",
+      "level": 3
+    },
+    {
+      "type": "definition",
+      "term": "Probability Sample",
+      "content": "Items are chosen on the basis of known probabilities. Each population member has a known (often equal) chance of being selected."
+    },
+    {
+      "type": "heading",
+      "text": "Simple Random Sample",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "Every individual in the frame has an equal chance of being selected. Use a random number table or software to generate selections. Selection can be with replacement (returned to pool) or without replacement (removed from pool)."
+    },
+    {
+      "type": "example",
+      "title": "Simple Random Sample: Random Number Table",
+      "steps": [
+        {
+          "label": "Setup",
+          "content": "Population of 850 items (numbered 001–850). We need 5 items.",
+          "formula": ""
+        },
+        {
+          "label": "Selection",
+          "content": "Read three-digit numbers from the table: 492 ✓, 808 ✓, 892 (exceeds 850, skip), 435 ✓, 779 ✓, 002 ✓. Sample: items 492, 808, 435, 779, 002.",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Systematic Sample",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "Divide the population into groups of size `k = N/n`. Randomly select one person from the first group, then select every kth person after that."
+    },
+    {
+      "type": "example",
+      "title": "Systematic Sample",
+      "steps": [
+        {
+          "label": "Setup",
+          "content": "N = 40, n = 4, so k = 10.",
+          "formula": ""
+        },
+        {
+          "label": "Selection",
+          "content": "Randomly pick person #7 from the first group. Then select persons #17, #27, #37.",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Stratified Sample",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "Divide the population into subgroups (strata) sharing a common characteristic (e.g., income level, region). Then take a simple random sample from each stratum, with sample sizes proportional to stratum sizes. Combine the subsamples."
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "When to Use Stratified Sampling",
+      "content": "When the population has distinct subgroups and you want to ensure each is represented. Common in election polling (stratifying by region or demographics) and market research."
+    },
+    {
+      "type": "heading",
+      "text": "Cluster Sample",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "Divide the population into clusters, each roughly representing the whole population. Randomly select entire clusters, then sample all (or a subset of) members within chosen clusters."
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "When to Use Cluster Sampling",
+      "content": "When the population is naturally grouped into clusters (e.g., schools, city blocks, election districts). It is more cost-effective but less precise than simple random sampling."
+    },
+    {
+      "type": "heading",
+      "text": "Comparing Sampling Methods",
+      "level": 2
+    },
+    {
+      "type": "table",
+      "title": "Comparison of Sampling Methods",
+      "headers": [
+        "Method",
+        "Advantages",
+        "Disadvantages"
+      ],
+      "rows": [
+        [
+          "Simple Random",
+          "Easy to use, unbiased",
+          "May not represent subgroups well"
+        ],
+        [
+          "Systematic",
+          "Easy to implement, evenly spread",
+          "Can be biased if a hidden pattern exists in the frame"
+        ],
+        [
+          "Stratified",
+          "Guarantees representation of all subgroups",
+          "Requires knowledge of strata; more complex to organize"
+        ],
+        [
+          "Cluster",
+          "Cost-effective for geographically spread populations",
+          "Less precise; larger sample needed for same accuracy"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "question",
+      "title": "Think About It",
+      "content": "If you use Python's random function to generate numbers (mean = 10, std = 1), what type of sampling is this? (Answer: simple random sampling — each value has an equal chance of being selected.)"
+    },
+    {
+      "type": "heading",
+      "text": "Section 1: Statistics and Sampling Variability",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Exploring Sampling Variability",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "Consider a population of 20 students and the amount each spent on textbooks. The population mean is `mu = $360.25`."
+    },
+    {
+      "type": "example",
+      "title": "Drawing Samples from a Population",
+      "steps": [
+        {
+          "label": "Sample 1",
+          "content": "We draw 5 students at random and get: $331, $423, $322, $419, $378. The sample mean is `X_bar = $374.6`, which is about $15 above the population mean.",
+          "formula": ""
+        },
+        {
+          "label": "More Samples",
+          "content": "We repeat this process 49 more times. Each sample gives a different `X_bar`. Some are above `mu`, some below. This variability in `X_bar` from sample to sample is called sampling variability.",
+          "formula": ""
+        },
+        {
+          "label": "Pattern",
+          "content": "Most of the 50 sample means fall between $335 and $395, clustered near `mu = $360.25`. A few are farther away. The distribution of sample means becomes more concentrated around `mu` as `n` increases.",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "note",
+      "title": "Comparing n=5 vs n=50",
+      "content": "With `n=5`: `X_bar` is not a good estimator of `mu`, variability is unstable and hard to measure, and the distribution shape cannot be determined. With `n=50`: `X_bar` is a good estimator of `mu`, variability can be measured, and the distribution looks like a normal distribution."
+    },
+    {
+      "type": "heading",
+      "text": "Section 2: Sampling Distribution of Sample Mean",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Standard Error of the Mean",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "Different samples of the same size from the same population yield different sample means. The Standard Error of the Mean (SEM) measures this variability:"
+    },
+    {
+      "type": "callout",
+      "variant": "remember",
+      "title": "Standard Error of the Mean",
+      "content": "`sigma_X_bar = sigma/sqrt(n)`\n\nThe SEM decreases as `n` increases — larger samples give more precise estimates. This formula assumes sampling with replacement or from an infinite population."
+    },
+    {
+      "type": "heading",
+      "text": "If the Population is Normal",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "If the population is normal with mean `mu` and standard deviation `sigma`, then the sampling distribution of `X_bar` is also normal, regardless of sample size, with mean `mu` and standard error `sigma/sqrt(n)`."
+    },
+    {
+      "type": "heading",
+      "text": "If the Population is NOT Normal — The Central Limit Theorem",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "Even if the population is not normal, the sampling distribution of `X_bar` becomes approximately normal as the sample size grows. This is the Central Limit Theorem (CLT)."
+    },
+    {
+      "type": "heading",
+      "text": "Central Limit Theorem (CLT)",
+      "level": 3
+    },
+    {
+      "type": "callout",
+      "variant": "theorem",
+      "title": "Central Limit Theorem (CLT)",
+      "content": "As sample size `n` increases, the sampling distribution of `X_bar` approaches a normal distribution with mean `mu` and standard error `sigma/sqrt(n)` — regardless of the shape of the population distribution."
+    },
+    {
+      "type": "table",
+      "title": "How Large is Large Enough?",
+      "headers": [
+        "Population Shape",
+        "Minimum n for CLT"
+      ],
+      "rows": [
+        [
+          "Normal",
+          "Any n works"
+        ],
+        [
+          "Symmetric / unimodal",
+          "`n >= 15`"
+        ],
+        [
+          "Moderately skewed",
+          "`n >= 30`"
+        ],
+        [
+          "Highly skewed",
+          "`n >= 50 or more`"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Z-value for Sampling Distribution of the Mean",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "Z-value for the sampling distribution of `X_bar`: `Z = (bar(X) - mu)/(sigma/sqrt(n))`, where `X_bar` = sample mean, `mu` = population mean, `sigma` = population standard deviation, `n` = sample size."
+    },
+    {
+      "type": "heading",
+      "text": "Example 1: Determining An Interval of Sample Means (containing 95% samples)",
+      "level": 3
+    },
+    {
+      "type": "example",
+      "title": "Example 1: 95% Interval of Sample Means",
+      "steps": [
+        {
+          "label": "Problem",
+          "content": "Find a symmetrically distributed interval around `mu` that will include 95% of the sample means when `mu = 368`, `sigma = 15`, and `n = 25`.",
+          "formula": "`mu = 368, `sigma = 15`, n = 25`"
+        },
+        {
+          "label": "Step 1",
+          "content": "Since the interval contains 95% of the sample means, 5% of the sample means will be outside the interval. Since the interval is symmetric, 2.5% will be above the upper limit and 2.5% will be below the lower limit.",
+          "formula": ""
+        },
+        {
+          "label": "Step 2",
+          "content": "From the standardized normal table, the Z score with 2.5% (0.0250) below it is -1.96 and the Z score with 2.5% (0.0250) above it is 1.96.",
+          "formula": "`Z = `+-$1`6`"
+        },
+        {
+          "label": "Step 3: Lower Limit",
+          "content": "`Lower limit = mu + Z(sigma/sqrt(n)) = 368 + (-1.96)(15/sqrt(25)) = 368 + (-1.96)(3) = 362.12`",
+          "formula": "`368 + (-1.96)(15/sqrt(25)) = 362.12`"
+        },
+        {
+          "label": "Step 4: Upper Limit",
+          "content": "`Upper limit = mu + Z(sigma/sqrt(n)) = 368 + (1.96)(15/sqrt(25)) = 368 + (1.96)(3) = 373.88`",
+          "formula": "`368 + (1.96)(15/sqrt(25)) = 373.88`"
+        },
+        {
+          "label": "Conclusion",
+          "content": "95% of all sample means of sample size 25 are between 362.12 and 373.88.",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Example 2: Probability of Sample Mean",
+      "level": 3
+    },
+    {
+      "type": "example",
+      "title": "Example 2: Probability of Sample Mean",
+      "steps": [
+        {
+          "label": "Problem",
+          "content": "Suppose a population has mean `mu = 8` and standard deviation `sigma = 3`. Suppose a random sample of size `n = 36` is selected. What is the probability that the sample mean is between `7.8` and `8.2`?",
+          "formula": "`mu = 8, `sigma = 3`, n = 36`"
+        },
+        {
+          "label": "Step 1: Standard Error",
+          "content": "Even if the population is not normally distributed, the central limit theorem can be used (`n > 30`) so the sampling distribution is approximately normal with mean `mu = 8` and standard deviation `sigma_X_bar = sigma/sqrt(n) = 3/sqrt(36) = 3/6 = 0.5`.",
+          "formula": "`sigma_X_bar = 3 / sqrt(36) = 0.5`"
+        },
+        {
+          "label": "Step 2: Convert to Z",
+          "content": "`P(7.8 < X_bar < 8.2) = P((7.8-8)/0.5 < Z < (8.2-8)/0.5) = P(-0.4 < Z < 0.4)`",
+          "formula": "`Z = (X_bar - mu) / sigma_X_bar`"
+        },
+        {
+          "label": "Step 3: Find Probability",
+          "content": "`P(-0.4 < Z < 0.4) = 0.3108`. There is about a 31% chance.",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Summary of Sampling Distribution Properties",
+      "level": 3
+    },
+    {
+      "type": "table",
+      "title": "Key Properties of `X_bar`",
+      "headers": [
+        "Property",
+        "Statement"
+      ],
+      "rows": [
+        [
+          "Mean of `X_bar`",
+          "`mu_X_bar = mu (the sampling distribution is centered at the population mean)`"
+        ],
+        [
+          "Standard Error",
+          "`sigma_X_bar = sigma/sqrt(n) (variability decreases with larger samples)`"
+        ],
+        [
+          "Normal population",
+          "`X_bar` is normal for any `n`"
+        ],
+        [
+          "Non-normal population (CLT)",
+          "`X_bar` is approximately normal when `n` is large enough (`n >= 30`)"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Section 3: Sampling Distribution of Proportion",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Population Proportions",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "`pi` = the proportion of the population having some characteristic. Sample proportion (`p`) provides an estimate of population proportion `pi`: `p = X/n`, where `X` = number of items in the sample having the characteristic of interest, `n` = sample size. `0 <= p <= 1`. `p` is approximately distributed as a normal distribution when `n` is large (assuming sampling with replacement from a finite population or without replacement from an infinite population)."
+    },
+    {
+      "type": "heading",
+      "text": "Sampling Distribution of p",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "Approximated by a normal distribution if: `n pi >= 5` and `n(1 - pi) >= 5`. The mean is `mu_p = pi` and the standard deviation (standard error) is `sigma_p = sqrt(pi(1-pi)/n)`."
+    },
+    {
+      "type": "heading",
+      "text": "Z-Value for Proportions",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "Standardize p to a Z value with the formula: `Z = (p - pi)/sqrt(pi(1-pi)/n)`."
+    },
+    {
+      "type": "heading",
+      "text": "Example 3: Voters",
+      "level": 3
+    },
+    {
+      "type": "example",
+      "title": "Example 3: Voters",
+      "steps": [
+        {
+          "label": "Problem",
+          "content": "If the true proportion of voters who support Proposition A is `pi = 0.4`, what is the probability that a sample of size `n = 200` yields a sample proportion between `0.40` and `0.45`? i.e.: if `pi = 0.4` and `n = 200`, what is `P(0.40 <= p <= 0.45)`?",
+          "formula": "`pi = 0.4, n = 200`"
+        },
+        {
+          "label": "Step 1: Standard Error",
+          "content": "`sigma_p = sqrt(pi(1-pi)/n) = sqrt(0.4(1-0.4)/200) = sqrt(0.4 * 0.6 / 200) = sqrt(0.24/200) = 0.03464`",
+          "formula": "`sigma_p = sqrt(0.4(0.6)/200) = 0.03464`"
+        },
+        {
+          "label": "Step 2: Convert to Z",
+          "content": "`P(0.40 <= p <= 0.45) = P((0.40-0.40)/0.03464 <= Z <= (0.45-0.40)/0.03464) = P(0 <= Z <= 1.44)`",
+          "formula": "`Z = (p - pi) / sigma_p`"
+        },
+        {
+          "label": "Step 3: Find Probability",
+          "content": "Use standardized normal table: `P(0 <= Z <= 1.44) = 0.4251`. There is about a 42.5% chance.",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Lecture Summary",
+      "level": 2
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Topic",
+        "Key Points"
+      ],
+      "rows": [
+        [
+          "Sampling Methods",
+          "Simple random, systematic, stratified, cluster — each with trade-offs in cost and precision"
+        ],
+        [
+          "Sampling Distribution",
+          "The distribution of a statistic (e.g., `X_bar`) across all possible samples of size `n`"
+        ],
+        [
+          "Standard Error",
+          "`sigma_X_bar = sigma/sqrt(n)` — measures how much sample means vary. Decreases as `n` increases."
+        ],
+        [
+          "CLT",
+          "For large `n (>=30)`, the sampling distribution of `X_bar` is approximately normal regardless of population shape"
+        ],
+        [
+          "Proportion",
+          "`p = X/n` is approximately normal when `n pi >= 5` and `n(1-pi) >= 5`"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Tutorial 1: Sampling Distribution of A Sample Mean",
+      "level": 2
+    },
+    {
+      "type": "example",
+      "title": "Tutorial 1: Sampling Distribution of Sample Mean",
+      "steps": [
+        {
+          "label": "Question",
+          "content": "Out of a total number of 2,500 employees (`N`), a simple random sample of 30 employees (`n`) and corresponding data on annual salary is extracted. Suppose the director believes the sample mean will be an acceptable estimate of population mean if the sample mean `x_bar` is within $500 of the population mean, where `sigma = 71,800`. What is the probability that the sample mean `x_bar` computed using a simple random sample of 30 employees will be within $500 of population mean?",
+          "formula": "`N = 2500, n = 30, `sigma = 7180`0`"
+        },
+        {
+          "label": "Step 1: Standard Error",
+          "content": "Apply the Central Limit Theorem. Since `n = 30 >= 30`, the sampling distribution of `x_bar` is approximately normal.",
+          "formula": "`sigma_x_bar = sigma / sqrt(n) = 71800 / sqrt(30) = 71800 / 5.477 = 13108`"
+        },
+        {
+          "label": "Step 2: Finite Population Correction",
+          "content": "Since `n/N = 30/2500 = 0.012 < 0.05`, the FPC is not strictly required. However, applying it for accuracy:",
+          "formula": "`FPC = sqrt((N - n) / (N - 1)) = sqrt(2470 / 2499) = 0.9942`\n`sigma_x_bar(corrected) = 13108 * 0.9942 = 13032`"
+        },
+        {
+          "label": "Step 3: Z-scores",
+          "content": "We want `P(|x_bar - mu| < 500)`, i.e., `P(-500 < x_bar - mu < 500)`.",
+          "formula": "`Z = `+-$1` / 13032 = `+-$1`8`"
+        },
+        {
+          "label": "Step 4: Probability",
+          "content": "`P(-0.038 < Z < 0.038) = P(Z < 0.038) - P(Z < -0.038) = 0.5152 - 0.4848 = 0.0304`.",
+          "formula": "`Probability ~= 3%`"
+        },
+        {
+          "label": "Interpretation",
+          "content": "There is only about a 3% chance that the sample mean will be within $500 of the population mean. The sample size of 30 is too small relative to the large standard deviation ($71,800) to provide a precise estimate."
+        },
+        {
+          "label": "Bonus Answer",
+          "content": "Yes, the n/N ratio matters. When n/N > 0.05 (sample is more than 5% of the population), we should apply the Finite Population Correction (FPC) factor. Without FPC, the standard error is overestimated, leading to conservative results. With FPC, the standard error is reduced because sampling without replacement from a finite population provides more information than sampling from an infinite population."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Tutorial 2: Sampling Distribution of Proportion",
+      "level": 2
+    },
+    {
+      "type": "example",
+      "title": "Tutorial 2: Sampling Distribution of Proportion",
+      "steps": [
+        {
+          "label": "Question",
+          "content": "Out of a total number of 2,500 employees (N), a simple random sample of 30 employees (n) and corresponding data is extracted. What is the probability that a simple random sample of 30 employees will provide an estimate of the population proportion of employees attending management program that is within plus or minus 0.05 of the actual population proportion? It is given that population proportion of employees who participated in the management training program is 0.6.",
+          "formula": "`N = 2500, n = 30, `pi = 0.`6`"
+        },
+        {
+          "label": "Step 1: Standard Error of Proportion",
+          "content": "The sampling distribution of `p_hat` is approximately normal when `n pi >= 5` and `n(1-pi) >= 5`. Here: `30 * 0.6 = 18 >= 5` and `30 * 0.4 = 12 >= 5`. ✓",
+          "formula": "`sigma_p_hat = sqrt(pi(1-pi) / n) = sqrt(0.6 * 0.4 / 30) = sqrt(0.24/30) = sqrt(0.008) = 0.0894`"
+        },
+        {
+          "label": "Step 2: Finite Population Correction",
+          "content": "`n/N = 30/2500 = 0.012 < 0.05`, so FPC is optional. Applying it:",
+          "formula": "`FPC = sqrt((N - n)/(N - 1)) = sqrt(2470/2499) = 0.9942`\n`sigma_p_hat(corrected) = 0.0894 * 0.9942 = 0.0889`"
+        },
+        {
+          "label": "Step 3: Z-scores",
+          "content": "We want `P(|p_hat - pi| < 0.05)`, i.e., the sample proportion is within `+-0.05` of `0.6`.",
+          "formula": "`Z = `+-$1` / 0.0889 = `+-$1`2`"
+        },
+        {
+          "label": "Step 4: Probability",
+          "content": "`P(-0.562 < Z < 0.562) = P(Z < 0.562) - P(Z < -0.562) = 0.7131 - 0.2869 = 0.4262`.",
+          "formula": "`Probability ~= 42.6%`"
+        },
+        {
+          "label": "Interpretation",
+          "content": "There is approximately a 43% chance that the sample proportion will be within `+-0.05` of the true population proportion. The relatively large standard deviation (due to small `n` and `pi` not near `0` or `1`) means the estimate is not very precise."
+        }
+      ]
+    }
+  ]
+}

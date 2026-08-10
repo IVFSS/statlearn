@@ -1,0 +1,71 @@
+[
+  {
+    "id": "l06-mcq-1",
+    "type": "mcq",
+    "questionText": "What does ANOVA test for?",
+    "topicTags": ["anova", "comparing-means"],
+    "difficulty": 1,
+    "timeEstimateSeconds": 60,
+    "explanationCorrect": "ANOVA (Analysis of Variance) tests whether there are significant differences between the means of three or more groups.",
+    "explanationIncorrect": "ANOVA is specifically designed to compare means across multiple groups simultaneously.",
+    "hints": [
+      { "level": 1, "text": "How many groups are we comparing in ANOVA?" },
+      { "level": 2, "text": "ANOVA stands for Analysis of Variance, but it tests differences in means." }
+    ],
+    "config": {
+      "options": [
+        "Whether there are significant differences between the means of three or more groups",
+        "Whether two group means are different",
+        "Whether variances are equal across groups",
+        "Whether data follows a normal distribution"
+      ],
+      "correctIndex": 0,
+      "distractorExplanations": [
+        "",
+        "This is what a two-sample t-test does.",
+        "This is the assumption of homogeneity of variance, not what ANOVA tests.",
+        "This is the normality assumption, not what ANOVA tests."
+      ]
+    }
+  },
+  {
+    "id": "l06-numerical-1",
+    "type": "numerical",
+    "questionText": "In a one-way ANOVA, if the F-statistic is 4.5 and the critical value at α = 0.05 is 3.24, should we reject H₀? (Enter 1 for yes, 0 for no)",
+    "topicTags": ["anova", "f-test"],
+    "difficulty": 2,
+    "timeEstimateSeconds": 60,
+    "explanationCorrect": "Since 4.5 > 3.24, the F-statistic falls in the rejection region, so we reject H₀ and conclude at least one group mean is different.",
+    "hints": [
+      { "level": 1, "text": "Compare the F-statistic to the critical value." }
+    ],
+    "config": {
+      "correctValue": 1,
+      "tolerance": 0,
+      "unit": ""
+    }
+  },
+  {
+    "id": "l06-formula-match-1",
+    "type": "formula-match",
+    "questionText": "Which formula represents the F-statistic in a one-way ANOVA?",
+    "topicTags": ["anova", "f-statistic"],
+    "difficulty": 2,
+    "timeEstimateSeconds": 90,
+    "explanationCorrect": "The F-statistic is the ratio of between-group variance (MSB) to within-group variance (MSW).",
+    "hints": [
+      { "level": 1, "text": "ANOVA compares variance between groups to variance within groups." },
+      { "level": 2, "text": "The F-statistic is always a ratio of two mean squares." }
+    ],
+    "config": {
+      "scenario": "Calculating the test statistic for a one-way ANOVA to compare means across multiple groups.",
+      "options": [
+        { "id": "f-stat", "latex": "F = \\frac{MSB}{MSW}", "label": "F-statistic" },
+        { "id": "t-stat", "latex": "t = \\frac{\\bar{x} - \\mu_0}{s / \\sqrt{n}}", "label": "t-statistic" },
+        { "id": "chi-square", "latex": "\\chi^2 = \\sum \\frac{(O - E)^2}{E}", "label": "Chi-square statistic" },
+        { "id": "z-stat", "latex": "z = \\frac{\\bar{x} - \\mu}{\\sigma / \\sqrt{n}}", "label": "z-statistic" }
+      ],
+      "correctId": "f-stat"
+    }
+  }
+]

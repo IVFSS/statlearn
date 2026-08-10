@@ -1,0 +1,54 @@
+[
+  {
+    "id": "l08-mcq-1",
+    "type": "mcq",
+    "questionText": "When should you use a non-parametric test instead of a parametric test?",
+    "topicTags": ["non-parametric", "assumptions"],
+    "difficulty": 1,
+    "timeEstimateSeconds": 60,
+    "explanationCorrect": "Non-parametric tests are used when the assumptions of parametric tests (like normality) are violated.",
+    "explanationIncorrect": "Non-parametric tests don't require the assumption of normally distributed data.",
+    "hints": [
+      { "level": 1, "text": "What assumptions do parametric tests make?" },
+      { "level": 2, "text": "Think about what happens when data isn't normally distributed." }
+    ],
+    "config": {
+      "options": [
+        "When the assumptions of parametric tests (like normality) are violated",
+        "When you have a large sample size",
+        "When you want more statistical power",
+        "When comparing means of two groups"
+      ],
+      "correctIndex": 0,
+      "distractorExplanations": [
+        "",
+        "Large samples actually help parametric tests due to the Central Limit Theorem.",
+        "Parametric tests generally have more power when assumptions are met.",
+        "This is a common use case for parametric tests like the t-test."
+      ]
+    }
+  },
+  {
+    "id": "l08-formula-match-1",
+    "type": "formula-match",
+    "questionText": "Which test should you use to compare two independent groups when the data is ordinal or non-normal?",
+    "topicTags": ["mann-whitney", "non-parametric"],
+    "difficulty": 2,
+    "timeEstimateSeconds": 90,
+    "explanationCorrect": "The Mann-Whitney U test is the non-parametric alternative to the independent samples t-test.",
+    "hints": [
+      { "level": 1, "text": "What's the non-parametric version of the two-sample t-test?" },
+      { "level": 2, "text": "Mann-Whitney U test compares ranks, not means." }
+    ],
+    "config": {
+      "scenario": "Comparing two independent groups with ordinal data or non-normal distributions.",
+      "options": [
+        { "id": "mann-whitney", "latex": "U = n_1 n_2 + \\frac{n_1(n_1+1)}{2} - R_1", "label": "Mann-Whitney U test" },
+        { "id": "wilcoxon-signed", "latex": "W = \\sum_{i=1}^{n} \\text{rank}(d_i)", "label": "Wilcoxon signed-rank test" },
+        { "id": "kruskal-wallis", "latex": "H = \\frac{12}{N(N+1)} \\sum_{i=1}^{k} \\frac{R_i^2}{n_i} - 3(N+1)", "label": "Kruskal-Wallis test" },
+        { "id": "chi-square", "latex": "\\chi^2 = \\sum \\frac{(O - E)^2}{E}", "label": "Chi-square test" }
+      ],
+      "correctId": "mann-whitney"
+    }
+  }
+]

@@ -1,0 +1,901 @@
+COMP1016 - Mathematical Methods for Business Computing
+
+BY DR. WILSON YU
+2024-25 2ND SEMESTER
+
+ANOVA
+
+Learning Objectives
+Section 1: The basic concepts of experimental design Section 2: How to use one-way analysis of variance to test for differences among the means of several populations Section 3: Section How to use two-way analysis of variance and interpret the interaction effect
+
+Lecture Overview
+ANOVA in Experiments
+
+Experiment
+Concept, Treatment
+Groups
+
+One-Way ANOVA
+
+Two-Way ANOVA
+
+SST, SSA (Among group) SSW (within groups)
+
+SSA, SSB, SSAB, SSE
+F-test
+
+F-test
+
+Interaction Effect
+Calculation not required in the exam
+
+Basic of Experiment Design
+An experiment is a procedure carried out to investigate cause-and-effect relationships. For example, test if a new treatment can cure a disease.
+Experiments rely on sample data to test the null hypothesis:
+Null hypothesis: The null hypothesis is the statement subjected to a statistical test in an experiment. H0: i = j Alternative hypothesis: The alternative hypothesis is the hypothesis if the null hypothesis is rejected. H1: i  j
+
+Experiment Design (cause-and-effect)
+
+This experiment has two factors (known as independent variables) - dosage and gender. The dosage factor has three levels (0 mg, 50 mg, and 100 mg), and the gender factor has two levels (male and female). In the below example, 6 treatment groups are defined.
+
+Gender
+
+0 mg
+
+Dose 50 mg
+
+100 mg
+
+Male
+
+Group 1
+
+Group 2
+
+Group 3
+
+Female
+
+Group 4
+
+Group 5
+
+Group 6
+
+The dependent variable is total cholesterol level. One independent variable is dosage. And, since some drugs affect men and women differently, the researchers include a second independent variable - gender.
+
+What ANOVA can do in cause-and-effect relationship
+In some cases, experiments measure the level of `dependent variables', to determine if the factors (independent variables) could be the cause(s) on the effect (dependent variable).
+In the case of only one factor, we use ONE-WAY ANOVA to examine the `cause-and-effect' relationship. i.e. whether gender has an effect of the measurement.
+In the case of two factors (i.e. dose and gender), we use TWO-WAY ANOVA.
+
+Section 2
+
+ONE WAY ANOVA
+
+Concept of ANOVA
+ANOVA (ANalysis Of VAriance) is an effective and popular technique to analyze experimental data.
+Investigator controls one or more factors of interest
+ Each factor contains two or more levels  Levels can be numerical or categorical  Different levels produce different groups  Think of each group as a sample from a different population
+Observe effects on the dependent variable
+ Are the groups the same?
+Experimental design: the plan used to collect the data
+
+ANOVA vs. Two Sample Test
+
+BASIS FOR COMPARISON
+
+T-TEST
+
+ANOVA (F-TEST)
+
+Meaning
+
+T-test is a hypothesis test that is used to compare the means of two populations.
+
+ANOVA determines if the factors (independent variables) could be the cause(s) on the effect (dependent variable).
+
+Test statistic
+
+( ) tSTAT = X1 - X2 - ( 1 -  2 )
+
+S2p 
+
+1 n1
+
++
+
+1 n2
+
+
+
+Compare the means of more than two populations. (rarely applied to 2 populations case)
+
+F-stat :
+
+ 
+
+One-Way Analysis of Variance
+Evaluate the difference among the means of three or more groups
+Examples: Accident rates for 1st, 2nd, and 3rd shift Expected mileage for five brands of tires
+Assumptions  Populations are normally distributed  Populations have equal variances  Samples are randomly and independently drawn
+
+Hypotheses of One-Way ANOVA
+H0 : 1 = 2 = 3 =  = c
+ All population means are equal  i.e., no factor effect (no variation in means among groups)
+H1 : Not allof the populationmeansare the same
+ At least one population mean is different  i.e., there is a factor effect  Does not mean that all population means are different (some
+pairs may be the same)
+
+One-Way ANOVA
+H0 : 1 = 2 = 3 =  = c
+H1 : Not allj are the same
+The Null Hypothesis is True All Means are the same: (No Factor Effect)
+1 =  2 = 3
+
+One-Way ANOVA
+H0 : 1 = 2 = 3 =  = c
+H1 : Not allj are the same
+The Null Hypothesis is NOT true At least one of the means is different
+(Factor Effect is present)
+
+(continued)
+
+or
+
+1 = 2  3
+
+1  2  3
+
+Partitioning the Variation
+Total variation can be split into two parts:
+SST = SSA + SSW
+SST = Total Sum of Squares (Total variation)
+SSA = Sum of Squares Among Groups (Among-group variation)
+SSW = Sum of Squares Within Groups (Within-group variation)
+
+= + SST
+
+Variation Due to Factor (SSA)
+
+Variation Due to Random Error (SSW)
+
+Example 1 ­ Effect of Education
+Study the effect of "educational qualification" on Salary: Group 1, Group 2 and Group 3 being PG, UG and secondary
+Reference: https://datatab.net/tutorial/anova
+
+Example 1 ­ Effect of Education (cont.)
+
+Case A ­ Most variance in salary can be explained by the factor (Education level)
+Case B ­ Most variance in salary cannot be explained by the factor (Education level)
+
+Case A
+
+Variances among the groups (SSA)
+Large
+
+Variances within the groups (SSW)
+Small
+
+Case B
+
+Small
+
+Large
+
+Conclusion in Case A: Reject Null Hypothesis. Not all the means (from all groups) are the same.
+
+= + SST
+
+Variation Due to Factor (SSA)
+
+Variation Due to Random Error (SSW)
+
+Total Sum of Squares
+
+SST = SSA + SSW
+
+Where:
+
+c nj
+
+  SST =
+
+(Xij - X)2
+
+j=1 i=1
+
+SST = Total sum of squares
+
+c = number of groups or levels
+
+nj = number of observations in group j Xij = ith observation from group j
+
+X = grand mean (mean of all data values)
+
+Total Variation (SST)
+
+(continued)
+
+SST = ( X11 - X )2 + ( X12 - X )2 +    + ( X cnc - X )2
+Response, X
+
+X
+
+Group 1 Group 2 Group 3
+
+Among-Group Variation
+
+SST = SSA + SSW
+
+Where:
+
+c
+ SSA = nj(Xj - X)2 j=1
+
+SSA = Sum of squares among groups
+
+c = number of groups
+
+nj = sample size from group j Xj = sample mean from group j X = grand mean (mean of all data values)
+
+Among-Group Variation
+c
+ SSA = nj(Xj - X)2 j=1 Variation Due to Differences Among Groups
+
+(continued)
+MSA = SSA c -1
+
+d.f. = (c-1) Mean Square Among =
+SSA/degrees of freedom
+
+i
+
+j
+
+Among-Group Variation
+
+(continued)
+
+SSA = n1(X1 - X)2 + n2 (X2 - X)2 +  + nc (Xc - X)2
+
+Response, X
+
+X1
+
+X2
+
+X3 X
+
+Group 1 Group 2 Group 3
+
+Within-Group Variation
+
+SST = SSA + SSW
+
+c
+
+nj
+
+  SSW =
+
+(Xij - X j )2
+
+j=1 i=1
+
+Where:
+
+SSW = Sum of squares within groups
+
+c = number of groups
+
+nj = sample size from group j Xj = sample mean from group j Xij = ith observation in group j
+
+Within-Group Variation
+
+(continued)
+
+c
+
+nj
+
+  SSW =
+
+(Xij - X j )2
+
+j=1 i=1
+
+Summing the variation within each group and then adding over all groups
+
+MSW = SSW n-c
+
+d.f. = (n-c) Mean Square Within =
+SSW/degrees of freedom
+
+j
+
+Within-Group Variation
+
+(continued)
+
+SSW = (X11 - X1)2 + (X12 - X2 )2 +  + (Xcnc - Xc )2
+
+Response, X
+
+X3
+
+X1
+
+X2
+
+Group 1 Group 2 Group 3
+
+Obtaining the Mean Squares
+
+The Mean Squares are obtained by dividing the various sum of squares by their associated degrees of freedom
+
+MSA = SSA c -1
+
+Mean Square Among (d.f. = c-1)
+
+MSW = SSW n-c
+
+Mean Square Within (d.f. = n-c)
+
+MST = SST n -1
+
+Mean Square Total (d.f. = n-1)
+
+One-Way ANOVA Table
+
+Source of Degrees of Variation Freedom
+
+Among Groups
+Within Groups
+
+c -1 n-c
+
+Total
+
+n­1
+
+Sum Of Mean Square
+
+F
+
+Squares (Variance)
+
+SSA SSW
+
+SSA MSA =
+c -1 SSW MSW = n-c
+
+FSTAT =
+MSA MSW
+
+SST
+
+c = number of groups (columns) n = sum of the sample sizes from all groups df = degrees of freedom
+
+One-Way ANOVA - F Test Statistic
+
+H0: 1= 2 = ... = c H1: At least two population means are different
+
+Test statistic (only two-tail test)
+
+FSTAT
+
+=
+
+MSA MSW
+
+MSA is mean squares among/between groups (Signal) MSW is mean squares within groups (Noise) F-stat  Compare "Signal" against "Noise"
+
+Degrees of freedom
+
+ df1 = c ­ 1  df2 = n ­ c
+
+(c = number of groups) (n = sum of sample sizes from all populations)
+
+Interpreting One-Way ANOVA F Statistic
+
+The F statistic is the ratio of the among estimate of variance and the within estimate of variance  The ratio must always be positive
+ df1 = c -1 will typically be small  df2 = n - c will typically be large
+
+Decision Rule:
+ Reject H0 if FSTAT > F, otherwise do not reject H0
+
+
+
+0
+
+Do not
+
+Reject H0
+
+reject H0
+
+F
+
+One-Way ANOVA F Test Example
+
+You want to see if three different golf clubs yield different distances. You randomly select five measurements from trials on an automated driving machine for each club. At the 0.05 significance level, is there a difference in mean distance?
+
+Club 1 254 263 241 237 251
+
+Club 2 234 218 235 227 216
+
+Club 3 200 222 197 206 204
+
+One-Way ANOVA Example: Scatter Plot
+
+Distance
+
+Club 1 254 263 241 237 251
+
+Club 2 234 218 235 227 216
+
+Club 3 200 222 197 206 204
+
+270
+
+260 ·
+
+X 250 ·· 1
+
+240
+
+· ·
+
+230
+
+220
+
+··
+
+· ··
+
+X2
+
+·
+
+X
+
+210
+x1 = 249.2 x2 = 226.0 x3 = 205.8 200
+
+x = 227.0
+
+190
+
+·· ··
+
+X3
+
+1
+
+2
+
+3
+
+One-Way ANOVA Example Computations
+
+Club 1 254 263 241 237 251
+
+Club 2 234 218 235 227 216
+
+Club 3 200 222 197 206 204
+
+X1 = 249.2 X2 = 226.0 X3 = 205.8
+X = 227.0
+
+n1 = 5 n2 = 5 n3 = 5 n = 15 c=3
+
+SSA = 5 (249.2 ­ 227)2 + 5 (226 ­ 227)2 + 5 (205.8 ­ 227)2 = 4716.4
+
+SSW = (254 ­ 249.2)2 + (263 ­ 249.2)2 +...+ (204 ­ 205.8)2 = 1119.6
+
+MSA = 4716.4 / (3-1) = 2358.2 MSW = 1119.6 / (15-3) = 93.3
+
+FSTAT
+
+=
+
+2358.2 93.3
+
+=
+
+25.275
+
+One-Way ANOVA Example Solution
+
+H0: 1 = 2 = 3 H1: j not all equal  = 0.05 df1= 2 df2 = 12
+
+Test Statistic:
+
+FSTAT
+
+=
+
+MSA MSW
+
+=
+
+2358.2 93.3
+
+=
+
+25.275
+
+Critical Value:
+F = 3.89  = .05
+
+Decision: Reject H0 at  = 0.05
+Conclusion: There is evidence that
+
+0 Do not
+
+Reject H0
+
+at least one j differs
+
+reject H0 F = 3.89 FSTAT = 25.275 from the rest
+
+Df1 = V1 = number of columns (c) - 1
+Df2 = V2 = number of data fields (n) ­ number of columns (c)
+
+One-Way ANOVA Excel Output
+
+SUMMARY Groups
+Club 1 Club 2 Club 3 ANOVA
+Source of Variation Among Groups Within Groups Total
+
+Count 5 5 5
+
+Sum 1246 1130 1029
+
+Average 249.2 226 205.8
+
+Variance 108.2 77.5 94.2
+
+SS
+
+df
+
+MS
+
+F
+
+P-value
+
+4716.4
+
+2 2358.2 25.275 4.99E-05
+
+1119.6 12
+
+93.3
+
+5836.0 14
+
+F crit 3.89
+
+Section 2
+
+TWO WAY ANOVA
+
+Factorial Design: Two-Way ANOVA
+Examines the effect of  Two factors of interest on the dependent variable
+ e.g., Percent carbonation and line speed on soft drink bottling process
+ Interaction between the different levels of these two factors  e.g., Does the effect of one particular carbonation level depend on which level the line speed is set?
+Assumptions  Populations are normally distributed  Populations have equal variances  Independent random samples are drawn
+
+Two-Way ANOVA Sources of Variation
+Two Factors of interest: A and B r = number of levels of factor A c = number of levels of factor B n' = number of replications for each cell n = total number of observations in all cells
+n = (r)(c)(n') Xijk = value of the kth observation of level i of
+factor A and level j of factor B
+
+Two-Way ANOVA Sources of Variation
+
+SST = SSA + SSB + SSAB + SSE
+SSA
+Factor A Variation
+
+(continued) Degrees of Freedom:
+r­1
+
+SST Total Variation
+n -1
+
+SSB
+Factor B Variation
+
+c­1
+
+SSAB
+Variation due to interaction between A and B
+
+(r ­ 1)(c ­ 1)
+
+SSE
+Random variation (Error)
+
+rc(n' ­ 1)
+
+Two-Way ANOVA Equations
+
+Total Variation: Factor A Variation: Factor B Variation:
+
+r c n
+
+ SST =
+
+(Xijk - X)2
+
+i=1 j=1 k=1
+
+r
+ SSA = cn (Xi.. - X)2 i=1
+
+c
+ SSB = rn (X.j. - X)2 j=1
+Reference ONLY
+
+Two-Way ANOVA Equations
+
+(continued)
+
+Interaction Variation:
+
+rc
+
+ SSAB = n
+
+(Xij. - Xi.. - X.j. + X)2
+
+i=1 j=1
+
+Sum of Squares Error:
+
+r c n
+
+ SSE =
+
+(Xijk - Xij. )2
+
+i=1 j=1 k=1
+
+Reference ONLY
+
+Two-Way ANOVA Equations
+
+r c n
+
+(continued)
+
+where:
+
+   Xijk
+
+c n
+
+X = i=1 j=1 k=1 rcn
+
+= Grand Mean
+
+  Xijk
+
+Xi.. =
+
+j=1 k=1
+cn
+
+= Meanof ith levelof factor A (i = 1, 2,...,r)
+
+r n
+
+ Xijk
+
+X.j. =
+
+i=1 k=1
+rn
+
+= Meanof jth levelof factor B (j = 1, 2,...,c)
+
+ Xij. = n Xijk = Meanof cellij
+k=1 n
+
+r = number of levels of factor A c = number of levels of factor B n' = number of replications in each cell
+Reference ONLY
+
+Mean Square Calculations
+
+MSA = Meansquare factor A = SSA r -1
+
+MSB = Meansquare factor B = SSB c -1
+
+MSAB = Meansquare interaction = SSAB (r -1)(c -1)
+
+MSE = Meansquare error = SSE rc(n'-1)
+
+Reference ONLY
+
+Two-Way ANOVA: The F Test Statistics
+
+H0: 1..= 2.. = 3..= · · = µr.. H1: Not all i.. are equal
+
+F Test for Factor A Effect
+
+FSTAT
+
+=
+
+MSA MSE
+
+Reject H0 if FSTAT > F
+
+H0: .1. = .2. = .3.= · · = µ.c. H1: Not all .j. are equal
+
+F Test for Factor B Effect
+
+FSTAT
+
+=
+
+MSB MSE
+
+Reject H0 if FSTAT > F
+
+H0: the interaction of A and B is equal to zero
+H1: interaction of A and B is not zero
+
+F Test for Interaction Effect
+
+FSTAT
+
+=
+
+MSAB MSE
+
+Reject H0 if FSTAT > F
+
+Reference ONLY
+
+Two-Way ANOVA Summary Table
+
+Source of Sum of Degrees of Variation Squares Freedom
+
+Factor A
+
+SSA
+
+r­1
+
+Factor B
+
+SSB
+
+c­1
+
+AB (Interaction)
+
+SSAB
+
+(r ­ 1)(c ­ 1)
+
+Error Total
+
+SSE SST
+
+rc(n' ­ 1) n­1
+
+Mean Squares
+MSA
+= SSA /(r ­ 1)
+MSB
+= SSB /(c ­ 1)
+MSAB
+= SSAB / (r ­ 1)(c ­ 1)
+MSE =
+SSE/rc(n' ­ 1)
+
+F
+MSA MSE MSB MSE
+MSAB MSE
+
+Reference ONLY
+
+Features of Two-Way ANOVA F Test
+Degrees of freedom always add up  n-1 = rc(n'-1) + (r-1) + (c-1) + (r-1)(c-1)  Total = error + factor A + factor B + interaction The denominators of the F Test are always the same but the numerators are different The sums of squares always add up  SST = SSE + SSA + SSB + SSAB  Total = error + factor A + factor B + interaction
+Reference ONLY
+
+Examples: Interaction vs. No Interaction
+
+No interaction: line segments are parallel
+Factor B Level 1 Factor B Level 3 Factor B Level 2
+
+ Interaction is present: some line segments not parallel
+Factor B Level 1
+Factor B Level 2 Factor B Level 3
+
+Mean Response Mean Response
+
+Factor A Levels
+
+Factor A Levels
+Reference ONLY
+
+Lecture Summary
+Described one-way analysis of variance
+ The logic of ANOVA  ANOVA assumptions  F test for difference
+Described two-way analysis of variance
+ Examined effects of multiple factors  Examined interaction between factors
+
+Tutorial 1
+Chemitech developed a new filtration system for municipal water supplies. There are different methods that can be used to assemble the system. Chemitech has narrowed down to three methods: A, B and C and wants to determine if their outputs are equal or not. For the purpose, it selected 15 workers and then randomly assigned each of the three treatments to 5 of the workers at 0.05 level of significance.
+
+Tutorial 1
+
+Question - Is it ONE-WAY ANOVA or TWO-WAY ANOVA?
+Check if there are any difference between the outputs of Treatment A, B and C
+
+What test to H0 and H1 use?
+
+Source of
+
+Sum of
+
+Degrees of
+
+Mean
+
+Variation
+
+Squares
+
+Freedom
+
+Square
+
+F
+
+Among Groups
+
+Within Groups
+
+Total
+
+Question ­ Can we use two-sample test to check?
+
+pValue
+
+Tutorial 2
+A study was conducted to determine if the GMAT preparation programmes affect GMAT scores. The GMAT exam is generally taken by students from College of business, College of engineering and the College of Arts and Sciences. The test also intended to check if the student's undergraduate college affected the GMAT scores. Six students from each of the undergraduate schools are selected and are two of them are randomly assigned to each preparation program, resulting in 18 students being used in the study. (at 0.05 level of significance)
+
+Tutorial 2
+
+Question - Is it ONE-WAY ANOVA or TWO-WAY ANOVA?
+
+What test to H0 and H1 use?
+
+(Factor A): Do the preparation programs differ in terms of effect GMAT scores?
+(Factor B): Do the undergraduate colleges differ in terms of effect on GMAT scores?
+Interaction effect: Do students in some colleges do better on one type of preparation program whereas others do better on a different type of preparation program?
+
+Source of Variation Factor A Factor B Interaction
+Error Total
+
+Sum of Squares
+
+Degrees of Freedom
+
+Mean Square
+
+p-
+
+F
+
+Value
+
+

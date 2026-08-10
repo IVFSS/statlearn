@@ -1,0 +1,110 @@
+[
+  {
+    "id": "l07-mcq-1",
+    "type": "mcq",
+    "questionText": "What is the null hypothesis in a chi-square test of independence?",
+    "topicTags": ["chi-square", "independence-test"],
+    "difficulty": 1,
+    "timeEstimateSeconds": 60,
+    "explanationCorrect": "H₀: The two categorical variables are independent (no association between them).",
+    "explanationIncorrect": "The null hypothesis always states no effect or no association.",
+    "hints": [
+      { "level": 1, "text": "Independence means the variables are NOT associated." },
+      { "level": 2, "text": "H₀ states there is no relationship between the row and column variables." }
+    ],
+    "config": {
+      "options": [
+        "The two categorical variables are independent (no association)",
+        "The two categorical variables are dependent (there is an association)",
+        "The row and column totals are equal",
+        "All expected frequencies are equal"
+      ],
+      "correctIndex": 0,
+      "distractorExplanations": [
+        "",
+        "This is the alternative hypothesis H₁.",
+        "Equal totals are not assumed or tested.",
+        "Expected frequencies depend on the marginal totals, not equality."
+      ]
+    }
+  },
+  {
+    "id": "l07-numerical-1",
+    "type": "numerical",
+    "questionText": "In a 3×4 contingency table, how many degrees of freedom does the chi-square test have?",
+    "topicTags": ["chi-square", "degrees-of-freedom"],
+    "difficulty": 1,
+    "timeEstimateSeconds": 60,
+    "explanationCorrect": "df = (r - 1)(c - 1) = (3 - 1)(4 - 1) = 2 × 3 = 6.",
+    "hints": [
+      { "level": 1, "text": "Use df = (r - 1)(c - 1)." }
+    ],
+    "config": {
+      "correctValue": 6,
+      "tolerance": 0,
+      "unit": ""
+    }
+  },
+  {
+    "id": "l07-numerical-2",
+    "type": "numerical",
+    "questionText": "In a 2×3 table, the observed counts are: Row 1: 30, 20, 10; Row 2: 10, 20, 30. The grand total is 120. What is the expected count for cell (1,1)? (Row 1 total = 60, Column 1 total = 40). Round to 2 decimal places.",
+    "topicTags": ["chi-square", "expected-frequency"],
+    "difficulty": 2,
+    "timeEstimateSeconds": 90,
+    "explanationCorrect": "E₁₁ = (Row 1 total × Column 1 total) / Grand total = (60 × 40) / 120 = 2400/120 = 20.00.",
+    "hints": [
+      { "level": 1, "text": "E = (Row total × Column total) / Grand total." }
+    ],
+    "config": {
+      "correctValue": 20,
+      "tolerance": 0.01,
+      "unit": ""
+    }
+  },
+  {
+    "id": "l07-numerical-3",
+    "type": "numerical",
+    "questionText": "For a chi-square test, the computed χ² = 12.5 with df = 4. The critical value at α = 0.05 is 9.488. Should we reject H₀? (Enter 1 for yes, 0 for no)",
+    "topicTags": ["chi-square", "decision-rule"],
+    "difficulty": 2,
+    "timeEstimateSeconds": 60,
+    "explanationCorrect": "Since 12.5 > 9.488, we reject H₀ and conclude the variables are not independent.",
+    "hints": [
+      { "level": 1, "text": "Compare the test statistic to the critical value." }
+    ],
+    "config": {
+      "correctValue": 1,
+      "tolerance": 0,
+      "unit": ""
+    }
+  },
+  {
+    "id": "l07-mcq-2",
+    "type": "mcq",
+    "questionText": "Which condition must be met for a valid chi-square test of independence?",
+    "topicTags": ["chi-square", "assumptions"],
+    "difficulty": 2,
+    "timeEstimateSeconds": 60,
+    "explanationCorrect": "All expected frequencies should be at least 5 (some sources say at least 80% of cells ≥ 5 and none < 1).",
+    "explanationIncorrect": "The chi-square test does not require normality or equal variances.",
+    "hints": [
+      { "level": 1, "text": "The chi-square test has specific requirements for expected cell counts." }
+    ],
+    "config": {
+      "options": [
+        "All expected frequencies should be at least 5",
+        "The data must be normally distributed",
+        "The sample size must be less than 30",
+        "The row and column totals must be equal"
+      ],
+      "correctIndex": 0,
+      "distractorExplanations": [
+        "",
+        "The chi-square test does not assume normality.",
+        "There is no upper limit on sample size.",
+        "Row and column totals do not need to be equal."
+      ]
+    }
+  }
+]

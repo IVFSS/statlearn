@@ -1,0 +1,776 @@
+COMP1016 Mathematical Methods for Business Computing
+CONFIDENCE INTERVAL AND T DISTRIBUTION
+
+BY DR. WILSON YU 2024-25 2ND SEMESTER
+1
+
+Lecture 3 Outline
+· Section 1: Confidence Interval for  ( known) · Section 2: Confidence Interval for  ( Unknown) · Section 3: Confidence Interval for population
+proportion,  · Section 4: Determining the Required Sample Size
+2
+
+Confidence Interval for  (
+
+Section 1
+
+known)
+
+3
+
+Point and Interval Estimates
+A point estimate is a single number, a confidence interval provides additional information about the variability of the estimate
+
+Lower Confidence Limit
+
+Point Estimate Width of
+confidence interval
+
+Upper Confidence Limit
+
+4
+
+Point Estimates
+
+We can estimate a Population Parameter ...
+
+Mean
+
+
+
+Proportion
+
+
+
+with a Sample Statistic
+(a Point Estimate)
+X
+p
+
+5
+
+Confidence Intervals
+How much uncertainty is associated with a point estimate of a population parameter? An interval estimate provides more information about a population characteristic than does a point estimate. Such interval estimates are called confidence intervals.
+Purpose of setting confidence intervals: Gives information about closeness to unknown population parameters Stated in terms of level of confidence e.g. 95% confident, 99% confident Can never be 100% confident -> Why?
+6
+
+Confidence Interval Example
+Cereal fill example Population has µ = 368 and  = 15. If you take a sample of size n = 25 you know  368 ± 1.96 * 15 / 25 = (362.12, 373.88) contains 95% of the sample means  When you don't know µ, you use X to estimate µ  If X = 362.3 the interval is 362.3 ± 1.96 * 15 / 25 = (356.42, 368.18)  Since 356.42  µ  368.18 the interval based on this sample makes a correct statement about µ.
+But what about the intervals from other possible samples of size 25?
+7
+
+Confidence Interval Example
+
+(continued)
+
+Sample #
+
+X
+
+Lower Limit
+
+Upper Limit
+
+Contain µ?
+
+1
+
+362.30 356.42 368.18
+
+Yes
+
+2
+
+369.50 363.62 375.38
+
+Yes
+
+3
+
+360.00 354.12 365.88
+
+No
+
+4
+
+362.12 356.24 368.00
+
+Yes
+
+5
+
+373.88 368.00 379.76
+
+Yes
+
+Chap 8-8
+8
+
+Confidence Interval Example
+
+In practice you only take one sample of size n
+
+(continued)
+
+In practice you do not know µ so you do not know if the interval actually contains µ
+
+However you do know that 95% of the intervals formed in this manner will contain µ
+
+Thus, based on the one sample, you actually selected you can be 95% confident your interval will contain µ (this is a 95% confidence interval)
+
+Note: 95% confidence is based on the fact that we used Z = 1.96.
+9
+
+Estimation Process
+
+Random Sample
+
+Population
+(mean, , is unknown)
+
+Mean X = 50
+
+Sample
+
+I am 95% confident that  is between 40 & 60.
+
+10
+
+General Formula
+The general formula for all confidence intervals is:
+Point Estimate ± (Critical Value)(Standard Error)
+Where: · Point Estimate is the sample statistic estimating the population parameter of interest
+· Critical Value is a table value based on the sampling distribution of the point estimate and the desired confidence level
+· Standard Error is the standard deviation of the point estimate
+11
+
+Confidence Level, (1-)
+Suppose confidence level = 95% Also written (1 - ) = 0.95, (so  = 0.05)
+ refers to Type I error
+A relative frequency interpretation:  95% of all the confidence intervals that can be constructed will
+contain the unknown true parameter
+12
+
+Confidence Intervals
+
+Confidence Intervals
+Population Mean
+
+Population Proportion
+
+ Known  Unknown
+13
+
+Confidence Interval for  ( Known)
+
+Assumptions  Population standard deviation  is known  Population is normally distributed  If population is not normal, use large sample
+Confidence interval estimate:
+
+X  Z/2
+
+ n
+
+where X is the point estimate
+Z/2 is the normal distribution critical value for a probability of /2 in each tail / n is the standard error
+14
+
+Finding the Critical Value, Z/2
+Consider a 95% confidence interval:
+1 -  = 0.95so  = 0.05
+
+Z/2 = 1.96
+
+ = 0.025 2
+
+ = 0.025 2
+
+Z units: X units:
+
+Z/2 = -1.96
+Lower Confidence Limit
+
+0
+Point Estimate
+
+Z/2 = 1.96
+Upper Confidence Limit
+
+15
+
+Common Levels of Confidence
+Commonly used confidence levels are 90%, 95%, and 99%
+
+Confidence Level
+80% 90% 95% 98% 99% 99.8% 99.9%
+
+Confidence Coefficient,
+1- 
+0.80 0.90 0.95 0.98 0.99 0.998 0.999
+
+Z/2 value
+1.28 1.645 1.96 2.33 2.58 3.08 3.27
+
+16
+
+Intervals and Level of Confidence
+Sampling Distribution of the Mean
+
+Intervals extend from
+
+X - Z / 2
+
+ n
+
+to
+
+X + Z / 2
+
+ n
+
+/2
+
+1- 
+
+/2
+
+ x
+
+=
+
+x1
+
+x2
+
+Confidence Intervals
+
+x
+(1-)x100% of intervals constructed contain ; ()x100% do not.
+17
+
+Example ­ Circuits
+A sample of 11 circuits from a large normal population has a mean resistance of 2.20 ohms. We know from past testing that the population standard deviation is 0.35 ohms. Determine a 95% confidence interval for the true mean resistance of the population.
+18
+
+Example ­ Circuits
+
+Solution:
+
+X  Z/2
+
+ n
+
+= 2.20  1.96 (0.35/ 11)
+
+= 2.20  0.2068
+
+1.9932    2.4068
+
+We are 95% confident that the true mean resistance is between 1.9932 and 2.4068 ohms
+Although the true mean may or may not be in this interval, 95% of intervals formed in this manner will contain the true mean.
+19
+
+Confidence Interval for  (
+
+Section 2
+
+unknown)
+
+20
+20
+
+Confidence Intervals
+
+Confidence Intervals
+Population Mean
+
+Population Proportion
+
+ Known  Unknown
+21
+
+Do You Ever Truly Know ?
+Probably not! In most real world business situations,  is not known. If there is a situation where  is known then µ should be known (To calculate , you need to know µ.) If you truly know µ there would be no need to gather a sample to estimate it. Solution: Sample standard deviation, S. But, this introduces extra uncertainty, since S is a variable from samples (not population). We opt for t distribution (reflect higher uncertainty) instead of normal distribution.
+22
+
+Confidence Interval for  ( Unknown)
+
+(continued)
+
+Assumptions  Population standard deviation is unknown  Population is normally distributed  If population is not normal, use large sample
+
+Use Student's t Distribution, Confidence Interval Estimate:
+
+X  t / 2
+
+S n
+
+(where t/2 is the critical value of the t distribution with n -1 degrees of freedom and an area of /2 in each tail)
+
+23
+
+Student's t Distribution
+The t is a family of distributions The t/2 value depends on degrees of freedom (d.f.)
+ Number of observations that are free to vary after sample mean has been calculated
+d.f. = n - 1
+24
+
+Degrees of Freedom (df)
+
+Idea: Number of observations that are free to vary after sample mean has been calculated
+Example: Suppose the mean of 3 numbers is 8.0
+
+Let X1 = 7 Let X2 = 8 What is X3?
+
+If the mean of these three
+values is 8.0,
+then X3 must be 9 (i.e., X3 is not free to vary)
+
+Here, n = 3, so degrees of freedom = n ­ 1 = 3 ­ 1 = 2
+
+(2 values can be any numbers, but the third is not free to vary for a given mean)
+
+25
+
+Student's t Distribution
+Note: t Z as n increases
+
+Standard Normal (t with df = )
+t-distributions are bellshaped and symmetric, but have `fatter' tails than the normal
+
+t (df = 13) t (df = 5)
+
+0
+
+t
+
+26
+
+Student's t Table
+Upper Tail Area
+df .25 .10 .05
+1 1.000 3.078 6.314
+2 0.817 1.886 2.920
+3 0.765 1.638 2.353
+The body of the table contains t values, not probabilities
+
+Let: n = 3 df = n - 1 = 2
+ = 0.10 /2 = 0.05
+/2 = 0.05
+0 2.920 t
+27
+
+Selected t distribution values
+
+With comparison to the Z value
+
+Confidence t
+
+t
+
+t
+
+Z
+
+Level
+
+(10 d.f.) (20 d.f.) (30 d.f.) ( d.f.)
+
+0.80
+
+1.372 1.325 1.310 1.28
+
+0.90
+
+1.812 1.725 1.697 1.645
+
+0.95
+
+2.228 2.086 2.042 1.96
+
+0.99
+
+3.169 2.845 2.750 2.58
+
+Note: t Z as n increases
+
+Chap 8-
+28 28
+
+Example of t distribution confidence interval
+A random sample of n = 25 has  = 50 and S = 8. Form a 95% confidence interval for 
+
+d.f. = n ­ 1 = 24, so t/2 = t 0.025 = 2.0639
+
+X  t/2
+
+S n
+
+= 50  (2.0639)
+
+8 25
+
+46.698    53.302
+
+Interpreting this interval requires the assumption that the population you are sampling from is approximately a normal distribution (especially since n is only 25).
+This condition can be checked by creating a:  Normal probability plot or  Boxplot
+29
+
+Section 3
+
+Confidence Interval for proportion
+
+30
+30
+
+Confidence Intervals
+
+Confidence Intervals
+Population Mean
+
+Population Proportion
+
+ Known  Unknown
+31
+
+Confidence Intervals for the Population Proportion, 
+An interval estimate for the population proportion (  ) can be calculated by adding an allowance for uncertainty to the sample proportion ( p )
+
+Recall that the distribution of the sample proportion is approximately normal if the sample size is large, with standard deviation
+
+p =
+
+ (1-  )
+n
+
+We will estimate this with sample data:
+
+p(1- p)
+
+n
+
+32
+
+Confidence Interval Endpoints
+Upper and lower confidence limits for the population proportion are calculated with the formula
+
+p  Z/2
+
+p(1 - p) n
+
+where
+ Z/2 is the standard normal value for the level of confidence desired  p is the sample proportion  n is the sample size
+
+Note: must have np > 5 and n(1-p) > 5
+
+Note: No student's t distribution for proportion questions. Always use Z distribution.
+
+33
+
+Example ­ left-handed
+A random sample of 100 people shows that 25 are left-handed. Form a 95% confidence interval for the true proportion of left-handers.
+p  Z/2 p(1 - p)/n = 25/100  1.96 0.25(0.75)/100
+= 0.25  1.96 (0.0433) 0.1651    0.3349
+We are 95% confident that the true percentage of left-handers in the population is between 16.51% and 33.49%. Although the interval from 0.1651 to 0.3349 may or may not contain the true proportion, 95% of intervals formed from samples of size 100 in this manner will contain the true proportion.
+
+Section 4
+
+Determining Sample Size
+
+35
+
+Determining Sample Size
+
+Determining Sample Size
+
+For the Mean
+
+For the Proportion
+
+36
+
+Sampling Error
+The required sample size can be found to reach a desired margin of error (e) with a specified level of confidence (1 - )
+The margin of error is also called sampling error  the amount of imprecision in the estimate of the population
+parameter  the amount added and subtracted to the point estimate to form
+the confidence interval
+37
+
+Determining Sample Size
+
+Determining Sample Size
+
+For the Mean
+
+X  Z / 2
+
+ n
+
+e = Z / 2
+
+ n
+
+Now solve for n to get
+
+Sampling error (margin of error)
+
+e = Z / 2
+
+ n
+
+Sample Size required
+
+n
+
+=
+
+Z
+
+/
+
+2 2
+
+2
+
+e2
+
+38
+
+Determining Sample Size
+(continued) To determine the required sample size for the mean, you must know:
+ The desired level of confidence (1 - ), which determines the critical value, Z/2
+ The acceptable sampling error, e  The standard deviation, 
+39
+
+Required Sample Size Example
+If  = 45, what sample size is needed to estimate the mean within ± 5 with 90% confidence?
+
+n=
+
+Z2 2 e2
+
+=
+
+(1.645)2 (45)2 52
+
+=
+
+219.19
+
+So the required sample size is n = 220
+(Always round up)
+
+40
+
+If  is unknown
+If unknown,  can be estimated when using the required sample size formula  Use a value for  that is expected to be at least as
+large as the true   Select a pilot sample and estimate  with the
+sample standard deviation, S
+41
+
+Determining Sample Size
+Determining Sample Size
+
+(continued)
+
+For the Proportion
+
+e = Z (1- ) n
+
+Now solve for n to get
+
+n
+
+=
+
+Z2
+
+ (1- e2
+
+)
+
+42
+
+Required Sample Size Example
+How large a sample would be necessary to estimate the true proportion defective in a large population within ±3%, with 95% confidence? (Assume a pilot sample yields p = 0.12)
+43
+
+Required Sample Size Example
+(continued)
+Solution: For 95% confidence, use Z/2 = 1.96 e = 0.03 p = 0.12, so use this to estimate 
+
+n = Z/22  (1 - ) = (1.96)2 (0.12)(1- 0.12) = 450.74
+
+e2
+
+(0.03)2
+
+So use n = 451
+
+Chap 8-
+44 44
+
+Statistical Inference is an Estimation
+Statistical inference makes propositions about a population, using data drawn from the population with some form of sampling. Topics include testing hypotheses, setting confidence interval for estimated mean value, experiment design.
+45
+
+Statistical Inference
+
+Type of Question Make an estimate about the population (Lecture 2)
+Test a claim about the population (Lecture 3)
+Compare two populations (Lecture 4)
+
+Examples
+What proportion of all HK adults support the death penalty?
+What is the average number of hours that students work each week?
+Do the majority of community college students qualify for federal student loans?
+Has the average birth weight in Kowloon decreased from 3,500 grams?
+Are teenage girls more likely to suffer from depression than teenage boys?
+In HKBU do female students have a higher average GPA than male students?
+
+Variable Type (subject)
+
+Technique
+
+Categorical Confidence Interval
+
+variable
+
+(Z-value)
+
+Quantitative Confidence Interval
+
+variable
+
+(t-value or Z-value)
+
+Categorical Inference for One
+
+variable
+
+Proportion (Z-test)
+
+Quantitative Inference for Mean
+
+variable
+
+(Z-test or t-test)
+
+Categorical Inference for Two
+
+variable
+
+Proportions (Z-test)
+
+Quantitative Inference for
+
+variable
+
+Means (t-test)
+
+Type of Question
+
+Examples
+
+Variable Type (subject)
+
+Compare two Test if the average score on a math test for
+
+related samples a group of students is different before and
+
+(Lecture 5)
+
+after receiving extra tutoring
+
+Quantitative variable
+
+Compare two variances (Lecture 5)
+
+Test if the two variances of two datasets are different
+
+Quantitative variable
+
+Examine if three different golf clubs yield
+Examine the different distances. Maybe one golf club can effect of single/ produce very long distances.
+
+Quantitative variable
+
+multiple factors (Lecture 6)
+
+To examine the effect of gender (male/female) and diet (low-fat/high-fat) on cholesterol levels,
+
+Quantitative variable
+
+Check for Independence (Lecture 7)
+
+Test whether a coin is fair or not. Flip the coin 100 times. Then compare these results to the expected outcome of 50 heads and 50 tails.
+
+Categorical variable
+
+determining if there is a relationship between the type of car someone drives and their political affiliation (i.e. support A or B)
+
+Categorical variable
+
+Technique The Paired Difference Test (ttest)
+F-test (Skip this)
+One-way ANOVA (Ftest)
+Two-way ANOVA (Ftest)
+Chi-square test (Goodness of Fit)
+Chi-square test (Test for independence)
+
+Learning Path
+
+Data Types
+
+Continuous Categorical
+
+Test of Means
+Test of Proportions
+Test of Variance
+Test of Independence
+
+Z-test
+
+One Sample
+
+T-test ANOVA Z-test
+
+One Sample
+Two Samples
+2+ Samples (Effects of Factors)
+
+Independent Samples
+Paired Samples
+
+F-Test Chi-square Test
+
+Goodness of Fit Test
+Test for Independence
+
+Tutorial 1
+This question is about credit card debt for the population of US households
+The credit card balances of a sample of 70 households provided a mean credit card debt of $9,312 with a sample standard deviation of $4,007.
+Let us provide a 95% confidence interval estimate of the mean credit card debt for the population of US households. We will assume this population to be normally distributed.
+Hint:
+Step 1: Which confidence interval formula should we apply? For mean or proportion?
+Step 2: Do we know about population standard deviation?
+
+Tutorial 2
+Survey of women golfers
+A national survey of 900 women golfers was conducted to learn how women golfers view their treatment at golf courses in United States. The survey found that 396 of the women golfers were satisfied with the availability of tee times.
+Suppose one wants to develop a 95% confidence interval estimate for the proportion of the population of women golfers satisfied with the availability of tee times. Hint:
+Step 1: Which confidence interval formula should we apply? For mean or proportion?
+Step 2: Do we know about population standard deviation?
+
+Tutorial 3
+Survey of women golfers
+Suppose the survey director wants to estimate the population proportion with a margin of error of .025 at 95% confidence.
+How large of a sample size is needed to meet the required precision? (A previous sample of similar units yielded .44 for the sample proportion.)
+
+Lecture Summary
+1. Introduced the concept of confidence intervals 2. Created confidence interval estimates for the mean (
+known) 3. Determined confidence interval estimates for the mean
+( unknown) 4. Created confidence interval estimates for the
+proportion 5. Determined required sample size for mean and
+proportion settings
+52
+
+

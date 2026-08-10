@@ -1,0 +1,617 @@
+{
+  "slug": "l01-probability-distributions",
+  "title": "Review of Probability Distributions",
+  "lectureNumber": "L01",
+  "unit": "Probability & Distributions",
+  "order": 1,
+  "estimatedMinutes": 45,
+  "prerequisiteKnowledge": [
+    "Basic algebra",
+    "Understanding of mean and variance"
+  ],
+  "learningObjectives": [
+    "Distinguish between descriptive and inferential statistics",
+    "Classify data as categorical, discrete, or continuous",
+    "Compute mean and standard deviation of a discrete random variable",
+    "Calculate probabilities using the geometric distribution",
+    "Calculate probabilities using the binomial distribution",
+    "Use the standard normal distribution and Z-table for probability calculations",
+    "Apply the normal approximation to the binomial distribution"
+  ],
+  "formulas": [
+    {
+      "asciimath": "mu = E(X) = sum x * p(x)",
+      "label": "Mean of a Discrete Random Variable",
+      "plainEnglish": "The weighted average of all possible values of a random variable, weighted by their probabilities. Also called the expected value E(X).",
+      "variables": [
+        {
+          "symbol": "x",
+          "name": "Possible values",
+          "description": "Each possible outcome of the random variable."
+        },
+        {
+          "symbol": "p(x)",
+          "name": "Probability of x",
+          "description": "Probability of outcome x occurring."
+        }
+      ]
+    },
+    {
+      "asciimath": "sigma^2 = sum (x - mu)^2 * p(x)",
+      "label": "Variance of a Discrete Random Variable",
+      "plainEnglish": "The weighted average of the squared deviations from the mean, weighted by probabilities.",
+      "variables": [
+        {
+          "symbol": "mu",
+          "name": "Mean",
+          "description": "The expected value of the random variable."
+        },
+        {
+          "symbol": "p(x)",
+          "name": "Probability of x",
+          "description": "Probability of outcome x occurring."
+        }
+      ]
+    },
+    {
+      "asciimath": "P(X = k) = (1-p)^(k-1) * p",
+      "label": "Geometric Probability",
+      "plainEnglish": "Probability that the first success occurs on the k-th trial, where each trial has success probability p.",
+      "variables": [
+        {
+          "symbol": "k",
+          "name": "Trial of first success",
+          "description": "The trial number on which the first success occurs (k = 1, 2, 3, ...)."
+        },
+        {
+          "symbol": "p",
+          "name": "Probability of success",
+          "description": "Probability of success on a single trial."
+        }
+      ]
+    },
+    {
+      "asciimath": "P(X = k) = (n choose k) p^k (1-p)^(n-k)",
+      "label": "Binomial Probability",
+      "plainEnglish": "Probability of exactly k successes in n independent trials, each with success probability p.",
+      "variables": [
+        {
+          "symbol": "n",
+          "name": "Number of trials",
+          "description": "Total independent trials."
+        },
+        {
+          "symbol": "k",
+          "name": "Number of successes",
+          "description": "The exact count of successes wanted."
+        },
+        {
+          "symbol": "p",
+          "name": "Probability of success",
+          "description": "Probability of success on a single trial (`0 <= p <= 1`)."
+        }
+      ]
+    },
+    {
+      "asciimath": "z = (x - mu) / sigma",
+      "label": "Standard Normal Transformation",
+      "plainEnglish": "Converts any normal random variable x with mean mu and standard deviation sigma to the standard normal variable z with mean 0 and standard deviation 1.",
+      "variables": [
+        {
+          "symbol": "x",
+          "name": "Value",
+          "description": "The value from the original normal distribution."
+        },
+        {
+          "symbol": "mu",
+          "name": "Mean",
+          "description": "Mean of the original normal distribution."
+        },
+        {
+          "symbol": "sigma",
+          "name": "Standard deviation",
+          "description": "Standard deviation of the original normal distribution."
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "type": "heading",
+      "text": "Types of Statistics",
+      "level": 2
+    },
+    {
+      "type": "prose",
+      "content": "Statistics is the branch of mathematics that transforms data into useful information for decision makers."
+    },
+    {
+      "type": "definition",
+      "term": "Descriptive Statistics",
+      "content": "Collecting, summarizing, and describing data. Examples include surveys, tables, graphs, and computing the sample mean.",
+      "examples": [
+        "Survey results presented in a bar chart",
+        "Computing the sample mean X_bar = Σxᵢ / n"
+      ]
+    },
+    {
+      "type": "definition",
+      "term": "Inferential Statistics",
+      "content": "Drawing conclusions and/or making decisions concerning a population based only on sample data. Includes estimation and hypothesis testing.",
+      "examples": [
+        "Estimate the population mean weight using the sample mean weight",
+        "Test the claim that the population mean weight is 120 pounds"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Types of Data",
+      "level": 2
+    },
+    {
+      "type": "prose",
+      "content": "Data can be classified into categories, and the data type determines which statistical tests are appropriate."
+    },
+    {
+      "type": "definition",
+      "term": "Categorical Data",
+      "content": "Data that falls into defined categories.",
+      "examples": [
+        "Marital Status",
+        "Political Party",
+        "Eye Color"
+      ]
+    },
+    {
+      "type": "definition",
+      "term": "Numerical — Discrete",
+      "content": "Counted items that take isolated values on the number line.",
+      "examples": [
+        "Number of Children",
+        "Defects per hour"
+      ]
+    },
+    {
+      "type": "definition",
+      "term": "Numerical — Continuous",
+      "content": "Measured characteristics that can take any value in an interval.",
+      "examples": [
+        "Weight",
+        "Voltage"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Data Type Determines the Test",
+      "content": "Continuous data: Z-test, t-test, ANOVA, F-test for means/variances. Categorical data: Chi-square test for independence or goodness of fit."
+    },
+    {
+      "type": "heading",
+      "text": "Section 1: Random Variables",
+      "level": 2
+    },
+    {
+      "type": "definition",
+      "term": "Random Variable",
+      "content": "A numerical variable whose value depends on the outcome of a chance experiment. It associates a numerical value with each outcome.",
+      "examples": [
+        "Number of energy efficient refrigerators purchased by 4 customers",
+        "Number of flaws in a glass panel"
+      ]
+    },
+    {
+      "type": "definition",
+      "term": "Discrete Random Variable",
+      "content": "A random variable whose set of possible values is a collection of isolated points along the number line. Usually the result of counting.",
+      "examples": [
+        "Number of items purchased",
+        "Number of gas pumps in use",
+        "Number of broken eggs in a carton"
+      ]
+    },
+    {
+      "type": "definition",
+      "term": "Continuous Random Variable",
+      "content": "A random variable whose set of possible values includes an entire interval on the number line. Usually obtained by measurement.",
+      "examples": [
+        "Temperature in a freezer",
+        "Weight of a pineapple",
+        "Amount of time spent in a store"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Example: Energy Efficient Refrigerators",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "Suppose that each of four randomly selected customers purchasing a refrigerator chooses either an energy efficient model (E) or one from a less expensive group (G). Customers choose independently, and 40% select energy efficient, so `P(E) = 0.4` and `P(G) = 0.6`."
+    },
+    {
+      "type": "example",
+      "title": "Energy Efficient Refrigerators — Probability Distribution",
+      "steps": [
+        {
+          "label": "Setup",
+          "content": "Let x = the number of energy efficient refrigerators purchased by the four customers. We list all 16 possible outcomes and their probabilities.",
+          "formula": "P(EGGE) = P(E)P(G)P(G)P(E) = (0.4)(0.6)(0.6)(0.4) = 0.0576"
+        },
+        {
+          "label": "Probability Distribution Table",
+          "content": "x = 0: P(0) = 0.1296 (only GGGG)\nx = 1: P(1) = 4(0.0864) = 0.3456\nx = 2: P(2) = 6(0.0576) = 0.3456\nx = 3: P(3) = 4(0.0384) = 0.1536\nx = 4: P(4) = 0.0256 (only EEEE)",
+          "formula": ""
+        },
+        {
+          "label": "Verify",
+          "content": "Sum of all p(x) = 0.1296 + 0.3456 + 0.3456 + 0.1536 + 0.0256 = 1. ✓",
+          "formula": ""
+        },
+        {
+          "label": "At Least Two",
+          "content": "P(x >= 2) = P(2) + P(3) + P(4) = 0.3456 + 0.1536 + 0.0256 = 0.5248. About 52.48% of the time, at least two customers choose energy efficient.",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "remember",
+      "title": "Two Key Properties of a Probability Distribution",
+      "content": "1. Sum of all `p(x) = 1`. 2. Any `p(x) >= 0`."
+    },
+    {
+      "type": "heading",
+      "text": "Continuous Random Variables",
+      "level": 2
+    },
+    {
+      "type": "prose",
+      "content": "For continuous random variables, probability is the area under the density curve f(x) over a given interval. Three common calculations:"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Probability",
+        "Meaning"
+      ],
+      "rows": [
+        [
+          "P(a < x < b)",
+          "x falls between a and b"
+        ],
+        [
+          "P(x < a)",
+          "x is less than a"
+        ],
+        [
+          "P(x > b)",
+          "x is greater than b"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Section 2: Mean and Standard Deviation",
+      "level": 2
+    },
+    {
+      "type": "prose",
+      "content": "The mean `mu` describes where the probability distribution is centered. The standard deviation `sigma` describes the variability — when `sigma` is small, observed values tend to be close to the mean; when `sigma` is large, there is more variability."
+    },
+    {
+      "type": "heading",
+      "text": "Example: Exam Attempts",
+      "level": 3
+    },
+    {
+      "type": "example",
+      "title": "Mean Number of Exam Attempts",
+      "steps": [
+        {
+          "label": "Problem",
+          "content": "Students can take an exam up to 4 times. x = the number of times a student took the exam. The probability distribution is: x: 1, 2, 3, 4 with p(x): 0.10, 0.20, 0.30, 0.40.",
+          "formula": ""
+        },
+        {
+          "label": "Calculate Mean",
+          "content": "`mu = (1)(0.10) + (2)(0.20) + (3)(0.30) + (4)(0.40) = 0.10 + 0.40 + 0.90 + 1.60 = 3.00`",
+          "formula": "mu = Σx · p(x) = 3.00"
+        },
+        {
+          "label": "Interpretation",
+          "content": "The mean number of times the exam is taken is 3. This is also called the expected value E(x)."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Example: Glass Panels",
+      "level": 3
+    },
+    {
+      "type": "example",
+      "title": "Comparing Two Suppliers — Variability",
+      "steps": [
+        {
+          "label": "Supplier 1",
+          "content": "x = number of flaws in a glass panel. Distribution: x: 0, 1, 2, 3, 4 with p(x): 0.4, 0.3, 0.2, 0.1, 0.",
+          "formula": "mu = (0)(0.4) + (1)(0.3) + (2)(0.2) + (3)(0.1) = 1.0"
+        },
+        {
+          "label": "Supplier 2",
+          "content": "y = number of flaws from second supplier. Distribution: y: 0, 1, 2, 3, 4 with p(y): 0.2, 0.6, 0.2, 0, 0. The mean of y is also 1 (same as supplier 1).",
+          "formula": "mu = (0)(0.2) + (1)(0.6) + (2)(0.2) = 1.0"
+        },
+        {
+          "label": "Conclusion",
+          "content": "Both suppliers have the same mean (`mu = 1` flaw), but Supplier 1 has greater variability. Supplier 2 is more consistent — fewer panels with 0 flaws, but also fewer with 3+ flaws."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Example: Body Mass Index",
+      "level": 3
+    },
+    {
+      "type": "example",
+      "title": "BMI — Continuous Random Variable",
+      "steps": [
+        {
+          "label": "Data",
+          "content": "x = BMI based on self-reported height and weight: `mu = 24.2`, `sigma = 2.6.`\ny = BMI based on measured height and weight: `mu = 24.5`, `sigma = 3.9.`",
+          "formula": ""
+        },
+        {
+          "label": "Interpretation",
+          "content": "The means are similar (24.2 vs 24.5), but measured BMI has a larger standard deviation (3.9 vs 2.6), meaning more variability in the measured values."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Section 3: Geometric Distribution",
+      "level": 2
+    },
+    {
+      "type": "prose",
+      "content": "The geometric distribution arises from a sequence of independent trials where each trial has two outcomes (success/failure) with constant probability p. The geometric random variable x = number of trials until the first success (including the success trial)."
+    },
+    {
+      "type": "heading",
+      "text": "Example: Jumper Cables",
+      "level": 3
+    },
+    {
+      "type": "example",
+      "title": "Geometric Distribution — Finding the First Success",
+      "steps": [
+        {
+          "label": "Problem",
+          "content": "Your car has a dead battery. 40% of students carry jumper cables (p = 0.4). Let x = number of students who must be stopped before finding one with jumper cables.",
+          "formula": ""
+        },
+        {
+          "label": "Probabilities",
+          "content": "P(1) = 0.4 (first student has cables)\nP(2) = (0.6)(0.4) = 0.24\nP(3) = (0.6)^2(0.4) = 0.144",
+          "formula": "P(X = k) = (1-p)^(k-1) · p"
+        },
+        {
+          "label": "Cumulative Probability",
+          "content": "P(x <= 3) = P(1) + P(2) + P(3) = 0.4 + 0.24 + 0.144 = 0.784. There is a 78.4% chance that 3 or fewer students need to be stopped.",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Section 4: Binomial Distribution",
+      "level": 2
+    },
+    {
+      "type": "prose",
+      "content": "The binomial distribution arises when the experiment consists of a fixed number of independent trials, each with two possible outcomes and constant success probability."
+    },
+    {
+      "type": "callout",
+      "variant": "remember",
+      "title": "Properties of a Binomial Experiment",
+      "content": "1. Fixed number of trials n. 2. Each trial has two outcomes: success (S) or failure (F). 3. Outcomes of different trials are independent. 4. The probability of success p is the same for each trial."
+    },
+    {
+      "type": "heading",
+      "text": "Example: Computer Sales",
+      "level": 3
+    },
+    {
+      "type": "example",
+      "title": "Binomial Distribution — Computer Sales",
+      "steps": [
+        {
+          "label": "Problem",
+          "content": "60% of computers sold are laptops, 40% are desktops. The type of computer purchased by each of the next 12 customers is noted. x = number of laptops among 12 purchases.",
+          "formula": "n = 12, p = 0.60"
+        },
+        {
+          "label": "Exactly Four Laptops",
+          "content": "P(x = 4) = C(12,4) · (0.60)⁴ · (0.40)⁸ ≈ 0.042. The long-run percentage with exactly 4 laptops is about 4.2%.",
+          "formula": "P(x = k) = C(n,k) · p^k · (1-p)^(n-k)"
+        },
+        {
+          "label": "Between Four and Seven (Inclusive)",
+          "content": "P(4 <= x <= 7) = P(4) + P(5) + P(6) + P(7). Since these are mutually exclusive, we sum the individual probabilities.",
+          "formula": ""
+        },
+        {
+          "label": "Important Note",
+          "content": "P(4 < x < 7) = P(5) + P(6) = 0.278. The probability depends on whether < or <= appears in the inequality (typical for discrete random variables)."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Section 5: Normal Distributions",
+      "level": 2
+    },
+    {
+      "type": "prose",
+      "content": "Normal distributions are continuous probability distributions that are bell-shaped and symmetric. There are many different normal distributions, distinguished by their mean mu and standard deviation sigma."
+    },
+    {
+      "type": "definition",
+      "term": "Standard Normal Distribution",
+      "content": "The normal distribution with `mu = 0 and sigma = 1`. The letter z is used to represent a variable whose distribution is the standard normal. Also called the z curve.",
+      "examples": [
+        "The standard normal curve is centered at 0 with `sigma = 1`"
+      ]
+    },
+    {
+      "type": "prose",
+      "content": "Using the Table of Standard Normal Curve Areas (Z-table), for any number z* between -3.89 and 3.89, the table gives the area under the z curve to the left of z*, i.e., `P(z < z*)`."
+    },
+    {
+      "type": "example",
+      "title": "Standard Normal Curve Areas",
+      "steps": [
+        {
+          "label": "P(z < -1.76)",
+          "content": "Look up the -1.7 row and .06 column of the Z-table. P(z < -1.76) = 0.0392. Approximately 3.9% of z values will be smaller than -1.76.",
+          "formula": ""
+        },
+        {
+          "label": "P(z <= 0.58)",
+          "content": "Look up the 0.5 row and .08 column. P(z <= 0.58) = 0.7190.",
+          "formula": ""
+        },
+        {
+          "label": "Extreme Values",
+          "content": "P(z < -4.12) ≈ 0 (since -4.12 is beyond the table). P(z < 4.18) ≈ 1.",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Other Normal Distributions",
+      "level": 2
+    },
+    {
+      "type": "prose",
+      "content": "To calculate probabilities for any normal distribution, standardize the interval endpoints using the transformation `z = (x - mu) / sigma`, then use the Z-table."
+    },
+    {
+      "type": "heading",
+      "text": "Example: Newborn Birth Weights",
+      "level": 3
+    },
+    {
+      "type": "example",
+      "title": "Normal Distribution — Birth Weights",
+      "steps": [
+        {
+          "label": "Setup",
+          "content": "Birth weight of a full-term baby in Canada follows a normal distribution with `mu = 3500` grams and `sigma = 600` grams.",
+          "formula": ""
+        },
+        {
+          "label": "P(2900 < x < 4700)",
+          "content": "Standardize: z_{1} = (2900 - 3500)/600 = -1.00, z_{2} = (4700 - 3500)/600 = 2.00.\nP(2900 < x < 4700) = P(-1.00 < z < 2.00) = 0.9772 - 0.1587 = 0.8185. About 82% of birth weights fall in this range.",
+          "formula": "P(-1.00 < z < 2.00) = 0.8185"
+        },
+        {
+          "label": "P(x > 4500)",
+          "content": "z = (4500 - 3500)/600 = 1.67.\nP(x > 4500) = P(z > 1.67) = 1 - 0.9525 = 0.0475. About 4.75% of babies weigh more than 4500 grams.",
+          "formula": "P(z > 1.67) = 1 - 0.9525 = 0.0475"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Section 6: Normal Approximation to Binomial",
+      "level": 2
+    },
+    {
+      "type": "prose",
+      "content": "When n and p are such that `np >= 5 and n(1-p) >= 5`, the binomial distribution can be approximated by a normal distribution with `mu = np` and `sigma = sqrt(np(1-p))`. A continuity correction of `+-0.5` is applied."
+    },
+    {
+      "type": "callout",
+      "variant": "remember",
+      "title": "Criteria for Normal Approximation",
+      "content": "The normal curve fits the binomial probability histogram well when `np >= 5` AND `n(1-p) >= 5`. If either condition fails, the approximation is poor."
+    },
+    {
+      "type": "heading",
+      "text": "Example: Premature Babies",
+      "level": 3
+    },
+    {
+      "type": "example",
+      "title": "Normal Approximation — Premature Births",
+      "steps": [
+        {
+          "label": "Problem",
+          "content": "2% of births in the US occur before 34 weeks. Suppose 1000 births are randomly selected. Let x = number of births prior to 34 weeks.",
+          "formula": "n = 1000, p = 0.02"
+        },
+        {
+          "label": "Check Criteria",
+          "content": "`np = 1000(0.02) = 20 >= 5`\n`n(1-p) = 1000(0.98) = 980 >= 5`\nThe distribution of x is approximately normal.",
+          "formula": "`mu = np = 20`, `sigma = sqrt(np(1-p)) = sqrt(19.6) approx 4.427`"
+        },
+        {
+          "label": "`P(10 <= x <= 25)`",
+          "content": "Apply continuity correction: `P(9.5 <= x <= 25.5)`.\n`z1 = (9.5 - 20)/4.427 = -2.37`, `z2 = (25.5 - 20)/4.427 = 1.25`.\n`P(10 <= x <= 25) = P(-2.37 <= z <= 1.25) = 0.9015 - 0.0089 = 0.8926`.",
+          "formula": "`P(-2.37 <= z <= 1.25) = 0.8926`"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Lecture Summary",
+      "level": 2
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Section",
+        "Topic",
+        "Key Takeaway"
+      ],
+      "rows": [
+        [
+          "Random Variables",
+          "Discrete vs Continuous",
+          "Discrete = counted, Continuous = measured"
+        ],
+        [
+          "Mean and SD",
+          "Expected value and variability",
+          "`mu = Σx·p(x), sigma^2 = Σ(x-mu)^2·p(x)`"
+        ],
+        [
+          "Geometric Distribution",
+          "Trials until first success",
+          "`P(X=k) = (1-p)^(k-1) * p`"
+        ],
+        [
+          "Binomial Distribution",
+          "Successes in n trials",
+          "`P(X=k) = C(n,k) * p^k * (1-p)^(n-k)`"
+        ],
+        [
+          "Normal Distribution",
+          "Bell-shaped, symmetric",
+          "`Standardize: z = (x-mu)/sigma`"
+        ],
+        [
+          "Normal Approximation",
+          "Approximate binomial",
+          "`Requires np >= 5 and n(1-p) >= 5`"
+        ]
+      ]
+    }
+  ]
+}

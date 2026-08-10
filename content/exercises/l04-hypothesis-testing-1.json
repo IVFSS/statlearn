@@ -1,0 +1,71 @@
+[
+  {
+    "id": "l04-mcq-1",
+    "type": "mcq",
+    "questionText": "What is the null hypothesis in a hypothesis test?",
+    "topicTags": ["hypothesis-testing", "null-hypothesis"],
+    "difficulty": 1,
+    "timeEstimateSeconds": 60,
+    "explanationCorrect": "The null hypothesis (H₀) is a statement of no effect or no difference, which we assume to be true until we have evidence to reject it.",
+    "explanationIncorrect": "Remember: the null hypothesis always states there is no effect or no difference.",
+    "hints": [
+      { "level": 1, "text": "Think about what we assume before collecting data." },
+      { "level": 2, "text": "The null hypothesis is typically written as H₀ and states equality (no difference)." }
+    ],
+    "config": {
+      "options": [
+        "A statement of no effect or no difference",
+        "A statement that the treatment has an effect",
+        "The probability of making a Type I error",
+        "The conclusion we draw from the test"
+      ],
+      "correctIndex": 0,
+      "distractorExplanations": [
+        "",
+        "This describes the alternative hypothesis (H₁).",
+        "This is the significance level α, not the null hypothesis.",
+        "This is the conclusion, not the hypothesis itself."
+      ]
+    }
+  },
+  {
+    "id": "l04-numerical-1",
+    "type": "numerical",
+    "questionText": "If the significance level α = 0.05, what is the probability of making a Type I error?",
+    "topicTags": ["type-i-error", "significance-level"],
+    "difficulty": 1,
+    "timeEstimateSeconds": 30,
+    "explanationCorrect": "The significance level α directly equals the probability of making a Type I error (rejecting H₀ when it is true).",
+    "hints": [
+      { "level": 1, "text": "What is the definition of α?" }
+    ],
+    "config": {
+      "correctValue": 0.05,
+      "tolerance": 0.001,
+      "unit": ""
+    }
+  },
+  {
+    "id": "l04-formula-match-1",
+    "type": "formula-match",
+    "questionText": "A researcher wants to test whether a new drug lowers blood pressure compared to the standard drug. Which formula should they use?",
+    "topicTags": ["hypothesis-testing", "two-sample-t"],
+    "difficulty": 2,
+    "timeEstimateSeconds": 90,
+    "explanationCorrect": "Since we're comparing two independent group means with unknown population standard deviations, we use the two-sample t-test.",
+    "hints": [
+      { "level": 1, "text": "Are we comparing one mean or two means?" },
+      { "level": 2, "text": "Do we know the population standard deviations?" }
+    ],
+    "config": {
+      "scenario": "Comparing mean blood pressure between two independent groups (new drug vs standard drug), with unknown population standard deviations.",
+      "options": [
+        { "id": "one-sample-z", "latex": "z = \\frac{\\bar{x} - \\mu_0}{\\sigma / \\sqrt{n}}", "label": "One-sample z-test" },
+        { "id": "two-sample-t", "latex": "t = \\frac{\\bar{x}_1 - \\bar{x}_2}{\\sqrt{\\frac{s_1^2}{n_1} + \\frac{s_2^2}{n_2}}}", "label": "Two-sample t-test" },
+        { "id": "paired-t", "latex": "t = \\frac{\\bar{d}}{s_d / \\sqrt{n}}", "label": "Paired t-test" },
+        { "id": "chi-square", "latex": "\\chi^2 = \\sum \\frac{(O - E)^2}{E}", "label": "Chi-square test" }
+      ],
+      "correctId": "two-sample-t"
+    }
+  }
+]

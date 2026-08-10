@@ -1,0 +1,1110 @@
+COMP1016 - Mathematical Methods for Business Computing
+HYPOTHESIS TESTING ­ TWO SAMPLE TEST
+
+BY DR. WILSON YU
+2024-25 2ND SEMESTER
+
+Lecture 5's Learning Objectives
+How to use hypothesis testing for comparing the difference between
+ The means of two independent populations  The means of two related populations  The proportions of two independent populations  The variances of two independent populations
+
+Learning Path
+
+Data Types
+
+Continuous Categorical
+
+Test of Means
+Test of Proportions
+Test of Variance
+Test of Independence
+
+Z-test T-test
+ANOVA Z-test
+
+One Sample
+Two Samples
+2+ Samples (effects of
+factors)
+
+Independent Samples
+Paired Samples
+
+F-Test Chi-square Test
+
+Goodness of Fit Test
+Test for Independence
+
+Two-Sample Tests
+Two-Sample Tests
+
+Population Means,
+Independent Samples
+Examples:
+Group 1 vs. Group 2
+t test
+
+Population Means, Related
+Samples (The Paired Difference Test)
+Same group before vs. after treatment
+t test
+
+Population Proportions
+Proportion 1 vs. Proportion 2
+Z test
+
+Population Variances
+Variance 1 vs. Variance 2
+F test
+
+Hypothesis Testing for Two
+
+Section 1
+
+Population Means
+
+Difference Between Two Means
+
+* Population means, independent samples
+1 and 2 unknown, assumed equal
+1 and 2 unknown, not assumed equal
+
+Goal: Test hypothesis or form a confidence interval for the difference between two population means, 1 ­ 2
+The point estimate for the difference is
+X1 ­ X2
+
+Difference Between Two Means: Independent Samples
+
+Population means, independent samples
+
+Different data sources
+ Unrelated
+*  Independent  Sample selected from one population has no effect on the sample selected from the other population
+
+1 and 2 unknown, assumed equal
+1 and 2 unknown, not assumed equal
+
+Use Sp to estimate unknown . Use a Pooled-Variance t test.
+Use S1 and S2 to estimate unknown 1 and 2. Use a Separate-variance t test
+
+Hypothesis Tests for Two Population Means
+
+Two Population Means, Independent Samples
+
+Lower-tail test:
+H0: 1  2 H1: 1 < 2
+i.e.,
+H0: 1 ­ 2  0 H1: 1 ­ 2 < 0
+
+Upper-tail test:
+H0: 1  2 H1: 1 > 2
+i.e.,
+H0: 1 ­ 2  0 H1: 1 ­ 2 > 0
+
+Two-tail test:
+H0: 1 = 2 H1: 1  2
+i.e.,
+H0: 1 ­ 2 = 0 H1: 1 ­ 2  0
+
+Hypothesis tests for 1 ­ 2
+
+Two Population Means, Independent Samples
+
+Lower-tail test:
+
+Upper-tail test:
+
+Two-tail test:
+
+H0: 1 ­ 2  0 H1: 1 ­ 2 < 0
+
+H0: 1 ­ 2  0 H1: 1 ­ 2 > 0
+
+H0: 1 ­ 2 = 0 H1: 1 ­ 2  0
+
+
+
+ /2
+
+/2
+
+-t
+Reject H0 if tSTAT < -t
+
+t
+Reject H0 if tSTAT > t
+
+-t/2
+
+t/2
+
+Reject H0 if tSTAT < -t/2 or tSTAT > t/2
+
+Hypothesis tests for µ1 - µ2 with 1 and 2 unknown and assumed equal
+
+Population means, independent samples
+
+Assumptions:
+ Samples are randomly and independently drawn
+
+* 1 and 2 unknown,
+
+ Populations are normally distributed or both sample
+
+assumed equal
+
+sizes are at least 30
+
+1 and 2 unknown, not assumed equal
+
+ Population variances are unknown but assumed equal
+
+Hypothesis tests for µ1 - µ2 with 1 and 2 unknown and assumed equal
+
+(continued)
+
+Population means, independent samples
+
+· The pooled variance is:
+
+Sp2
+
+=
+
+(n1
+
+- 1)S12
+(n1 -1)
+
++ +
+
+(n2
+(n2
+
+- 1)S2 2
+- 1)
+
+* 1 and 2 unknown,
+( ) assumed equal
+
+· The test statistic is:
+tSTAT = X1 - X2 - ( 1 -  2 )
+
+S
+
+2 p
+
+
+
+1 n1
+
++
+
+1 n2
+
+
+
+1 and 2 unknown,
+
+not assumed equal · Where tSTAT has d.f. = (n1 + n2 ­ 2)
+
+Confidence interval for µ1 - µ2 with 1 and 2 unknown and assumed equal
+
+Population means, independent samples
+
+The confidence interval for
+
+* 1 and 2 unknown, assumed equal
+The formula is provided in the exam
+
+1 ­ 2 is:
+
+( ) X1 - X2  t/2
+
+S2p 
+
+1 n1
+
++
+
+1 n2
+
+
+
+Where t/2 has d.f. = n1 + n2 ­ 2
+
+Pooled-Variance t Test Example
+
+You are a financial analyst for a brokerage firm. Is there a difference in dividend yield between stocks listed on the NYSE & NASDAQ? You collect the following data:
+
+Number Sample mean Sample std dev
+
+NYSE 21 3.27 1.30
+
+NASDAQ 25 2.53 1.16
+
+Assuming both populations are approximately normal with equal variances, is there a difference in mean yield ( = 0.05)?
+
+Pooled-Variance t Test Example: Calculating the Test Statistic
+H0: 1 - 2 = 0 i.e. (1 = 2) H1: 1 - 2  0 i.e. (1  2)
+
+(continued)
+
+The test statistic is:
+
+( ) t = X1 - X2 - (1 -  2 ) =
+
+S
+
+2 p
+
+
+
+1 n1
+
++
+
+1 n2
+
+
+
+(3.27 - 2.53) - 0 = 2.040
+1.5021 1 + 1   21 25
+
+Sp2
+
+=
+
+(n1 - 1)S12 + (n2 - 1)S22
+(n1 - 1) + (n2 - 1)
+
+=
+
+(21- 1)1.302 + (25 - 1)1.162
+(21- 1) + (25 - 1)
+
+= 1.5021
+
+Pooled-Variance t Test Example: Hypothesis Test Solution
+
+H0: 1 - 2 = 0 i.e. (1 = 2) H1: 1 - 2  0 i.e. (1  2)  = 0.05 df = 21 + 25 - 2 = 44
+Critical Values: t = ± 2.0154
+
+Reject H0
+
+Reject H0
+
+.025
+
+.025
+
+-2.0154 0 2.0154 t
+
+2.040
+
+Test Statistic:
+
+Decision:
+
+t = 3.27 - 2.53 = 2.040 Reject H0 at  = 0.05
+
+1.5021
+
+ 
+
+1 21
+
++
+
+1 25
+
+ 
+
+Conclusion: There is evidence of a
+
+difference in means.
+
+Pooled-Variance t Test Example: Confidence Interval for µ1 - µ2
+Since we rejected H0 can we be 95% confident that µNYSE > µ ? NASDAQ
+95% Confidence Interval for µNYSE - µNASDAQ
+
+( ) X1 - X2
+
+ t/2
+
+S2p  
+
+1 n1
+
++
+
+1 n2
+
+
+
+=
+
+0.74
+
+
+
+2.0154  0.3628
+
+=
+
+(0.09,
+
+1.471)
+
+Since 0 is less than the entire interval, we can be 95% confident that µNYSE > µNASDAQ
+
+Hypothesis tests for µ1 - µ2 with 1 and 2 unknown, not assumed equal
+
+Population means, independent samples
+
+Assumptions:
+ Samples are randomly and independently drawn
+
+1 and 2 unknown, assumed equal
+* 1 and 2 unknown,
+not assumed equal
+
+ Populations are normally distributed or both sample sizes are at least 30
+ Population variances are unknown and cannot be assumed to be equal
+Reference ONLY
+
+Hypothesis tests for µ1 - µ2 with 1 and 2 unknown and not assumed equal
+
+(continued)
+
+Population means, independent samples
+1 and 2 unknown,
+
+The test statistic is:
+
+( ) tSTAT =
+
+X1 - X2 - ( 1 -  2 )
+S12 + S22
+
+n1 n 2
+
+assumed equal
+
+tSTAT has d.f.  =
+=
+
+ S12
+
+ 
+
+n1
+
++
+
+S22 n2
+
+ 2  
+
+ S12 2  S22 2
+
+* 1 and 2 unknown,
+not assumed equal
+
+ 
+
+n1
+
+ 
+
+ +
+
+n2
+
+ 
+
+n1 -1 n2 -1
+
+Reference ONLY
+
+Section 2
+
+Paired Difference Test
+
+Related Populations The Paired Difference Test
+Tests Means of 2 Related Populations Related  Paired or matched samples (i.e. same group of students) samples  Repeated measures (before/after)
+ Use difference between paired values:
+Di = X1i - X2i
+Eliminates Variation Among Subjects Assumptions:
+ Both Populations Are Normally Distributed  Or, if not Normal, use large samples
+
+Related Populations The Paired Difference Test
+
+Related samples
+
+The ith paired difference is Di , where
+
+(continued)
+
+Di = X1i - X2i
+
+The point estimate for the paired difference population mean D is D :
+
+n
+ Di
+D = i=1 n
+
+The sample standard deviation is SD
+
+SD =
+
+n is the number of pairs in the paired sample
+
+n
+(Di - D)2
+i=1
+n -1
+
+The Paired Difference Test: Finding tSTAT
+
+Paired samples
+
+The test statistic for D is:
+
+tST AT
+
+=
+
+D - D SD
+
+n
+
+ Where tSTAT has n - 1 d.f.
+
+The Paired Difference Test: Possible Hypotheses
+
+Lower-tail test:
+H0: D  0 H1: D < 0
+
+
+Paired Samples
+
+Upper-tail test:
+
+Two-tail test:
+
+H0: D  0 H1: D > 0
+
+
+H0: D = 0 H1: D  0
+
+/2
+
+/2
+
+-t
+Reject H0 if tSTAT < -t
+
+t
+Reject H0 if tSTAT > t
+Where tSTAT has n - 1 d.f.
+
+-t/2
+
+t/2
+
+Reject H0 if tSTAT < -t or tSTAT > t
+
+The Paired Difference Confidence Interval
+
+Paired samples
+
+The confidence interval for D is
+
+D
+
+
+
+t / 2
+
+SD n
+
+where
+
+SD =
+
+n
+(Di - D)2
+i=1
+n-1
+
+Paired Difference Test: Example
+
+Assume you send your salespeople to a "customer service" training workshop. Has the training made a difference in the number of complaints? You collect the following data:
+
+Number of Complaints: (2) - (1) Salesperson Before (1) After (2) Difference, Di
+
+D
+
+=
+
+ Di
+n
+
+C.B.
+
+6
+
+4
+
+T.F.
+
+20
+
+6
+
+M.H.
+
+3
+
+2
+
+R.K.
+
+0
+
+0
+
+M.O.
+
+4
+
+0
+
+-2
+
+= -4.2
+
+-14
+
+-1
+
+0 -4
+
+ SD =
+
+(Di - D)2 n -1
+
+-21
+
+= 5.67
+
+Paired Difference Test: Solution
+
+Has the training made a difference in the number of
+
+complaints (at the 0.01 level)?
+H0: D = 0 H1: D  0
+
+Reject /2
+
+Reject /2
+
+ = .01 D = - 4.2
+
+t0.005 = ± 4.604
+d.f. = n - 1 = 4
+
+Test Statistic:
+
+D -  - 4.2 - 0
+
+tSTAT = SD/
+
+D= n 5.67/
+
+= -1.66 5
+
+- 4.604 - 1.66
+
+4.604
+
+Decision: Do not reject H0
+(tstat is not in the reject region)
+
+Conclusion: There is not a significant change in the number of complaints.
+
+Hypothesis Testing for Two
+
+Section 2
+
+Population Proportions
+
+Two Population Proportions
+
+Population proportions
+
+Goal: test a hypothesis or form a confidence interval for the difference between two population proportions,
+1 ­ 2
+Assumptions:
+n1 1  5 , n1(1- 1)  5
+n2 2  5 , n2(1- 2)  5
+
+The point estimate for the difference is
+
+p1 - p2
+
+Two Population Proportions
+
+Population proportions
+
+In the null hypothesis we assume the null hypothesis is true, so we assume 1 = 2 and pool the two sample estimates
+The pooled estimate for the overall proportion is:
+p = X1 + X2 n1 + n2
+where X1 and X2 are the number of items of interest in samples 1 and 2
+
+Two Population Proportions
+
+Population proportions
+
+The test statistic for 1 ­ 2 is a Z statistic:
+
+(continued)
+
+ZSTAT = ( p1 - p2 )- ( 1 - 2 )
+
+p
+
+(1 -
+
+p)
+
+
+
+1 n1
+
++
+
+1 n2
+
+
+
+where
+
+p = X1 + X2 , n1 + n2
+
+p1
+
+=
+
+X1 n1
+
+,
+
+p2
+
+=
+
+X2 n2
+
+Hypothesis Tests for Two Population Proportions
+
+Population proportions
+
+Lower-tail test:
+
+Upper-tail test:
+
+H0: 1 ­ 2  0 H1: 1 ­ 2 < 0
+
+H0: 1 ­ 2  0 H1: 1 ­ 2 > 0
+
+Two-tail test:
+H0: 1 ­ 2 = 0 H1: 1 ­ 2  0
+
+
+
+ /2
+
+/2
+
+-z
+Reject H0 if ZSTAT < -Z
+
+z
+Reject H0 if ZSTAT > Z
+
+-z/2
+
+z/2
+
+Reject H0 if ZSTAT < -Z or ZSTAT > Z
+
+Hypothesis Test Example: Two population Proportions
+Is there a significant difference between the proportion of men and the proportion of women who will vote Yes on Proposition A?
+In a random sample, 36 of 72 men and 31 of 50 women indicated they would vote Yes
+Test at the .05 level of significance
+
+Hypothesis Test Example: Two population Proportions
+
+The hypothesis test is:
+
+(continued)
+
+H0: 1 ­ 2 = 0 (the two proportions are equal) H1: 1 ­ 2  0 (there is a significant difference between proportions)
+ The sample proportions are:
+
+ Men:
+
+p1 = 36/72 = .50
+
+ Women:
+
+p2 = 31/50 = .62
+
+ The pooled estimate for the overall proportion is:
+
+p = X1 + X2 = 36 + 31 = 67 = .549 n1 + n2 72 + 50 122
+
+Hypothesis Test Example: Two population Proportions
+
+(continued)
+
+Reject H0
+
+Reject H0
+
+The test statistic for 1 ­ 2 is:
+
+.025
+
+.025
+
+zSTAT = ( p1 - p2 )- ( 1 -  2 )
+
+p
+
+(1 -
+
+p)
+
+
+
+1 n1
+
++
+
+1 n2
+
+
+
+-1.96
+
+1.96
+
+-1.31
+
+=
+
+(.50 -.62)- ( 0)
+
+= -1.31
+
+.549 (1- .549)  1 + 1 
+
+Decision: Do not reject H0
+
+ 72 50 
+
+Conclusion: There is not
+
+Critical Values = ±1.96 For  = .05
+
+significant evidence of a difference in proportions who will vote yes between
+
+men and women.
+
+Confidence Interval for Two Population Proportions
+
+Population proportions
+
+The confidence interval for 1 ­ 2 is:
+
+( p1 - p2 )  Z/2
+
+p1(1- p1) + p2 (1- p2 )
+
+n1
+
+n2
+
+Section 3
+
+Hypothesis Testing for Two Variances
+
+Why do we run tests on two variances? 1. Homogeneity of variances 2. ANOVA ­ compare variability: signal vs. noise 3. Linear Regression ­ Measure model significance
+
+Hypothesis Tests for Variances
+
+* Tests for Two
+Population Variances
+F test statistic
+
+Hypotheses
+
+FSTAT
+
+H0: 12 = 22 H1: 12  22
+H0: 12  22 H1: 12 > 22
+
+S12 / S22
+
+Where:
+S12 = Variance of sample 1 (the larger sample variance) n1 = sample size of sample 1 S22 = Variance of sample 2 (the smaller sample variance) n2 = sample size of sample 2 n1 ­1 = numerator degrees of freedom n2 ­ 1 = denominator degrees of freedom
+
+The F Distribution
+
+The F critical value is found from the F table
+
+There are two degrees of freedom required: numerator and denominator
+
+When
+
+FSTAT
+
+=
+
+S12
+
+S
+
+2 2
+
+df1 = n1 ­ 1 ;
+
+df2 = n2 ­ 1
+
+In the F table,
+ numerator degrees of freedom determine the column  denominator degrees of freedom determine the row
+
+Finding the Rejection Region
+
+H0: 12 = 22 H1: 12  22
+
+H0: 12  22 H1: 12 > 22
+
+/2
+
+F
+
+
+
+0
+
+F Do not
+
+Reject H0
+
+reject H0 /2
+
+0
+
+F Do not
+reject H0
+
+Reject H0
+
+
+F
+
+Reject H0 if FSTAT > F/2
+
+Reject H0 if FSTAT > F
+
+F-test is used widely in ANOVA and Linear Regression.
+
+F Test: An Example
+
+You are a financial analyst for a brokerage firm. You want to compare dividend yields between stocks listed on the NYSE & NASDAQ. You collect the following data:
+
+Number Mean Std dev
+
+NYSE 21
+3.27 1.30
+
+NASDAQ 25
+2.53 1.16
+
+Is there a difference in the variances between the NYSE & NASDAQ at the  = 0.05 level?
+
+F Test: Example Solution
+Form the hypothesis test: H0: 21 = 22 (there is no difference between variances) H1: 21  22 (there is a difference between variances)  Find the F critical value for  = 0.05:
+ Numerator d.f. = n1 ­ 1 = 21 ­1 =20
+ Denominator d.f. = n2 ­ 1 = 25 ­1 = 24
+ F/2 = F.025, 20, 24 = 2.33
+
+F Test: Example Solution
+
+The test statistic is:
+
+FSTAT
+
+=
+
+S12 S22
+
+1.302 = 1.162
+
+= 1.256
+
+(continued) H0: 12 = 22
+H1: 12  22
+/2 = .025
+
+0
+
+F
+
+Do not
+
+Reject H0
+
+ FSTAT = 1.256 is not in the rejection reject H0 F0.025=2.33
+
+region, so we do not reject H0
+
+ Conclusion: There is not sufficient evidence of a difference in variances at  = .05
+
+Lecture 5 Summary
+Compared two independent samples (t-test)  Performed pooled-variance t test for the difference in two
+means *assumed equal variance  Separate-variance t test for not assumed equal variance
+case. (Optional)  Formed confidence intervals for the difference between
+two means
+Compared two related samples (paired samples) (t-test)  Performed paired t test for the mean difference  Formed confidence intervals for the mean difference
+Compared two population proportion (Is it a t-test or ztest?)
+F-test for two population variance
+
+Review of Two-Sample Tests
+Two-Sample Tests
+
+Population Means,
+Independent Samples
+Examples:
+Group 1 vs. Group 2
+t test
+
+Population Means, Related
+Samples (The Paired Difference Test)
+Same group before vs. after treatment
+t test
+
+Population Proportions
+Proportion 1 vs. Proportion 2
+Z test
+
+Population Variances
+Variance 1 vs. Variance 2
+F test
+
+Review of Hypothesis tests for 1 ­ 2 (independent) and D (paired)
+
+Two Population Means, Independent Samples
+
+Lower-tail test:
+
+Upper-tail test:
+
+Two-tail test:
+
+H0: 1 ­ 2  0 H1: 1 ­ 2 < 0
+
+H0: 1 ­ 2  0 H1: 1 ­ 2 > 0
+Two Paired Samples
+
+H0: 1 ­ 2 = 0 H1: 1 ­ 2  0
+
+Lower-tail test:
+H0: D  0 H1: D < 0
+
+Upper-tail test:
+H0: D  0 H1: D > 0
+
+Two-tail test:
+H0: D = 0 H1: D  0
+
+
+
+ /2
+
+/2
+
+-t
+Reject H0 if tSTAT < -t
+
+t
+Reject H0 if tSTAT > t
+
+-t/2
+
+t/2
+
+Reject H0 if tSTAT < -t/2 or tSTAT > t/2
+
+Tutorial 1
+
+Questions - Is it two independent samples, paired samples or two proportions?
+
+What test to H0 and H1 use?
+
+In a test of the reliability of products produced by two machines, machine A produced 15 defective parts in a run of 280, while machine B produced 10 defective parts in a run of 200. Do these results imply a difference in the reliability of these two machines? (Use =0.01.)
+
+Hint: What assumptions do we take before running the hypothesis test?
+
+zSTAT = ( p1 - p2 )- ( 1 -  2 )
+
+p
+
+(1 -
+
+p)
+
+
+
+1 n1
+
++
+
+1 n2
+
+
+
+=
+
+(.50 -.62)- ( 0)
+
+= -1.31
+
+.549 (1- .549)  1 + 1   72 50 
+
+Tutorial 2
+
+Questions - Is it two independent samples, paired samples or two proportions?
+
+What test to H0 and H1 use?
+
+In a test of the effectiveness of a device that is supposed to increase gasoline mileage in automobiles, 12 cars were run, in random order, over a prescribed course both with and without the device in random order. The mileages (mpg) are given below. Is there evidence that the device is effective? (Use =0.01.)
+
+Hint: What assumptions do we take before running the hypothesis test?
+
+Tutorial 3
+Questions - Is it two independent samples, paired samples or two proportions?
+Two sections of a class in statistics were taught by two different methods. Students' scores on a standardized test are shown below. Do the results present evidence of a difference in the effectiveness of the two methods? (Use  = 0.01.)
+
+What test to H0 and H1 use?
+
+You can run this part using assumed equal variance or not assumed equal
+variance. Same conclusion can be reached.
+
+Hint: What assumptions do we take before running the hypothesis test?
+
+

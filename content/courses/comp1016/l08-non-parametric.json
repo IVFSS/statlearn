@@ -1,0 +1,547 @@
+{
+  "slug": "l08-non-parametric",
+  "title": "Non-Parametric Tests",
+  "lectureNumber": "L08",
+  "unit": "Hypothesis Testing",
+  "order": 8,
+  "estimatedMinutes": 35,
+  "prerequisiteKnowledge": [
+    "Hypothesis testing framework (L3–L6)",
+    "t-tests and ANOVA",
+    "Chi-Square Test (L7)",
+    "Ranking and ordering data"
+  ],
+  "learningObjectives": [
+    "Explain when non-parametric tests are needed and how they differ from parametric tests",
+    "Use the Wilcoxon Rank Sum Test for two population medians",
+    "Apply the Kruskal-Wallis Rank Test for multiple population medians (reference only)"
+  ],
+  "formulas": [
+    {
+      "asciimath": "T_1 + T_2 = (n(n+1))/(2)",
+      "label": "Rank Sum Verification",
+      "plainEnglish": "The sum of the two rank sums must equal n(n+1)/2, where n = n1 + n2. Use this to verify T1 and T2 are correct.",
+      "variables": [
+        {
+          "symbol": "T_1",
+          "name": "Sum of ranks for sample 1",
+          "description": "Total of ranks assigned to observations in the smaller sample."
+        },
+        {
+          "symbol": "T_2",
+          "name": "Sum of ranks for sample 2",
+          "description": "Total of ranks assigned to observations in the larger sample."
+        },
+        {
+          "symbol": "n",
+          "name": "Total sample size",
+          "description": "n = n1 + n2, the total number of observations across both groups."
+        }
+      ]
+    },
+    {
+      "asciimath": "H = (12)/(n(n+1)) sum_(j=1)^c (T_j^2)/(n_j) - 3(n+1)",
+      "label": "Kruskal-Wallis H Statistic",
+      "plainEnglish": "Compares rank sums across c groups. Under H0, H approximately follows a chi-square distribution with c - 1 degrees of freedom.",
+      "variables": [
+        {
+          "symbol": "T_j",
+          "name": "Sum of ranks for group j",
+          "description": "Total of ranks for observations in group j."
+        },
+        {
+          "symbol": "n",
+          "name": "Total sample size",
+          "description": "n = sum of sample sizes in all groups."
+        },
+        {
+          "symbol": "c",
+          "name": "Number of groups",
+          "description": "Number of independent samples being compared."
+        },
+        {
+          "symbol": "n_j",
+          "name": "Sample size of group j",
+          "description": "Number of values in the jth group (j = 1, 2, ..., c)."
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "type": "heading",
+      "text": "Parametric vs Non-Parametric Tests",
+      "level": 2
+    },
+    {
+      "type": "prose",
+      "content": "Parametric tests (L3 to L6) apply when population parameters are known (usually normal distribution), from which samples are drawn. They involve parameters such as mean, proportion, and standard deviation. Examples: Z-test on mean, proportion, t-test on mean value, F-test and ANOVA."
+    },
+    {
+      "type": "prose",
+      "content": "Non-parametric tests (L7 to L8) apply when assumptions of parametric tests are not met (not normal distribution, not involving mean and standard deviation). In Lecture 7, Chi-Square Test compares frequencies and applies to any distribution. In Lecture 8, Wilcoxon Rank Sum Test and Kruskal-Wallis Rank Test look into ranks and median values."
+    },
+    {
+      "type": "table",
+      "title": "Comparison of Parametric and Non-Parametric Tests",
+      "headers": [
+        "Basis for Comparison",
+        "Parametric Test",
+        "Non-Parametric Test"
+      ],
+      "rows": [
+        [
+          "Meaning",
+          "A statistical test in which specific assumptions are made about the population parameter.",
+          "A statistical test used in the absence of assumptions about population parameter."
+        ],
+        [
+          "Basis of test statistic",
+          "Normal Distribution",
+          "Any"
+        ],
+        [
+          "Measurement level",
+          "Continuous numbers",
+          "Rank (if raw data is continuous number, we transform them to ranks)"
+        ],
+        [
+          "Measure of central tendency",
+          "Mean",
+          "Median"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Overview of Non-Parametric Tests",
+      "content": "Non-parametric tests are methods of statistical analysis that do not require a distribution to meet (i.e. normally distributed). Non-parametric tests serve as a replacement for parametric tests (t-tests or ANOVA)."
+    },
+    {
+      "type": "table",
+      "title": "Non-Parametric vs Parametric Test Mapping",
+      "headers": [
+        "Non-Parametric Test",
+        "Parametric Test"
+      ],
+      "rows": [
+        [
+          "Wilcoxon Rank Sum Test (also known as Mann-Whitney Test, Rank Sum Test)",
+          "Two sample T test (independent sample T test)"
+        ],
+        [
+          "Kruskal-Wallis Rank Test (Rank One-way ANOVA Test)",
+          "One-way ANOVA"
+        ],
+        [
+          "Wilcoxon signed-rank Test (not covered)",
+          "Paired samples t test"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "When to Use Non-Parametric Tests",
+      "level": 2
+    },
+    {
+      "type": "table",
+      "title": "Business Scenarios for Test Selection",
+      "headers": [
+        "Business Question",
+        "Test to Use"
+      ],
+      "rows": [
+        [
+          "Test if there is any significant difference in the median income between two different cities. HOWEVER, the data contain outliers that may cause a deviation from normality. In addition, the income data IS NOT a normal distribution in most cases.",
+          "Wilcoxon Rank Sum Test"
+        ],
+        [
+          "Test if there is any significant difference in the mean income between two different cities. Assume the population data of two cities are normally distributed, or large sample size.",
+          "Two sample hypothesis test"
+        ],
+        [
+          "There are three groups of students who were given different teaching methods to prepare for a math exam. Test if there is a significant difference in the median exam scores among these groups. HOWEVER, if the exam scores are NOT normally distributed and have unequal variances across the groups.",
+          "Kruskal-Wallis Rank Test"
+        ],
+        [
+          "Test if there is a significant difference in the mean exam scores among three groups using different teaching methods. Assume the scores are normally distributed AND they have equal variance, or large sample size.",
+          "ANOVA"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Section 1: Wilcoxon Rank Sum Test",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Wilcoxon Rank-Sum Test for Differences in 2 Medians",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "The Wilcoxon Rank-Sum Test is an alternative to the two-sample t-test. It tests two independent population medians. Populations need not be normally distributed. It is used when only rank data are available. Must use normal approximation if either of the sample sizes is larger than 10. Key question: Test whether the median of A is different / larger / smaller than the median of B."
+    },
+    {
+      "type": "example",
+      "title": "Example Data: Two Independent Groups",
+      "steps": [
+        {
+          "label": "Data",
+          "content": "Group A: 20, 25, 32, 74, 42, 52. Group B: 21, 37, 32, 94, 62.",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Procedure for Small Samples",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "Can use when both n1, n2 <= 10 (procedure of large samples are not covered here). Step 1: Assign ranks to the combined n1 + n2 sample observations. If unequal sample sizes, let n1 refer to the smaller-sized sample. Smallest value rank = 1, largest value rank = n1 + n2. Assign average rank for ties. Step 2: Sum the ranks for each sample: T1 and T2. Step 3: Obtain test statistic T1 (from smaller sample)."
+    },
+    {
+      "type": "heading",
+      "text": "Checking the Rankings",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "The sum of the rankings must satisfy the formula below. Can use this to verify the sums T1 and T2."
+    },
+    {
+      "type": "formula",
+      "asciimath": "T_1 + T_2 = (n(n+1))/(2)",
+      "label": "Rank Sum Verification",
+      "variables": [
+        {
+          "symbol": "n",
+          "name": "Total sample size",
+          "description": "n = n1 + n2"
+        }
+      ]
+    },
+    {
+      "type": "example",
+      "title": "Verifying Rank Sums",
+      "steps": [
+        {
+          "label": "Example",
+          "content": "Suppose you have 5 samples for group A, 4 samples for group B. The sum of rankings = 9 * 10 / 2 = 45.",
+          "formula": "T_1 + T_2 = (9 * 10)/(2) = 45"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Hypothesis and Decision Rule",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "M1 = median of population 1; M2 = median of population 2. Test statistic = T1 (Sum of ranks from smaller sample)."
+    },
+    {
+      "type": "table",
+      "title": "Hypothesis Test Forms",
+      "headers": [
+        "Test Type",
+        "H0",
+        "H1",
+        "Rejection Rule"
+      ],
+      "rows": [
+        [
+          "Two-Tail Test",
+          "M1 = M2",
+          "M1 != M2",
+          "`Reject H0 if T1 <= T1L or if T1 >= T1U`"
+        ],
+        [
+          "Left-Tail Test",
+          "`M1 >= M2`",
+          "M1 < M2",
+          "`Reject H0 if T1 <= T1L`"
+        ],
+        [
+          "Right-Tail Test",
+          "`M1 <= M2`",
+          "M1 > M2",
+          "`Reject H0 if T1 >= T1U`"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Wilcoxon Rank-Sum Test: Factory Example",
+      "level": 3
+    },
+    {
+      "type": "example",
+      "title": "Small Sample Example: Factory Capacity Rates",
+      "steps": [
+        {
+          "label": "Problem",
+          "content": "Sample data are collected on the capacity rates (% of capacity) for two factories. Are the median operating rates for two factories the same? For factory A, the rates are 71, 82, 77, 94, 88. For factory B, the rates are 85, 82, 92, 97. Test for equality of the population medians at the 0.05 significance level.",
+          "formula": ""
+        },
+        {
+          "label": "Step 1: Rank All Values",
+          "content": "Ranked capacity values: 71(A, rank 1), 77(A, rank 2), 82(A, rank 3.5), 82(B, rank 3.5), 85(B, rank 5), 88(A, rank 6), 92(B, rank 7), 94(A, rank 8), 97(B, rank 9). Tie in 3rd and 4th places — each gets average rank 3.5.",
+          "formula": ""
+        },
+        {
+          "label": "Step 2: Rank Sums",
+          "content": "Rank Sums: Factory A = 20.5, Factory B = 24.5.",
+          "formula": ""
+        },
+        {
+          "label": "Step 3: Identify Test Statistic",
+          "content": "Factory B has the smaller sample size, so the test statistic is the sum of the Factory B ranks: T1 = 24.5. The sample sizes are: n1 = 4 (factory B), n2 = 5 (factory A). The level of significance is `alpha = 0.05.`",
+          "formula": ""
+        },
+        {
+          "label": "Step 4: Critical Values",
+          "content": "Lower and Upper Critical Values for T1: T1L = 11 and T1U = 29.",
+          "formula": ""
+        },
+        {
+          "label": "Step 5: Decision",
+          "content": "Two-Tail Test: H0: M1 = M2, H1: `M1 != M2`. Reject H0 if `T1 <= T1L = 11` or if `T1 >= T1U = 29`. Test Statistic: T1 = 24.5. Decision: Do not reject at `alpha = 0.05.` Conclusion: There is not enough evidence to prove that the medians are not equal.",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Section 2: Kruskal-Wallis Rank Test (Reference Only)",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Kruskal-Wallis Rank Test Overview",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "The Kruskal-Wallis Rank Test tests the equality of more than 2 population medians. It is an alternative to one-way ANOVA, used when the normality assumption for one-way ANOVA is violated."
+    },
+    {
+      "type": "prose",
+      "content": "Assumptions: The samples are random and independent. Variables have a continuous distribution. The data can be ranked. Populations have the same variability. Populations have the same shape."
+    },
+    {
+      "type": "heading",
+      "text": "Kruskal-Wallis Test Procedure",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "Step 1: Obtain rankings for each value. In event of tie, each of the tied values gets the average rank. Step 2: Sum the rankings for data from each of the c groups. Step 3: Compute the H test statistic."
+    },
+    {
+      "type": "formula",
+      "asciimath": "H = (12)/(n(n+1)) sum_(j=1)^c (T_j^2)/(n_j) - 3(n+1)",
+      "label": "Kruskal-Wallis H Statistic",
+      "variables": [
+        {
+          "symbol": "n",
+          "name": "Total sample size",
+          "description": "Sum of sample sizes in all groups."
+        },
+        {
+          "symbol": "c",
+          "name": "Number of groups",
+          "description": "Number of independent samples being compared."
+        },
+        {
+          "symbol": "T_j",
+          "name": "Sum of ranks in group j",
+          "description": "Sum of ranks in the jth group."
+        },
+        {
+          "symbol": "n_j",
+          "name": "Sample size of group j",
+          "description": "Number of values in the jth group (j = 1, 2, ..., c)."
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "content": "Complete the test by comparing the calculated H value to a critical chi-square value from the chi-square distribution with c - 1 degrees of freedom."
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Decision Rule",
+      "content": "Reject H0 if test statistic H > chi-square critical value. Otherwise do not reject H0."
+    },
+    {
+      "type": "heading",
+      "text": "Kruskal-Wallis Example: Class Sizes by Department",
+      "level": 3
+    },
+    {
+      "type": "example",
+      "title": "Do Different Departments Have Different Class Sizes?",
+      "steps": [
+        {
+          "label": "Problem",
+          "content": "Class size data: Math (M): 23, 45, 54, 78, 66. English (E): 55, 60, 72, 45, 70. Biology (B): 30, 40, 18, 34, 44.",
+          "formula": ""
+        },
+        {
+          "label": "Step 1: Obtain Ranking for Each Data",
+          "content": "Math: 23→rank 2, 45→rank 6, 54→rank 9, 78→rank 15, 66→rank 12. English: 55→rank 10, 60→rank 11, 72→rank 14, 45→rank 8, 70→rank 13. Biology: 30→rank 3, 40→rank 5, 18→rank 1, 34→rank 4, 44→rank 7.",
+          "formula": ""
+        },
+        {
+          "label": "Step 2: Sum the Ranks",
+          "content": "Rank sums: Math (TM) = 44, English (TE) = 56, Biology (TB) = 20.",
+          "formula": ""
+        },
+        {
+          "label": "Step 3: Hypotheses",
+          "content": "H0: MedianM = MedianE = MedianB. H1: Not all population medians are equal.",
+          "formula": ""
+        },
+        {
+          "label": "Step 4: Compute H Statistic",
+          "content": "H = (12/240) * (44^2/5 + 56^2/5 + 20^2/5) - 3(16) = 0.05 * (387.2 + 627.2 + 80) - 48 = 54.72 - 48 = 6.72.",
+          "formula": "H = 6.72"
+        },
+        {
+          "label": "Step 5: Decision",
+          "content": "Compare H = 6.72 to the critical value from the chi-square distribution for 3 - 1 = 2 degrees of freedom and `alpha = 0.05`: `chi^2_(0.05) = 5.991`. Since `H = 6.72 > 5.991`, reject H0. There is sufficient evidence to conclude that the population medians are not all equal.",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Summary",
+      "level": 2
+    },
+    {
+      "type": "prose",
+      "content": "Understand why non-parametric tests are needed. Know the difference between non-parametric tests vs parametric tests. Used the Wilcoxon Rank Sum Test for two population medians. Applied the Kruskal-Wallis H-test for multiple population medians (not covered in the exam)."
+    },
+    {
+      "type": "heading",
+      "text": "Tutorial: Rank Sum Test",
+      "level": 2
+    },
+    {
+      "type": "example",
+      "title": "Infant Cotinine Levels: Exposed vs Unexposed",
+      "steps": [
+        {
+          "label": "Problem",
+          "content": "A study of infant's health affected by parents' smoking. A random sample of infants who had been exposed to household smoke and a random sample of unexposed infants. The data consist of observations on urinary concentration of nicotine (high level of nicotine = poor infant's health). Unexposed (n1 = 7): 8, 11, 12, 14, 20, 43, 111. Exposed (n2 = 8): 35, 56, 83, 92, 128, 150, 176, 208. Question: Do the data suggest that the average cotinine level is different between exposed and unexposed infants at 0.05 level of significance?",
+          "formula": ""
+        },
+        {
+          "label": "Step 1: Assign Ranks",
+          "content": "Unexposed ranks: 1, 2, 3, 4, 5, 7, 11. Sum = 33. Exposed ranks: 6, 8, 9, 10, 12, 13, 14, 15.",
+          "formula": ""
+        },
+        {
+          "label": "Step 2: Hypotheses",
+          "content": "H0: M1 - M2 = 0 (no difference in cotinine concentration). H1: `M1 - M2 != 0` (unexposed average is less than exposed mean). Significance level: `alpha = 0.05.`",
+          "formula": ""
+        },
+        {
+          "label": "Step 3: Test Statistic",
+          "content": "Test statistic: rank sum = sum of sample 1 ranks. Calculation: rank sum = 1 + 2 + 3 + 4 + 5 + 7 + 11 = 33.",
+          "formula": ""
+        },
+        {
+          "label": "Step 4: P-value and Decision",
+          "content": "This is a lower-tailed test. With n1 = 7 and n2 = 8, Rank Sum Table tells us that P-value < 0.05 if the rank sum <= 37. Since rank sum = 33 <= 37, we conclude that P-value < 0.05. Reject H0 and conclude that there is evidence that infants exposed to cigarette smoke have a different cotinine level than unexposed infants.",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Review: Statistical Tests (L4–L7)",
+      "level": 2
+    },
+    {
+      "type": "table",
+      "title": "Which Test to Use?",
+      "headers": [
+        "Question",
+        "Test to Use",
+        "H0 and H1"
+      ],
+      "rows": [
+        [
+          "Do the majority of community college students qualify for federal student loans?",
+          "Proportion Test (z-test)",
+          "`H0: p <= 0.5, H1: p > 0.5`"
+        ],
+        [
+          "If you had a sample of data from rolling a dice and wanted to determine whether it followed a uniform distribution.",
+          "Chi-square test (goodness of fit)",
+          "`H0: pi_1=pi_2=pi_3=pi_4=pi_5=pi_6, H1: six proportions are not the same`"
+        ],
+        [
+          "In HKBU do female students have a higher average GPA than male students?",
+          "Two-sample test (t-test)",
+          "`H0: `mu_1` <= `mu_2`, H1: `mu_1`(girl) > `mu_2`(boy)`"
+        ],
+        [
+          "Test whether a coin is fair or not. Flip the coin 100 times.",
+          "Chi-square test (goodness of fit)",
+          "`H0: pi_1=pi_2, H1: two proportions are not the same`"
+        ],
+        [
+          "Determine if there is a relationship between the type of car someone drives and their political affiliation.",
+          "Chi-square test (test for independence)",
+          "H0: There is no relationship between car type and political affiliation, H1: There is a relationship"
+        ],
+        [
+          "Suppose an economist wants to determine if the proportion of residents who support a certain law differ between the three cities.",
+          "Chi-square test (goodness of fit)",
+          "`H0: pi_1=pi_2=pi_3, H1: three proportions are not the same`"
+        ],
+        [
+          "Test if the average score on a math test for a group of students is different before and after receiving extra tutoring.",
+          "Paired Sample Test (t-test)",
+          "`H0: mu_d = 0, H1: mu_d != 0`"
+        ],
+        [
+          "Determine if there is a relationship between gender and political affiliation.",
+          "Chi-square test (test for independence)",
+          "H0: There is no relationship between gender and political affiliation, H1: There is a relationship"
+        ],
+        [
+          "Examine if two different golf clubs yield different distances.",
+          "One-way ANOVA (F-test) OR two-sample test (t-test)",
+          "`H0: `mu_1` = `mu_2`, H1: two means not the same`"
+        ],
+        [
+          "To examine the effect of gender (male/female) and diet (low-fat/high-fat) on cholesterol levels.",
+          "Two-way ANOVA (F-test)",
+          "In total, there are three hypotheses"
+        ]
+      ]
+    },
+    {
+      "type": "exercise-ref",
+      "exerciseId": "l08-mcq-1",
+      "prompt": "When should you use a non-parametric test?"
+    },
+    {
+      "type": "exercise-ref",
+      "exerciseId": "l08-formula-match-1",
+      "prompt": "Choose the correct non-parametric test for this scenario."
+    }
+  ]
+}

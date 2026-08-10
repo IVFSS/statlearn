@@ -1,0 +1,524 @@
+{
+  "slug": "l05-hypothesis-testing-2",
+  "title": "Hypothesis Testing — Two Sample Tests",
+  "lectureNumber": "L05",
+  "unit": "Hypothesis Testing",
+  "order": 5,
+  "estimatedMinutes": 50,
+  "prerequisiteKnowledge": [
+    "One-sample hypothesis testing",
+    "t-distribution",
+    "F-distribution",
+    "Standard error"
+  ],
+  "learningObjectives": [
+    "Perform pooled t-tests when two populations have equal variances",
+    "Conduct paired t-tests for dependent samples",
+    "Compare two population proportions using a Z-test",
+    "Use the F-test to compare two population variances",
+    "Select the appropriate test based on study design and assumptions"
+  ],
+  "formulas": [
+    {
+      "asciimath": "t_(STAT) = (bar(X)_1 - bar(X)_2) / (s_p * sqrt(1/n_1 + 1/n_2))",
+      "label": "Pooled Two-Sample t-Test",
+      "plainEnglish": "Test for comparing two independent means, assuming equal population variances. Uses a pooled variance estimate s_p^2.",
+      "variables": [
+        {
+          "symbol": "X_bar_{1}, X_bar_{2}",
+          "name": "Sample means",
+          "description": "Means of samples from group 1 and group 2."
+        },
+        {
+          "symbol": "s_p",
+          "name": "Pooled standard deviation",
+          "description": "Combined estimate of the common population standard deviation."
+        },
+        {
+          "symbol": "n_{1}, n_{2}",
+          "name": "Sample sizes",
+          "description": "Number of observations in each group."
+        }
+      ]
+    },
+    {
+      "asciimath": "s_p^2 = ((n_1-1)s_1^2 + (n_2-1)s_2^2)/(n_1 + n_2 - 2)",
+      "label": "Pooled Variance Estimate",
+      "plainEnglish": "Weighted average of the two sample variances, with weights proportional to degrees of freedom.",
+      "variables": [
+        {
+          "symbol": "s_{1}^2, s_{2}^2",
+          "name": "Sample variances",
+          "description": "Variance estimates from each group."
+        }
+      ]
+    },
+    {
+      "asciimath": "t_(STAT) = bar(d) / (s_d / sqrt(n))",
+      "label": "Paired t-Test",
+      "plainEnglish": "Test for comparing means from paired/dependent samples by analyzing the differences D_i = X_1i - X_2i.",
+      "variables": [
+        {
+          "symbol": "d_bar",
+          "name": "Mean difference",
+          "description": "Average of the pairwise differences."
+        },
+        {
+          "symbol": "s_d",
+          "name": "Std dev of differences",
+          "description": "Standard deviation of the pairwise differences."
+        },
+        {
+          "symbol": "n",
+          "name": "Number of pairs",
+          "description": "Number of paired observations."
+        }
+      ]
+    },
+    {
+      "asciimath": "Z_(STAT) = (p_1 - p_2) / sqrt(p(1-p)(1/n_1 + 1/n_2))",
+      "label": "Two-Proportion Z-Test",
+      "plainEnglish": "Test for comparing two population proportions. The pooled estimate p combines both samples under H_{0}.",
+      "variables": [
+        {
+          "symbol": "p_{1}, p_{2}",
+          "name": "Sample proportions",
+          "description": "Proportion in each sample with the characteristic of interest."
+        },
+        {
+          "symbol": "p",
+          "name": "Pooled proportion",
+          "description": "p = (X_{1} + X_{2})/(n_{1} + n_{2}), the overall proportion under H_{0}."
+        }
+      ]
+    },
+    {
+      "asciimath": "F_(STAT) = s_1^2 / s_2^2",
+      "label": "F-Test for Equality of Variances",
+      "plainEnglish": "Compares two population variances. Under H_{0}: `sigma_1^2` = `sigma_2^2`, F follows an F-distribution with (n_{1}-1, n_{2}-1) df.",
+      "variables": [
+        {
+          "symbol": "s_{1}^2",
+          "name": "Larger sample variance",
+          "description": "By convention, assigned to the numerator so F `>=` 1."
+        },
+        {
+          "symbol": "s_{2}^2",
+          "name": "Smaller sample variance",
+          "description": "Assigned to the denominator."
+        }
+      ]
+    },
+    {
+      "asciimath": "(p_1 - p_2) +- Z_{alpha/2} sqrt((p_1(1-p_1))/n_1 + (p_2(1-p_2))/n_2)",
+      "label": "Confidence Interval for Two Proportions",
+      "plainEnglish": "95% CI for the difference between two population proportions. Unlike the hypothesis test, this does NOT use a pooled proportion.",
+      "variables": [
+        {
+          "symbol": "p_{1}, p_{2}",
+          "name": "Sample proportions",
+          "description": "Proportion in each sample."
+        },
+        {
+          "symbol": "n_{1}, n_{2}",
+          "name": "Sample sizes",
+          "description": "Number of observations in each group."
+        },
+        {
+          "symbol": "Z_{alpha/2}",
+          "name": "Critical value",
+          "description": "1.96 for 95% CI, 2.576 for 99% CI."
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "type": "heading",
+      "text": "Section 1: Two Population Means — Independent Samples",
+      "level": 2
+    },
+    {
+      "type": "prose",
+      "content": "Goal: test a hypothesis or form a confidence interval for the difference between two population means, `mu_1 - mu_2`. The point estimate for the difference is `X_bar_1 - X_bar_2`. When samples are independent and populations are approximately normal, we use a two-sample t-test."
+    },
+    {
+      "type": "definition",
+      "term": "Independent Samples",
+      "content": "Samples are randomly and independently drawn from two populations. The sample selected from one population has no effect on the sample selected from the other. The sample sizes may differ."
+    },
+    {
+      "type": "heading",
+      "text": "Pooled-Variance t-Test (Equal Variances Assumed)",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "When `sigma_1` and `sigma_2` are unknown but assumed equal, we use the pooled variance S_p^2 to estimate the common population variance. Degrees of freedom = `n_1 + n_2 - 2`."
+    },
+    {
+      "type": "example",
+      "title": "Pooled t-Test: NYSE vs NASDAQ Dividend Yields",
+      "steps": [
+        {
+          "label": "Problem",
+          "content": "Is there a difference in dividend yield between stocks listed on NYSE and NASDAQ? NYSE: n_{1} = 21, X_bar_{1} = 3.27, S_{1} = 1.30. NASDAQ: n_{2} = 25, X_bar_{2} = 2.53, S_{2} = 1.16. Assuming both populations are approximately normal with equal variances, test at `alpha` = 0.05.",
+          "formula": "H_{0}: `mu_1` - `mu_2` = 0 (i.e., `mu_1` = `mu_2`)\nH_{1}: `mu_1` - `mu_2` `!=` 0 (i.e., `mu_1` `!=` `mu_2`)"
+        },
+        {
+          "label": "Step 1: Pooled Variance",
+          "content": "",
+          "formula": "S_p^2 = ((21-1)(1.30)^2 + (25-1)(1.16)^2) / (21-1 + 25-1)\n= (20 * 1.69 + 24 * 1.3456) / 44\n= (33.80 + 32.294) / 44\n= 66.094 / 44 = 1.5021"
+        },
+        {
+          "label": "Step 2: Test Statistic",
+          "content": "",
+          "formula": "t_STAT = (3.27 - 2.53) / sqrt(1.5021(1/21 + 1/25))\n= 0.74 / sqrt(1.5021 * 0.08762)\n= 0.74 / sqrt0.1316\n= 0.74 / 0.3628 = 2.040"
+        },
+        {
+          "label": "Step 3: Critical Values",
+          "content": "df = 21 + 25 - 2 = 44. For `alpha` = 0.05, two-tail: critical values are `+-`2.0154.",
+          "formula": ""
+        },
+        {
+          "label": "Step 4: Decision",
+          "content": "t_STAT = 2.040 > 2.0154. Reject H_{0}. There is evidence of a difference in mean dividend yields.",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Confidence Interval for `mu_1` - `mu_2`",
+      "level": 3
+    },
+    {
+      "type": "example",
+      "title": "95% CI for NYSE - NASDAQ",
+      "steps": [
+        {
+          "label": "Calculation",
+          "content": "",
+          "formula": "(X_bar_{1} - X_bar_{2}) `+-` t_{`alpha`/2} * S_p * sqrt(1/n_{1} + 1/n_{2})\n= 0.74 `+-` 2.0154 * sqrt(1.5021 * 0.08762)\n= 0.74 `+-` 2.0154 * 0.3628\n= 0.74 `+-` 0.731\n= (0.09, 1.471)"
+        },
+        {
+          "label": "Interpretation",
+          "content": "Since 0 is less than the entire interval, we can be 95% confident that `mu_NYSE` > `mu_NASDAQ`."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Section 2: Paired Difference Test",
+      "level": 2
+    },
+    {
+      "type": "prose",
+      "content": "Tests means of two related populations. Related samples include paired/matched samples (same group before vs after treatment) or repeated measures. The key is to compute the differences `D_i = X_(1i) - X_(2i)` and perform a one-sample t-test on the differences. This eliminates variation among subjects."
+    },
+    {
+      "type": "example",
+      "title": "Paired t-Test: Customer Service Training",
+      "steps": [
+        {
+          "label": "Problem",
+          "content": "Salespeople attended a 'customer service' training workshop. Has the training made a difference in the number of complaints? Data from 5 salespeople:",
+          "formula": ""
+        },
+        {
+          "label": "Data",
+          "content": "C.B.: Before=6, After=4, D=-2\nT.F.: Before=20, After=6, D=-14\nM.H.: Before=3, After=2, D=-1\nR.K.: Before=0, After=0, D=0\nM.O.: Before=4, After=0, D=-4\n\nD_bar = (-2-14-1+0-4)/5 = -21/5 = -4.2\nS_D = sqrt()[Σ(D_i - D_bar)^2 / (n-1)] = 5.67",
+          "formula": ""
+        },
+        {
+          "label": "Hypotheses",
+          "content": "H_{0}: `mu_D` = 0, H_{1}: `mu_D` `!=` 0 (two-tail test). `alpha` = 0.01.",
+          "formula": ""
+        },
+        {
+          "label": "Test Statistic",
+          "content": "df = n - 1 = 4.",
+          "formula": "t_STAT = (D_bar - 0) / (S_D / sqrtn) = -4.2 / (5.67/sqrt5) = -4.2 / 2.535 = -1.66"
+        },
+        {
+          "label": "Critical Value",
+          "content": "For `alpha` = 0.01, df = 4, two-tail: critical values are `+-`4.604.",
+          "formula": ""
+        },
+        {
+          "label": "Decision",
+          "content": "t_STAT = -1.66 is between -4.604 and 4.604. Do not reject H_{0}. There is not a significant change in the number of complaints.",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Section 3: Two Population Proportions",
+      "level": 2
+    },
+    {
+      "type": "prose",
+      "content": "Goal: test a hypothesis or form a confidence interval for the difference between two population proportions, `pi_1 - pi_2`. Assumptions: `n_1 pi_1 >= 5`, `n_1(1-pi_1) >= 5`, `n_2 pi_2 >= 5`, `n_2(1-pi_2) >= 5`."
+    },
+    {
+      "type": "prose",
+      "content": "In the null hypothesis we assume `pi_1 = pi_2` and pool the two sample estimates: `p = (X_1 + X_2)/(n_1 + n_2)`."
+    },
+    {
+      "type": "example",
+      "title": "Two-Proportion Z-Test: Voting on Proposition A",
+      "steps": [
+        {
+          "label": "Problem",
+          "content": "Is there a significant difference between the proportion of men and women who will vote Yes on Proposition A? Sample: 36 of 72 men, 31 of 50 women. `alpha` = 0.05.",
+          "formula": "H_{0}: `pi_1` - `pi_2` = 0 (proportions are equal)\nH_{1}: `pi_1` - `pi_2` `!=` 0 (significant difference)"
+        },
+        {
+          "label": "Sample Proportions",
+          "content": "p_{1} = 36/72 = 0.50 (men)\np_{2} = 31/50 = 0.62 (women)",
+          "formula": ""
+        },
+        {
+          "label": "Pooled Proportion",
+          "content": "",
+          "formula": "p = (36 + 31) / (72 + 50) = 67/122 = 0.549"
+        },
+        {
+          "label": "Test Statistic",
+          "content": "",
+          "formula": "Z_STAT = (0.50 - 0.62) / sqrt(0.549 * 0.451 * (1/72 + 1/50))\n= -0.12 / sqrt(0.2476 * 0.03389)\n= -0.12 / sqrt0.008392\n= -0.12 / 0.0916 = -1.31"
+        },
+        {
+          "label": "Critical Values",
+          "content": "For `alpha` = 0.05, two-tail: critical values are `+-`1.96.",
+          "formula": ""
+        },
+        {
+          "label": "Decision",
+          "content": "Z_STAT = -1.31 is between -1.96 and 1.96. Do not reject H_{0}. There is not significant evidence of a difference in proportions who will vote Yes between men and women.",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Confidence Interval for `pi_1` - `pi_2`",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "To form a confidence interval for the difference between two population proportions, use the unpooled standard error (note: the hypothesis test uses a pooled proportion, but the CI does not)."
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "CI vs Hypothesis Test for Two Proportions",
+      "content": "In the hypothesis test for H_{0}: `pi_1` = `pi_2`, we pool the samples because under H_{0} both proportions are equal. In the confidence interval, we estimate `pi_1` - `pi_2` without assuming they are equal, so each proportion uses its own sample estimate."
+    },
+    {
+      "type": "heading",
+      "text": "Section 4: Two Population Variances — F-Test",
+      "level": 2
+    },
+    {
+      "type": "prose",
+      "content": "Why test two variances? 1. Check homogeneity of variances before a t-test. 2. ANOVA — compare variability (signal vs noise). 3. Linear Regression — measure model significance."
+    },
+    {
+      "type": "example",
+      "title": "F-Test: NYSE vs NASDAQ Variances",
+      "steps": [
+        {
+          "label": "Problem",
+          "content": "Is there a difference in the variances between NYSE and NASDAQ dividend yields? NYSE: n_{1} = 21, S_{1} = 1.30. NASDAQ: n_{2} = 25, S_{2} = 1.16. `alpha` = 0.05.",
+          "formula": "H_{0}: `sigma_1^2` = `sigma_2^2` (no difference)\nH_{1}: `sigma_1^2` `!=` `sigma_2^2` (difference exists)"
+        },
+        {
+          "label": "F Statistic",
+          "content": "Put the larger variance in the numerator:",
+          "formula": "F_STAT = S_{1}^2 / S_{2}^2 = (1.30)^2 / (1.16)^2 = 1.69 / 1.3456 = 1.256"
+        },
+        {
+          "label": "Critical Value",
+          "content": "Numerator df = n_{1} - 1 = 20. Denominator df = n_{2} - 1 = 24.\nF_{`alpha`/2} = F_{0.025, 20, 24} = 2.33.",
+          "formula": ""
+        },
+        {
+          "label": "Decision",
+          "content": "F_STAT = 1.256 < 2.33. Do not reject H_{0}. There is not sufficient evidence of a difference in variances at `alpha` = 0.05.",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "F-Test is Widely Used",
+      "content": "The F-test is used in ANOVA and Linear Regression to assess whether the model explains a significant amount of variation in the response variable."
+    },
+    {
+      "type": "heading",
+      "text": "Lecture Summary",
+      "level": 2
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Test",
+        "Use Case",
+        "Key Formula"
+      ],
+      "rows": [
+        [
+          "Pooled t-test",
+          "Two independent means, equal variances assumed",
+          "`t = (X_bar_1-X_bar_2) / (S_p sqrt(1/n_1+1/n_2))`"
+        ],
+        [
+          "Paired t-test",
+          "Two related means (before/after)",
+          "`t = D_bar / (S_D/sqrt(n))`"
+        ],
+        [
+          "Two-Proportion Z",
+          "Two population proportions",
+          "`Z = (p_1-p_2) / sqrt(p(1-p)(1/n_1+1/n_2))`"
+        ],
+        [
+          "F-test",
+          "Two population variances",
+          "`F = S_1^2 / S_2^2`"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Tutorials",
+      "level": 2
+    },
+    {
+      "type": "example",
+      "title": "Tutorial 1: Machine Reliability (Two Proportions)",
+      "steps": [
+        {
+          "label": "Problem",
+          "content": "Machine A: 15 defective parts in 280. Machine B: 10 defective parts in 200. Do these results imply a difference in reliability? `alpha` = 0.01.",
+          "formula": ""
+        },
+        {
+          "label": "Identify Test",
+          "content": "This is two independent proportions. Use Z-test for two proportions.",
+          "formula": "p_{1} = 15/280 = 0.0536\np_{2} = 10/200 = 0.05"
+        },
+        {
+          "label": "Hypotheses",
+          "content": "H_{0}: `pi_1` = `pi_2`, H_{1}: `pi_1` `!=` `pi_2`.",
+          "formula": ""
+        },
+        {
+          "label": "Step 1: Pooled Proportion",
+          "content": "Under H_{0}, both proportions are equal, so pool the samples.",
+          "formula": "p = (X_{1} + X_{2})/(n_{1} + n_{2}) = (15 + 10)/(280 + 200) = 25/480 = 0.0521"
+        },
+        {
+          "label": "Step 2: Test Statistic",
+          "content": "",
+          "formula": "Z_STAT = (p_{1} - p_{2}) / sqrt(p(1-p)(1/n_{1} + 1/n_{2}))\n= (0.0536 - 0.05) / sqrt(0.0521 * 0.9479 * (1/280 + 1/200))\n= 0.0036 / sqrt(0.0494 * 0.00857)\n= 0.0036 / sqrt0.000423\n= 0.0036 / 0.0206 = 0.175"
+        },
+        {
+          "label": "Step 3: Critical Values",
+          "content": "For `alpha` = 0.01, two-tail: critical values are `+-`2.576.",
+          "formula": ""
+        },
+        {
+          "label": "Step 4: Decision",
+          "content": "Z_STAT = 0.175 is between -2.576 and 2.576. Do not reject H_{0}. There is not sufficient evidence of a difference in reliability between the two machines.",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "example",
+      "title": "Tutorial 2: Gasoline Mileage Device (Paired)",
+      "steps": [
+        {
+          "label": "Problem",
+          "content": "12 cars were run over a prescribed course both with and without a device that is supposed to increase gasoline mileage. Is there evidence that the device is effective? `alpha` = 0.01.",
+          "formula": ""
+        },
+        {
+          "label": "Identify Test",
+          "content": "This is paired data (same cars, with vs without). Use paired t-test on the differences.",
+          "formula": ""
+        },
+        {
+          "label": "Hypotheses",
+          "content": "H_{0}: `mu_D` = 0, H_{1}: `mu_D` > 0 (upper-tail, testing if mileage increases).",
+          "formula": ""
+        },
+        {
+          "label": "Step 1: Compute Differences",
+          "content": "For each car, compute Dᵢ = mileage(with device) - mileage(without device).",
+          "formula": ""
+        },
+        {
+          "label": "Step 2: Summary Statistics",
+          "content": "Compute the mean difference D_bar = ΣDᵢ/n and standard deviation S_D = sqrt()[Σ(Dᵢ - D_bar)^2/(n-1)].",
+          "formula": ""
+        },
+        {
+          "label": "Step 3: Test Statistic",
+          "content": "df = n - 1 = 11.",
+          "formula": "t_STAT = D_bar / (S_D / sqrtn)"
+        },
+        {
+          "label": "Step 4: Decision",
+          "content": "Compare t_STAT to t_{0}._{0}_{1},_{1}_{1} = 2.718 (upper-tail). If t_STAT > 2.718, reject H_{0} and conclude the device is effective.",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "example",
+      "title": "Tutorial 3: Two Teaching Methods (Independent Samples)",
+      "steps": [
+        {
+          "label": "Problem",
+          "content": "Two sections of a statistics class were taught by two different methods. Students' scores on a standardized test are shown. Do the results present evidence of a difference in effectiveness? `alpha` = 0.01.",
+          "formula": ""
+        },
+        {
+          "label": "Identify Test",
+          "content": "Two independent samples. You can run this using assumed equal variance or not assumed equal variance — same conclusion can be reached.",
+          "formula": ""
+        },
+        {
+          "label": "Hypotheses",
+          "content": "H_{0}: `mu_1` = `mu_2`, H_{1}: `mu_1` `!=` `mu_2`.",
+          "formula": ""
+        },
+        {
+          "label": "Step 1: Sample Statistics",
+          "content": "Compute X_bar_{1}, S_{1}, n_{1} and X_bar_{2}, S_{2}, n_{2} from the data for each teaching method.",
+          "formula": ""
+        },
+        {
+          "label": "Step 2: Pooled Variance (if equal variances assumed)",
+          "content": "",
+          "formula": "S_p^2 = ((n_{1}-1)S_{1}^2 + (n_{2}-1)S_{2}^2) / (n_{1} + n_{2} - 2)"
+        },
+        {
+          "label": "Step 3: Test Statistic",
+          "content": "df = n_{1} + n_{2} - 2.",
+          "formula": "t_STAT = (X_bar_{1} - X_bar_{2}) / (S_p * sqrt(1/n_{1} + 1/n_{2}))"
+        },
+        {
+          "label": "Step 4: Decision",
+          "content": "Compare |t_STAT| to t_{0}._{0}_{0}_{5},df (two-tail, `alpha` = 0.01). If |t_STAT| > t_critical, reject H_{0} and conclude there is a difference in teaching effectiveness.",
+          "formula": ""
+        }
+      ]
+    }
+  ]
+}

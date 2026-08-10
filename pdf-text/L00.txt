@@ -1,0 +1,555 @@
+COMP1016 Overview Mathematical Methods for
+Business Computing
+OVERVIEW AND INTRODUCTION
+
+BY DR. WILSON YU
+
+COMP1016
+
+1
+
+Course Information
+Instructor (For lectures, mini-projects and labs) Dr. Wilson Yu ­ wilsonyu@comp.hkbu.edu.hk
+Teaching Assistant (For labs and assignments, assistance in mini-projects) Wang Chonghao - cschwang@comp.hkbu.edu.hk
+Moodle: https://buelearning.hkbu.edu.hk/course
+
+Who is your instructor?
+
+PhD 01
+
+Consulting Jobs 02
+
+Banking Background 03
+
+Studied PhD in Engineering Science at Oxford University.
+
+6 years experience in datadriven marketing solutions for McDonalds, Disneyland
+
+Personalized customer experience and streamlined operation using data science.
+
+Insurance analytics 04
+
+Technical Trainer since 2015 05
+
+4 years as Analytics and Data Science leader in Cigna and FWD insurance.
+
+Delivered corporate training in the subjects of digital analytics and data mining. Certificate holders of Microsoft, DataRobots, SAS and Google Analytics specializations.
+
+Technologies used and evolution
+
+Excel (since 1997) 01
+
+SQL and SAS (since 2005) 02
+
+BI dashboards (since 2010) 03
+
+The holy grail of analytics
+
+MySQL, MS SQL Server, Oracle, SAS Base and Miner, of course, Python
+
+On Premise to
+
+Cloud (since
+
+2015)
+
+04
+
+05
+
+PivotChart, Tableau, PowerBI and SpotFire Dashboards, reporting, quick insights
+Advances in Cloud data processing
+
+Data Management and Transformation (Azure, AWS Cloud Sagemaker, Alteryx)
+
+Datalake for all transaction data, Kafka for real-time, etc. Machine and AI solution on top of data warehouse / data cloud systems
+
+Why Study Data and Mathematical Methods?
+Digital landscape shift ­ moving from physical interaction to digital purchase, moving from face-toface talk to virtual engagement. How to equip yourself to prepare for the future?
+Data culture ­ how to influence business leaders to make INFORMED decision, how to visualize the big picture, how to predict the result, how to optimize the setup. How to develop your data skills?
+COMP1016 paves your way for the future learning of digital and data!
+
+L01 ­ OVERVIEW AND INTRODUCTION
+
+COMP1016
+
+5
+
+COMP1016 Mathematical Methods for Business Computing
+
+Course Aims:
+
+Fundamental skills in applying mathematical methods in business.
+
+Emphasis will be placed on the applications of the mathematical concepts in probability and statistics in business using software.
+
+Topics include business applications, data, inferential statistics, nonparametric methods and linear algebra*(New Update in 2025) used in business.
+
+Students are required to explore how business applies the mathematical methods to sustain their growth and development.
+
+L01 ­ OVERVIEW AND INTRODUCTION
+
+COMP1016
+
+6
+
+Link to Year 2 and 3 subjects
+
+Statistics
+
+Basic Linear Algebra
+
+Python Applications
+
+Project / Program
+ming
+
+BI Business Intelligen
+ce
+
+Causal Inference
+
+Big Data Analytics
+
+Data Structures
+and Algorithms
+
+EDA and
+Visualiza tion
+
+L01 ­ OVERVIEW AND INTRODUCTION
+
+COMP1016
+
+7
+
+COMP1016 Mathematical Methods for Business Computing
+COMP1016
+
+Statistics and Decision Making
+(40%)
+
+Linear Algebra* (20%)
+
+Business Applications (20%)
+
+Group Project and Soft Skills (20%)
+
+Sampling and Central Limit
+Theorem
+
+Solving Systems of Linear Equations
+
+Apply Python and mathematical skills to solve business
+problems
+
+Present values and develop problem-
+solving skills
+
+Z-test, t-test, chisquared test, ANOVA, F-test
+
+Determinants and Eigenvalues
+
+How to identify the problem and the
+approach
+
+Presentation skills and teamwork
+
+Linear Regression
+L01 ­ OVERVIEW AND INTRODUCTION
+
+Solving Linear Algebra in Python
+
+*New Addition in 2025
+
+COMP1016
+
+8
+
+Course Plan
+
+Week
+
+Teaching Plan
+
+Due date
+
+Week 1 ­ Jan 13 Course Introduction and Review of Probability Distributions
+
+Week 2 ­ Jan 20 Sampling and Central Limit Theorem and Lab 1
+
+Group forming
+
+Week 3 ­ Feb 3 Confidence Interval and Lab 2
+
+Lab 1
+
+Week 4 ­ Feb 10 Hypothesis Testing and Lab 3
+
+Lab 2
+
+Week 5 ­ Feb 17 Two Sample Testing and Lab 4
+
+Lab 3
+
+Week 6 ­ Feb 24 ANOVA and Lab 5 Week 7 ­ Mar 3 Independence Test and Non-parametric Test Week 8 ­ Mar 10 Mid Term Quiz (open book) and Linear Regression Week 9 ­ Mar 17 Systems of Linear Equations and Lab 6
+
+Lab 4
+Lab 5, Assignment #1 Mini-project Part A
+
+Week 10 ­ Mar 24 Systems of Linear Equations
+
+Lab 6
+
+Week 11 ­ Mar 31 Vector, Dot Product and Lab 7 Week 12 ­ Apr 7 Group Project presentation (Mini-project Part B) Week 13 ­ Apr 14 Matrix Operations, Applications and Lab 8
+
+Lab 7, Miniproject Part B
+Assignment #2
+
+L01 ­ OVERVIEW AND INTRODUCTION
+
+COMP1016
+
+9
+
+Lab Plan Venue: RRS638
+
+Week Week 1 ­ Jan 13 Week 2 ­ Jan 20 Week 3 ­ Feb 3 Week 4 ­ Feb 10 Week 5 ­ Feb 17 Week 6 ­ Feb 24 Week 7 ­ Mar 3 Week 8 ­ Mar 10 Week 9 ­ Mar 17 Week 10 ­ Mar 24 Week 11 ­ Mar 31 Week 12 ­ Apr 7 Week 13 ­ Apr 14
+
+Activity Plan Lecture and Tutorial Sessions
+
+Due date
+
+Lab 1 Basic Data Structures in Python
+
+Lab 2 Data Manipulation in Python
+
+Lab 1
+
+Lab 3 Descriptive Statistics in Python
+
+Lab 2
+
+Lab 4 Confidence Interval and Hypothesis Testing in Python Lab 3
+
+Lab 5 Statistical Inferences in Python
+
+Lab 4
+
+Lecture and Tutorial Sessions
+
+Lab 5
+
+Lecture and Tutorial Sessions
+
+Lab 6 Regression and Forecasting in Excel and Python
+
+Lecture and Tutorial Sessions
+
+Lab 6
+
+Lab 7 Linear Algebra in Python ­ Part 1
+
+Group Project presentation (Mini-project Part B)
+
+Lab 8 Linear Algebra in Python ­ Part 2
+
+Lab 7
+
+All laLb01r­eOpVEoRrVtIEsW(ALNDaIbNTR1O-D7UC)TaIONnd assignments should be submitted by end of the respective weekC(O1M1P1:05169pm 1S0aturday)
+
+Knowledge
+Part I: Inferential statistics, Hypothesis testing (including difference in means, ANOVA, Chi Square tests), nonparametric methods, regression and forecasting
+Part II: Linear Algebra and Matrices used in business.
+
+L01 ­ OVERVIEW AND INTRODUCTION
+
+COMP1016
+
+11
+
+Link to your future jobs
+
+Nontechnical elements
+
+Technical elements
+Credit: Techtarget and Linkedin
+
+Assessment
+Exercises (15%) ­ 7 x lab reports and 1 mid-term quiz*. Assignments (20%) ­ 2 x individual assignments Projects (25%) ­ part A (10%) and part B (15%) Examination (40%) ­ closed book exam (in May 2025) There will be tutorial worksheets (in class). For the projects, please refer to the brief document and assessment rubrics and criteria. (Available in week 3) *Mid term quiz (8% of total) is 1 hour and 15 mins long, open book only, no AI tool and no collaboration.
+
+L01 ­ OVERVIEW AND INTRODUCTION
+
+COMP1016
+
+13
+
+Textbook and Key Reference Books
+Heiss, F., and Brunner, D. Using Python for Introductory Econometrics, Independently published, 2020. (Good) Berenson, M., Levine, D., Szabat, K., Stephan, D. Basic Business Statistics (What's New in Business Statistics), 14th Edition, Pearson, 2018. Winston, W. Microsoft Excel 2019 Data Analysis and Business Modeling (Business Skills), 6th Edition, Microsoft Press, 2019. (Good) David M. Levine, Kathryn A. Szabat, and David F. Stephan, Business Statistics: A First Course, 7th Edition, Pearson, 2015. Gareth Williams, Linear algebra with applications, Jones and Bartlett Publisher, 2011. Gregory Hartman, Fundamental of Matrix Algebra, online text https://math.libretexts.org/Bookshelves/Linear_Algebra/Fundame ntals_of_Matrix_Algebra_(Hartman)
+
+L01 ­ OVERVIEW AND INTRODUCTION
+
+COMP1016
+
+14
+
+Mini-project: A group of not more than 5 students
+Submit group member list in the Moodle submission box by Week 3 [10% of Total] Mini-project (Part A): Due by Week 8 - Data extraction, transformation, visualization, data interpretation - Deliver your work in Python notebook. Source codes required. [15% of Total] Mini-project (Part B): briefing document available in Week 8 - More on data analysis, inference and insights - Group Project Presentation, Deliver your work in Python notebook and PPT format. Source codes are required. - Due by Week 12 (Python notebook and Presentation)
+
+Course Arrangement
+Lecture session - every Wednesday and sometimes Monday
+1-2 hours lecture. knowledge-focused Lectures to cover fundamental concepts and applications of Statistics and Linear Algebra
+Lab session - every Monday
+2 hours of laboratory session + tutorial, hand-ons exercises to practice and learn how to solve business problems using statistics, Linear Algebra and Python.
+
+L01 ­ OVERVIEW AND INTRODUCTION
+
+COMP1016
+
+16
+
+Course Correspondence
+· Course website ­ http://buelearning.hkbu.edu.hk/
+· Email ­ Check your HKBU email often ­ Send us email in case of concerns/questions ­ Consult your instructors during the consultation hours
+· You need a calculator (the typical one you used in open exam) during your assignment and examination.
+
+L01 ­ OVERVIEW AND INTRODUCTION
+
+COMP1016
+
+17
+
+Copyright Notices
+· No one may share, reproduce, distribute or display (whether by way of posting, file sharing, uploading, downloading or otherwise) the Course Materials or any part thereof in any other way without the explicit written consent of the course instructor.
+· The Course Materials may include video or audio recordings of the classes.
+
+L01 ­ OVERVIEW AND INTRODUCTION
+
+COMP1016
+
+18
+
+HKBU's guidelines on Generative AI
+1) AI-Empowering: to embrace generative AI and empower students and instructors to realize the potential of generative AI tools as part of the university's knowledge
+2) AI-Critical: to encourage healthy, informed scepticism of generative AI and develop students' and instructors' critical thinking and awareness of the strengths, drawbacks and limitations of generative AI
+3) AI-Ethical: to maintain academic integrity, transparency and the ethical use of generative AI tools
+4) Build and sustain human uniqueness: to recognize the importance of students and instructors as unique individuals with lived experiences, knowledge, skills and attributes.
+
+COMP1016's guideline
+
+the University's guidelines for students on academic integrity 1. Citation and Referencing are important 2. Keep records of the use of Gen. AI 3. Be responsible (Plagiarism is prohibited) Provide your Gen. AI (ChatGPT) records when submitting individual assignments and group projects. Academic authenticity when using ChatGPT. Beware of `plagiarism'.
+
+# ChatGPT Prompt (example)
+1 Why should I check sample size before applying t-test in a 2-sample test?
+2 How to write a Python code to summarize ....
+
+How to use (citation)
+
+Which tool
+
+Page 1,
+
+HKBU ChatGPT
+
+citation added.
+
+Page 2,
+
+POE
+
+citation added.
+
+*Required for Two Assignments and Two group projects
+
+The value of statistics and linear algebra
+
+Why learn Statistics?
+From the perspective of "textbooks": Methods for processing & analyzing numbers Methods for helping reduce the uncertainty in decision making From the perspective of the "business world": Companies want to be best, being competitive Managers want to make "informed" decision Moving into digital/web 2.0/3.0 world, data becomes crucial in almost all sectors including sales, operation, customer care, One step into the world of A.I. and Deep Learning From the perspective of "students", what do you think?
+
+Why learn statistics? Goal or not?
+
+L01 ­ OVERVIEW AND INTRODUCTION
+
+COMP1016
+
+23
+
+Goal or not?
+Japan's second goal in their 2-1 win over Spain was checked by VAR to determine if the ball had gone out of play. The video match officials used the goal line camera images to check if the ball was still partially on the line or not. Other cameras may offer misleading images but on the evidence available, the whole of the ball was not out of play.
+Because of the goal, Germany was eliminated at the group stage.
+
+Credit: https://en.wikipedia.org/wiki/Hawk-Eye https://www.nature.com/articles/d41586-022-03698-1
+L01 ­ OVERVIEW AND INTRODUCTION
+
+COMP1016
+
+24
+
+The ball still overlapped with the line by 1.88mm. But there could be errors
+
+All measurements have some degree of errors
+Goal line technology (football, tennis) ­ also known as hawkeye, they are accurate within 2.2mm (95% conf. interval).
+Latest technologies help reduce the measurement errors from 2 cm to 2.2mm
+
+Question: Suppose the error (also known as Confidence Interval,
+
+typically 95%) of goal-line technology is +/- 2.2mm. The referee
+
+said the ball was still 1.88mm within the line, how likely did the
+
+referee make a wrong decision?
+L01 ­ OVERVIEW AND INTRODUCTION
+
+COMP1016
+
+25
+
+COVID - False positive 
+· When the Department of Health of HKSAR conducted confirmatory tests for preliminary positive specimens referred by BGI on January 29, February 1 and 2, it found the COVID-19 testing results of some of these specimens to be negative.
+26
+
+COVID ­ False positive test
+Question: Does this "Truth" Table remind you of any technique you learnt before?
+27
+
+COVID ­ Accuracy of Rapid Antigen test
+In an August 2021 study, the home (rapid antigen test) tests correctly identified 78.9 percent of people who did have the virus and correctly identified 97.1 percent of people who didn't have the virus. Assume the test applied to 1,000 people with COVID, and 10,000 people without COVID.
+It is related to Type I error (False Positive) and Type II (False Negative) error.
+Question 1: What is the false positive rate? What is false negative rate? Question 2: What is the overall accuracy of the RAT test?
+28
+
+Data Analysis for COVID
+Covid-19 mortality is negatively associated with test number and government effectiveness (2020 1st half)
+
+Reference: https://www.nature.com/articles/s41598-020-68862-x
+
+29
+
+ Pattern Detection Example
+There is a myth about treasury yield difference (10 years treasury bond  yield minus 2 years bond yield), also known as inverted yield curve. Can you tell from the graph?
+30
+
+ Economy Prediction
+
+10 year minus 2 year bond yield also known as inverted yield curve   is unusual; it reflects bond investors' expectations for a decline in longer-term interest rates, typically associated with recessions. If you backtest this in the past 5 major recessions (), what is the observation?
+
+https://www.investopedia.com/terms/i/invertedyieldcurve.asp
+
+31
+
+Economy Prediction
+
+Oil Crisis
+
+Early 90's US recession
+
+Dot-com Crisis
+
+Subprime Crisis (Lehman Brothers' collapse)
+
+Coronavirus
+
+32
+
+The value of Statistics and Modeling
+Get INSIGHTS. Turn data into VALUES!
+Tell better stories and explain better in the business world.
+Academically, Statistics is particularly important in a wide variety of fields: - Journalism, Biology, medical research - Business and Finance - Social Science and Marketing - A.I. and of course LLMs (ChatGPT, Llama)
+33
+
+The value of Linear Algebra
+Linear algebra is the study of vectors, matrices, and linear functions/equations.
+Vectors (columns of numbers) and matrices (2D arrays of numbers) are the language of data.
+Linear algebra is a branch of mathematics, but very useful in Computer Science (make calculation very fast and cost-efficient)
+Linear algebra is the mathematics of data.
+34
+
+Why Linear Algebra is Useful
+· Civil Engineering: How much traffic flows through the four labeled segments w, x, y, and z?
+· System of linear equations: w + 120 = x + 250 x + 120 = y + 70 y + 530 = z + 390 z + 115 = w + 175
+
+Regression (Least Square Method solved by Linear Algebra)
+
+2.5
+
+2.0
+
+1.5
+
+`Petal W.`
+
+1.0
+
+0.5
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+`Petal L.`
+
+Linear Algbera is Important in Data Science
+
+Data jobs are hot!
+
+Reference: Forbes (U.S. data)
+
+38
+
+Unused Slides
+
+40
+
+11-01-2025
+
+41
+
+Solution of Question 1
+
+95% -2.2mm
+
++2.2mm
+
++1.88mm
+
+The question said, the confidence interval (95%) is +/- 2.2mm, which can be illustrated in the diagram on the left. 95% confidence implies +/- 2 s.d. within the mean.
+
+Measurement of the ball = 1.88mm
+
+Z-value = 1.88 / 2.2 / 2 = 1.7
+
+The ball is around 1.7 z-value from the mean.
+
+Calculate the probability from L.H.S for 1.7 z-value.
+
+The result is 95.4%. This implies that
+
+there is 95.4% chance that the
+
+decision WAS correct.
+
+42
+
+Solution of Question 2
+
+N = 11000 Test Positive Test Negative
+
+People without COVID 2.9% or n = 290 97.1% or n = 9710 N = 10000
+
+People with COVID 78.9% or n = 789 21.1% or n = 211 N = 1000
+
+False negative rate = FN/(TP+FN) Type II error (21.1%) False positive rate = FP/(FP+TN) Type I error (2.9%) Accuracy = (9710+789)/(11000) = around 95.4%
+
+43
+
+

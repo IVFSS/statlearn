@@ -1,0 +1,358 @@
+COMP1016 - Mathematical Methods for Business Computing
+LINEAR ALGEBRA APPLICATIONS
+
+By Dr. Wilson YU 2024-25 2nd semester
+
+Section 1 Matrix Decomposition
+Lecture 13 covers the applications of linear algebra that will not be covered in examination. The world of linear algebra is big and amazing, wait for you to explore.
+Reference ONLY
+
+Factorization of Matrix
+· A factorization of a matrix A is an equation that expresses A as a product of two or more matrices.
+· Whereas matrix multiplication involves a synthesis of data (combining the effects of two or more linear transformations into a single matrix).
+· The LU factorization, described on the next few slides, is motivated by the common industrial and business problem of solving a sequence of equations, all with the same coefficient matrix:  = 1,  = 2, ... ,  = 
+3
+
+LU Factorization (Lower ­ Upper)
+· A can be written in the form A = LU.
+
+· Such a factorization is called an LU factorization of A. The matrix L is invertible and is called a lower triangular matrix. The matrix U a upper triangular matrix.
+
+10001   
+
+·  =
+
+ 
+
+1 
+
+0 1
+
+0 0
+
+0 0
+
+1 0
+
+ 1
+
+ 
+
+   10001
+
+·  = LU
+
+4
+
+Why LU Factorization is useful
+
+· Before studying how to construct L and U, we should look at why they are so useful. When A = LU, the equation Ax = b can be written as L(Ux) = b.
+
+· Writing y for Ux, we can find x by solving the pair of
+
+equations
+
+Ly = b
+
+Ux = y
+
+· First solve Ly = b for y, and then solve Ux = y for x. See illustrations on the next slide. Each equation is easy to solve because L and U are triangular.
+
+LU Factorization: Ax = b  LUx = b
+
+It can be verified that
+
+3 -7 -2 2 1 0 0 0 3 -7 -2
+
+ =
+
+-3 6
+
+5 -4
+
+1 0
+
+0 -5
+
+=
+
+-1 2
+
+1 -5
+
+0 1
+
+0 0
+
+0 0
+
+-2 0
+
+-1 -1
+
+-9 5 -5 12 -3 8 3 1 0 0 0
+
+-9
+
+· Use this factorization of A to solve Ax=b, where  =
+
+5 7
+
+11
+
+2
+
+2 1
+
+= 
+
+-1
+
+6
+
+LU Factorization (Ly = b)
+
+· To solve Ax = b, which is LUx = b
+
+· Step 1 Solution The solution of Ly = b
+
+1 0 0 0 -9 1 0 0 0 -9
+
+
+
+
+
+=
+
+-1 2
+
+1 -5
+
+0 1
+
+0 0
+
+5 7
+
+~
+
+0 0
+
+1 0
+
+0 1
+
+0 0
+
+-4 5
+
+=
+
+
+
+
+
+-3 8 3 1 11 0 0 0 1 1
+
+Apply substitution to solve the value of y. Does not involve any
+
+-9 row echelon reduction. Fast and convenient.
+
+· y=
+
+-4 5
+
+1
+
+LU Factorization (Ux = y)
+
+· Step 2 Solution The solution of Ux = y
+
+3 -7 -2 2 -9 1 0 0 0 3
+
+3
+
+
+
+
+
+=
+
+0 0
+
+-2 0
+
+-1 -1
+
+2 1
+
+-4 5
+
+~
+
+0 0
+
+1 0
+
+0 1
+
+0 0
+
+4 -6
+
+,  =
+
+4 -6
+
+0 0 0 -1 1 0 0 0 1 -1
+
+-1
+
+Apply substitution to solve the value of x. Does not involve any
+
+Remark: row echelon reduction. Fast and convenient.
+
+· The part of decomposing A into LU is time consuming.
+
+· The LU method is faster (more convenient) than Gaussian Elimination, when dealing with multiple systems:  = 1,  = 2, ...
+
+Matrix Decomposition
+
+Decomposition Method LU Decomposition Cholesky Decomposition
+QR Decomposition Singular Value Decomposition (SVD)
+
+Description
+
+Applications
+
+Benefits
+
+Decomposes a matrix into a lower triangular matrix (L) and an upper triangular matrix (U). Decomposes a positivedefinite matrix into a lower triangular matrix and its transpose (L*L). Decomposes a matrix into an orthogonal matrix (Q) and an upper triangular matrix (R).
+Decomposes a matrix into UV,
+
+Solving systems, computing determinants, inverting matrices. Optimization problems, simulations (e.g., Monte Carlo), Solving least squares problems, eigenvalue computation Data compression, principal component analysis (PCA), noise reduction
+
+Efficiency and Simplification
+Faster than LU for applicable matrices; reduces storage needs (only stores L). Numerically stable; useful for overdetermined systems and basis computation. reveals intrinsic properties (rank, range).
+
+There are a few more, including Eigenvalue decomposition, Jordan Decomposition, etc 9
+
+Section 2 Word Embedding
+Lecture 13 covers the applications of linear algebra that will not be covered in examination. The world of linear algebra is big and amazing, wait for you to explore.
+Reference ONLY
+
+Represent Words by Semantic Understanding (Word Embedding)
+· Word embeddings: Word2Vec (Mikolov et al., 2013) · Goal: Build a vector for each word. The vector is similar to vectors
+of words that appear in similar contexts
+11
+
+Cosine Similarity in Text Analytics
+· Word2Vec is used to convert text to vector. Similarities of two words/sentences can be measured by the angle
+12
+
+Semantic Understanding of Word Vector
+· The word vectors capture many linguistic regularities, for example vector operations
+· Relationships: man is to woman as uncle is to ? ­ vector offset
+· Plural: apples - apple  cars - car  families - family
+· General semantics: king ­ man + woman = ? queen
+13
+
+Applications
+· The vector forms of three words are: · "City": [0.8, 0.1, -0.4], "Big": [0.3, 0.5, 0.2], "Town": [0.4, 0.6, 0.1]. Suggest a method to estimate the vector form of the word, 'Small'
+· Small= Town ­ (City ­ Big) · Small= [0.4,0.6,0.1]-[0.5,-0.4,-0.6]
+· Small= [0.4-0.5,0.6-(-0.4)G,0.i1v-e(-0a.6)t]ry
+· Small= [0.4-0.5,0.6+0.4,0.1+0.6] · Small= [-0.1,1.0,0.7]
+
+Text Embedding and Image Embedding
+· Text Embedding: https://mediapipestudio.webapps.google.com/studio/demo/text_embedder
+· Image Embedding: https://mediapipestudio.webapps.google.com/studio/demo/image_embedder
+
+Further Reading on Text Embedding
+Skip-gram model: How to convert words to vectors https://aegis4048.github.io/demystifying_neural_network_in_skip_gram_languag e_modeling
+
+Sentiment Analysis Similarity
+
+Predict Word
+
+Text Embedding is a key step in Language Modelling
+
+Explore more about Embedding and Large Language Models (LLM)
+· GTSC2066 -> Move to Semester 1 in 2025-26 Academic Year
+
+Image Embedding
+Original Image
+Complex visual data with millions of pixels
+Compression
+Neural network extracts essential features
+Vector Representation
+Compact numerical form preserves key information
+
+Vector Embedding ­ efficient way to represent unstructured data (image and text)
+
+Tool #1 Visualize Vectors and transformation
+https://www.mathsisfun.com/algebra/matrix-transform.html
+
+Tool #2 LinearAlgebraGod
+Cover 6 sections in COMP1016
+http://poe.com/linearAlgebraGod https://shihbunyu.github.io/linearalgebra/
+
+COMP1016 Exam
+
+COMP1016 Exam
+Tentative Exam date: May 3th 2025, 1:00pm ­ 3:00pm, 2 hours long Venue: AAB706 Answer 12 questions. Bring a Calculator. Express your answer corresponding to 2 decimal numbers. Do all tutorial questions, review the mid-term test and assignments. Python application, 20% of total Lecture 1-9 (Statistics), 50% of total Lecture 10-12 (Linear Algebra), 30% of total
+24
+
+ONLINE RESOURCES
+Statistics: https://highered.mheducation.com/sites/0073521477/student_view0/chap ter2/ Programming: https://www.w3schools.com/python/ https://www.w3schools.com/python/python_quiz.asp
+25
+
+What assumptions to take?
+
+Data Types
+
+Continuous Categorical
+
+Test of Means
+Test of Proportions Test of Variance
+Test for Independence Goodness of Fit
+
+One sample (if unknown popul.
+s.d.) One sample (if known popul.
+s.d.) Two independent samples
+Two paired samples
+
+(Central Limit Theorem) Independent observations / random sampling Distribution and sample size of the population data (n>30 for any distribution. In case of small sample size, normal distribution of population data is required.
+(Same as Central Limit Theorem) Homogeneity of variance (we skip the case of unequal variance)
+
+Three or more independent
+samples
+
+(Same as Central Limit Theorem) Homogeneity of variance
+
+(Same as Central Limit Theorem) Independent observations / random sampling Sample size, np>=5, n(1-p)>=5
+
+Same as CLT
+
+Independent observations / random sampling The groups of the categorical variables must be mutually exclusive Observed and expected frequencies in each cell are at least 5.
+
+How to become a great data analyst?
+
+1. Master statistical tools such as Python for data analysis and Visualization
+Use VScode and Github for large projects Learn Alteryx, Rapidminer, Azure tools
+
+2. Prepare for professional exams and cloud certifications (Azure, AWS)
+
+3. Practice cleaning messy datasets Get your hands dirty
+
+4. Data Analytics is a skill set, not (my opinion) a profession
+CPA, CFA  Accounting, Finance IT Certs  IT professionals
+
+5. Apply for internship
+
+6. Speak Up! Make friends!
+
+https://www.hkcec.com/en/event-calendar
+
+Free for Student Members
+
+

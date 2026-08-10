@@ -1,0 +1,71 @@
+[
+  {
+    "id": "l05-mcq-1",
+    "type": "mcq",
+    "questionText": "What is the p-value in hypothesis testing?",
+    "topicTags": ["p-value", "hypothesis-testing"],
+    "difficulty": 1,
+    "timeEstimateSeconds": 60,
+    "explanationCorrect": "The p-value is the probability of obtaining test results at least as extreme as the observed results, assuming the null hypothesis is true.",
+    "explanationIncorrect": "Remember: the p-value measures how compatible your data is with the null hypothesis.",
+    "hints": [
+      { "level": 1, "text": "Think about what probability the p-value represents." },
+      { "level": 2, "text": "The p-value is calculated assuming H₀ is true." }
+    ],
+    "config": {
+      "options": [
+        "The probability of obtaining results at least as extreme as observed, assuming H₀ is true",
+        "The probability that the null hypothesis is true",
+        "The probability of making a Type I error",
+        "The probability of rejecting the null hypothesis"
+      ],
+      "correctIndex": 0,
+      "distractorExplanations": [
+        "",
+        "This is a common misconception; p-values don't give the probability of H₀ being true.",
+        "This is the significance level α, not the p-value.",
+        "This is the power of the test, not the p-value."
+      ]
+    }
+  },
+  {
+    "id": "l05-numerical-1",
+    "type": "numerical",
+    "questionText": "If a two-tailed test has a test statistic of z = 2.5 and the critical value is ±1.96, should we reject H₀ at α = 0.05? (Enter 1 for yes, 0 for no)",
+    "topicTags": ["decision-rule", "critical-value"],
+    "difficulty": 2,
+    "timeEstimateSeconds": 60,
+    "explanationCorrect": "Since |2.5| > 1.96, the test statistic falls in the rejection region, so we reject H₀.",
+    "hints": [
+      { "level": 1, "text": "Compare the absolute value of the test statistic to the critical value." }
+    ],
+    "config": {
+      "correctValue": 1,
+      "tolerance": 0,
+      "unit": ""
+    }
+  },
+  {
+    "id": "l05-formula-match-1",
+    "type": "formula-match",
+    "questionText": "A researcher wants to test whether a new teaching method improves test scores compared to the old method. Which formula should they use?",
+    "topicTags": ["paired-t-test", "before-after"],
+    "difficulty": 2,
+    "timeEstimateSeconds": 90,
+    "explanationCorrect": "Since we're comparing the same students' scores before and after the intervention, we use a paired t-test.",
+    "hints": [
+      { "level": 1, "text": "Are the measurements independent or paired?" },
+      { "level": 2, "text": "Think about whether the same subjects are measured twice." }
+    ],
+    "config": {
+      "scenario": "Comparing test scores of the same students before and after a new teaching method.",
+      "options": [
+        { "id": "one-sample-t", "latex": "t = \\frac{\\bar{x} - \\mu_0}{s / \\sqrt{n}}", "label": "One-sample t-test" },
+        { "id": "two-sample-t", "latex": "t = \\frac{\\bar{x}_1 - \\bar{x}_2}{\\sqrt{\\frac{s_1^2}{n_1} + \\frac{s_2^2}{n_2}}}", "label": "Two-sample t-test" },
+        { "id": "paired-t", "latex": "t = \\frac{\\bar{d}}{s_d / \\sqrt{n}}", "label": "Paired t-test" },
+        { "id": "chi-square", "latex": "\\chi^2 = \\sum \\frac{(O - E)^2}{E}", "label": "Chi-square test" }
+      ],
+      "correctId": "paired-t"
+    }
+  }
+]

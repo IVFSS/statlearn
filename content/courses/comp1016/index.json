@@ -1,0 +1,51 @@
+{
+  "id": "comp1016",
+  "title": "Statistics & Business Analytics",
+  "description": "A comprehensive introduction to statistical inference, covering probability distributions, hypothesis testing, and regression analysis.",
+  "estimatedHours": 30,
+  "difficulty": "intermediate",
+  "topicTags": ["statistics", "probability", "hypothesis-testing", "regression"],
+  "units": [
+    {
+      "id": "unit-1-probability",
+      "title": "Probability & Distributions",
+      "description": "Random variables, binomial, geometric, and normal distributions.",
+      "order": 1,
+      "lessons": [
+        { "slug": "l01-probability-distributions", "title": "Review of Probability Distributions", "description": "Random variables, binomial, geometric, and normal distributions.", "lectureNumber": "L01", "order": 1, "estimatedMinutes": 45, "topicTags": ["distributions"], "prerequisiteSlugs": [] }
+      ]
+    },
+    {
+      "id": "unit-2-sampling-inference",
+      "title": "Sampling & Inference",
+      "description": "Central Limit Theorem, confidence intervals, and the t-distribution.",
+      "order": 2,
+      "lessons": [
+        { "slug": "l02-sampling-clt", "title": "Sampling and Central Limit Theorem", "description": "Sampling distributions, central limit theorem, and standard error.", "lectureNumber": "L02", "order": 2, "estimatedMinutes": 40, "topicTags": ["sampling"], "prerequisiteSlugs": ["l01-probability-distributions"] },
+        { "slug": "l03-confidence-interval", "title": "Confidence Interval and t Distribution", "description": "Constructing confidence intervals for means and proportions.", "lectureNumber": "L03", "order": 3, "estimatedMinutes": 45, "topicTags": ["confidence-intervals"], "prerequisiteSlugs": ["l02-sampling-clt"] }
+      ]
+    },
+    {
+      "id": "unit-3-hypothesis-testing",
+      "title": "Hypothesis Testing",
+      "description": "One-sample, two-sample tests, ANOVA, and independence tests.",
+      "order": 3,
+      "lessons": [
+        { "slug": "l04-hypothesis-testing-1", "title": "Hypothesis Testing — One Sample Test", "description": "Null and alternative hypotheses, p-values, one-sample z-test and t-test.", "lectureNumber": "L04", "order": 4, "estimatedMinutes": 50, "topicTags": ["hypothesis-testing", "one-sample-tests"], "prerequisiteSlugs": ["l03-confidence-interval"] },
+        { "slug": "l05-hypothesis-testing-2", "title": "Hypothesis Testing — Two Sample Tests", "description": "Comparing two independent or paired group means.", "lectureNumber": "L05", "order": 5, "estimatedMinutes": 50, "topicTags": ["hypothesis-testing", "two-sample-tests"], "prerequisiteSlugs": ["l04-hypothesis-testing-1"] },
+        { "slug": "l06-anova", "title": "ANOVA", "description": "Comparing three or more group means using the F-test.", "lectureNumber": "L06", "order": 6, "estimatedMinutes": 45, "topicTags": ["anova"], "prerequisiteSlugs": ["l05-hypothesis-testing-2"] },
+        { "slug": "l07-independence-test", "title": "Independence Test", "description": "Chi-square test for association between categorical variables.", "lectureNumber": "L07", "order": 7, "estimatedMinutes": 40, "topicTags": ["chi-square"], "prerequisiteSlugs": ["l06-anova"] },
+        { "slug": "l08-non-parametric", "title": "Non Parametric Methods", "description": "Distribution-free tests when normality assumptions fail.", "lectureNumber": "L08", "order": 8, "estimatedMinutes": 35, "topicTags": ["non-parametric"], "prerequisiteSlugs": ["l07-independence-test"] }
+      ]
+    },
+    {
+      "id": "unit-4-regression",
+      "title": "Regression & Analysis",
+      "description": "Simple linear regression, residual analysis, and model diagnostics.",
+      "order": 4,
+      "lessons": [
+        { "slug": "l09-linear-regression", "title": "Linear Regression", "description": "Simple linear regression, OLS estimation, and R-squared.", "lectureNumber": "L09", "order": 9, "estimatedMinutes": 50, "topicTags": ["simple-regression"], "prerequisiteSlugs": ["l08-non-parametric"] }
+      ]
+    }
+  ]
+}

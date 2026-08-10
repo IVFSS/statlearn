@@ -1,0 +1,84 @@
+[
+  {
+    "id": "l01-mcq-1",
+    "type": "mcq",
+    "questionText": "Which distribution models the number of successes in n independent Bernoulli trials?",
+    "topicTags": ["probability", "binomial", "distributions"],
+    "difficulty": 1,
+    "timeEstimateSeconds": 45,
+    "explanationCorrect": "The binomial distribution models the count of successes in n independent trials, each with the same probability of success.",
+    "explanationIncorrect": "The binomial distribution is specifically designed for counting successes in fixed independent trials.",
+    "hints": [
+      { "level": 1, "text": "Think about fixed number of trials with two possible outcomes." },
+      { "level": 2, "text": "The geometric distribution counts trials until the first success, not total successes." }
+    ],
+    "config": {
+      "options": [
+        "Binomial distribution",
+        "Normal distribution",
+        "Poisson distribution",
+        "Uniform distribution"
+      ],
+      "correctIndex": 0,
+      "distractorExplanations": [
+        "",
+        "The normal distribution is continuous and models many natural phenomena.",
+        "The Poisson distribution models counts in a fixed interval of time or space.",
+        "The uniform distribution assigns equal probability to all outcomes."
+      ]
+    }
+  },
+  {
+    "id": "l01-numerical-1",
+    "type": "numerical",
+    "questionText": "For a binomial distribution with n = 10 and p = 0.3, what is P(X = 2)? Round to 3 decimal places.",
+    "topicTags": ["probability", "binomial", "distributions"],
+    "difficulty": 2,
+    "timeEstimateSeconds": 60,
+    "explanationCorrect": "P(X=2) = C(10,2) × 0.3² × 0.7⁸ = 45 × 0.09 × 0.0576 ≈ 0.233.",
+    "hints": [
+      { "level": 1, "text": "Use the binomial PMF: P(X=k) = C(n,k) p^k (1-p)^(n-k)." },
+      { "level": 2, "text": "C(10,2) = 45, 0.3² = 0.09, 0.7⁸ ≈ 0.0576." }
+    ],
+    "config": {
+      "correctValue": 0.233,
+      "tolerance": 0.01,
+      "unit": ""
+    }
+  },
+  {
+    "id": "l01-numerical-2",
+    "type": "numerical",
+    "questionText": "What is the expected value of a geometric distribution with p = 0.25?",
+    "topicTags": ["probability", "geometric", "distributions"],
+    "difficulty": 2,
+    "timeEstimateSeconds": 45,
+    "explanationCorrect": "For a geometric distribution, E(X) = 1/p = 1/0.25 = 4.",
+    "hints": [
+      { "level": 1, "text": "The expected value formula for geometric is 1/p." },
+      { "level": 2, "text": "With p = 0.25, E(X) = 1/0.25 = 4." }
+    ],
+    "config": {
+      "correctValue": 4,
+      "tolerance": 0.01,
+      "unit": ""
+    }
+  },
+  {
+    "id": "l01-boolean-1",
+    "type": "boolean",
+    "questionText": "The normal distribution is an example of a continuous probability distribution.",
+    "topicTags": ["probability", "normal", "distributions"],
+    "difficulty": 1,
+    "timeEstimateSeconds": 30,
+    "explanationCorrect": "True. The normal distribution is continuous because it can take any real value and probabilities are computed over intervals.",
+    "explanationIncorrect": "The normal distribution is continuous — it's defined for all real numbers, not just integers.",
+    "hints": [
+      { "level": 1, "text": "Can the normal distribution take any value on the real line?" },
+      { "level": 2, "text": "Continuous distributions use density functions, not probability mass functions." }
+    ],
+    "config": {
+      "correctAnswer": true
+    }
+  }
+]

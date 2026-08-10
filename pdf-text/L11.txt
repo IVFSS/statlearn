@@ -1,0 +1,1977 @@
+COMP1016 - Mathematical Methods for Business Computing
+MATRIX AND MATRIX OPERATION
+
+By Dr. Wilson YU 2024-25 2nd semester
+
+Section 1
+
+Basic Properties of Matrix
+
+2
+
+Basic Properties of Matrix
+
+· aij: the element of matrix A in row i and column j. · For a square nn matrix A, the main diagonal is:
+
+a11 a12  a1n 
+
+A
+
+=
+
+a21 
+
+a22 
+
+ 
+
+a2n
+
+ 
+
+
+
+an1
+
+an2
+
+
+
+ann
+
+ 
+
+Definition
+Two matrices are equal if they are of the same size and if their corresponding elements are equal.
+
+Thus A = B if aij = bij  i, j.
+
+( for every, for all)
+
+Addition of Matrices
+Definition
+Let A and B be matrices of the same size. Their sum A + B is the matrix obtained by adding together the corresponding elements of A and B. The matrix A + B will be of the same size as A and B. If A and B are not of the same size, they cannot be added, and we say that the sum does not exist.
+Thus if C = A + B, then cij = aij + bij i,j.
+
+Example 1 (non-square matrix)
+
+Let
+
+A
+
+=
+
+1 0
+
+4 -2
+
+73,
+
+B
+
+=
+
+ -
+
+2 3
+
+5 1
+
+-
+
+68,
+
+and
+
+C
+
+=
+
+- 5  2
+
+74.
+
+Determine A + B and A + C, if the sum exist.
+
+Solution
+
+(1)
+
+A
+
++
+
+B
+
+=
+
+1 0
+
+4 -2
+
+7 3
+
++
+
+ -
+
+2 3
+
+5 1
+
+- 6 8
+
+=
+
+1+ 0 -
+
+2 3
+
+4+5 - 2 +1
+
+7 - 6 3 + 8
+
+=
+
+ -
+
+3 3
+
+9 -1
+
+111.
+
+(2) Because A is 2  3 matrix and C is a 2  2 matrix, they are not of the same size, A + C does not exist. A is 2  3 matrix means 2 (rows) by 3 (columns) matrix, same as list and array in Python data structure.
+
+Scalar Multiplication of matrices
+Definition
+Let A be a matrix and c be a scalar (). The scalar multiple of A by c, denoted cA, is the matrix obtained by multiplying every element of A by c. The matrix cA will be the same size as A.
+Thus if B = cA, then bij = caij i, j.
+
+Example 2
+
+Let
+
+A
+
+=
+
+1 7
+
+-2 -3
+
+40.
+
+3A
+
+=
+
+ 31 3 7
+
+3 (-2) 3 (-3)
+
+3 3
+
+4 0
+
+=
+
+3 21
+
+-6 -9
+
+120.
+
+Observe that A and 3A are both 2  3 matrices.
+
+Negation and Subtraction
+
+Definition
+We now define subtraction of matrices in such a way that makes it compatible with addition, scalar multiplication, and negative. Let
+A ­ B = A + (­1)B
+
+Example 3
+
+Suppose
+
+A
+
+=
+
+5 3
+
+0 6
+
+- -
+
+2 5
+
+and
+
+B
+
+=
+
+2 0
+
+8 4
+
+-61.
+
+A
+
+-
+
+B
+
+=
+
+5 3
+
+- -
+
+2 0
+
+0-8 6-4
+
+-
+
+2 - (-1) - 5 - 6
+
+=
+
+3 3
+
+-8 2
+
+--111.
+
+Multiplication of Matrices
+
+Important Slide
+
+Definition
+Let the number of columns in a matrix A be the same as the number of rows in a matrix B. The product AB then exists.
+
+Let A: mn matrix, B: nk matrix,
+
+The product matrix C=AB has elements
+
+n items
+ cij = ai1 ai2 
+C is a mk matrix.
+
+b1 j  n items
+
+ ain
+
+b2 
+
+j
+
+  
+
+=
+
+ai1b1 j
+
++
+
+ai 2b2
+
+j
+
+++
+
+ainbnj
+
+ 
+
+bnj
+
+ 
+
+If the number of columns in A does not equal the number of row B, we say that the product does not exist.
+
+Example 4
+
+Important Slide
+
+Let
+
+A
+
+=
+
+1 2
+
+03,
+
+B
+
+=
+
+5 3
+
+0 -2
+
+61, and C = 6
+
+-2
+
+5.
+
+Determine AB, BA, and AC, if the products exist.
+
+Solution.
+
+AB
+
+=
+
+1 2
+
+3 5 0 3
+
+0 -2
+
+1 6
+
+ 
+
+1
+
+=
+2
+
+
+
+3
+
+5  3
+
+0
+
+5  3
+
+=
+
+ (15) (2  5)
+
++ +
+
+(3 (0 
+
+3) 3)
+
+1
+
+3
+
+ -
+
+0 2
+
+2
+
+0
+
+ -
+
+0 2
+
+(1 0) + (3 (-2))
+
+(2 0) + (0 (-2))
+
+1
+
+3
+
+1 6
+
+2
+
+0
+
+1 6
+
+(11) + (3 6)
+
+(21) + (0 6)
+
+=
+
+14 10
+
+-6 0
+
+19 2.
+
+BA and AC do not exist. Why? Note. In general, ABBA.
+
+Example 5
+
+2 Let A =  7
+- 3
+
+-
+
+1 0 2
+
+and
+
+B
+
+=
+
+-1  3
+
+05. Determine A+B and AB.
+
+Because A is 3 by 2 matrix and B is a 2 by 2 matrix, they are not of the same size, A + B does not exist.
+
+2 AB =  7
+- 3
+
+- 021-31
+
+ 
+
+2 1-31
+
+0 5
+
+=
+
+  
+-
+
+
+7
+3
+
+-
+
+0-31 2-31
+
+2 105
+
+-
+
+7
+3
+
+-
+
+020055
+
+- 2 + 3 0 + 5  1 5 = - 7 + 0 0 + 0 = - 7 0
+ 3 - 6 0 -10 - 3 -10
+
+Example 6
+
+Let
+
+C
+
+= AB,
+
+A
+
+=
+
+ -
+
+2 3
+
+1 4
+
+and
+
+B
+
+=
+
+- 
+
+7 5
+
+3 0
+
+2 1
+
+Determine c11 ,c23 (the elements of matrix C)
+
+11 = 2
+
+1
+
+-7 5
+
+= -9
+
+23 = -3
+
+4
+
+2 1
+
+= (-3 × 2) + (4 × 1) = -2
+
+Systems of Linear Equations
+
+Important Slide
+
+A system of m linear equations in n variables as follows
+
+a11x1 ++ a1n xn = b1  
+am1x1 ++ amnxn = bm
+
+Let
+
+ a11  a1n 
+
+ x1 
+
+ b1 
+
+A =     , X =   , and B =   
+
+am1  amn 
+
+xn 
+
+bm 
+
+With the multiplication method of matrices, we can write the system of equations in the matrix form
+
+AX = B
+
+Tutorial 1
+
+Important Slide
+
+Check the below three linear equations, write the following
+
+equations in matrix form:
+
+x1 - 2x2 + 4x3 = 12 2x1 - x2 + 5x3 = 18 - x1 + 3x2 - 3x3 = -8
+
+ a11  A=  
+am1 
+What is A, X and B?
+
+a1n 
+
+ x1 
+
+ b1 
+
+ , X =   , and B =   
+
+amn 
+
+xn 
+
+bm 
+
+A is a square matrix. X and B are known as column vectors. X is the
+
+input vector, while B is the output vector.
+
+1 -2 4 A = 2 -1 5
+-1 3 -3
+
+1 X = 2
+3
+
+12 B = 18
+-8
+
+Size of a Product Matrix
+
+Important Slide
+
+If A is an m  r matrix and B is an r  n matrix, then AB will be an m  n matrix.
+
+A mr
+
+B
+
+= AB
+
+rn mn
+
+If A is a 5  6 matrix and B is a 6  7 matrix. What is the size of AB if it exists? How about BA?
+
+Because A has six columns and B has six rows. Thus AB exits. And AB will be a 5  7 matrix.
+BA does not exist because ... check slide 8
+
+Section 2
+
+Matrix Operations
+
+15
+
+Special Matrices
+
+Definition
+A zero matrix is a matrix in which all the elements are zeros. A diagonal matrix is a square matrix in which all the elements not on the main diagonal are zeros. An identity matrix is a diagonal matrix in which every diagonal element is 1.
+
+000
+
+0 =
+
+0 
+
+0 
+
+ 
+
+0 
+
+000
+
+
+
+11 0  0
+
+=
+
+0 
+
+22  
+
+0 
+
+0 0  
+
+100
+
+ =
+
+0 
+
+1 
+
+ 
+
+0 
+
+001
+
+zero matrix
+
+Diagonal matrix
+
+identity matrix
+
+Theorem 1
+
+Let A be m  n matrix and Omn be the zero m  n matrix. Let B be an n  n square matrix. On and In be the zero and identity n  n matrices. Then
+A + Omn = Omn + A = A BOn = OnB = On BIn = InB = B
+
+Example 8
+
+Let
+
+A
+
+=
+
+2 4
+
+1 5
+
+- 3 8
+
+and
+
+B
+
+=
+
+2 - 3
+
+41.
+
+2 1 -3 0 0 0 2 1 -3
+
+A+
+
+O23
+
+=
+
+
+4
+
+5
+
++
+
+=
+
+8 0 0 0 4 5
+
+=A 8
+
+ 2 10 0 0 0 BO2 = - 3 30 0 = 0 0 = O2
+
+ 2 11 0  2 1
+
+BI2
+
+=
+
+
+-
+
+3
+
+
+40
+
+= 1 -3
+
+=B 4
+
+Algebraic Properties of Matrix Operations
+
+Theorem 2 ­ Part A
+
+Let A, B, and C be matrices and a, b, and c be scalars. Assume that the size of the matrices are such that the operations can be performed.
+
+Properties of Matrix Addition and scalar Multiplication
+
+1. A + B = B + A
+
+Commutative property of addition
+
+2. A + (B + C) = (A + B) + C Associative property of addition
+
+3. A + O = O + A = A
+
+(where O is the zero matrix)
+
+4. c(A + B) = cA + cB
+
+Distributive property of addition
+
+5. (a + b)C = aC + bC
+
+Distributive property of addition
+
+6. (ab)C = a(bC)
+
+Example 9
+
+Let
+
+A
+
+=
+
+1 - 4
+
+53,
+
+B
+
+=
+
+3 8
+
+-
+
+71,
+
+and
+
+C
+
+=
+
+0 5
+
+--21.
+
+A+B+C =
+
+1 - 4
+
+3 5
+
++
+
+3 8
+
+-
+
+7 1
+
++
+
+0 5
+
+- 2 -1
+
+=
+
+ -
+
+1+ 4+
+
+3 8
+
++ +
+
+0 5
+
+3 - 7 - 2 5 +1-1
+
+=
+
+4 9
+
+- 65.
+
+Proof of Theorem 2 (A+B=B+A)
+
+Consider the (i,j)th elements of matrices A+B and B+A: ( A + B)ij = aij + bij = bij + aij = (B + A)ij.  A+B=B+A
+
+Algebraic Properties of Matrix Operations
+
+Theorem 2 ­ Part B
+
+Let A, B, and C be matrices and a, b, and c be scalars. Assume that the size of the matrices are such that the operations can be performed.
+
+Properties of Matrix Multiplication
+
+1. A(BC) = (AB)C
+
+Associative property of multiplication
+
+2. A(B + C) = AB + AC
+
+Distributive property of multiplication
+
+3. (A + B)C = AC + BC
+
+Distributive property of multiplication
+
+4. AIn = InA = A
+
+(where In is the appropriate identity matrix)
+
+5. c(AB) = (cA)B = A(cB)
+
+Note: AB BA in general. Multiplication of matrices is not
+commutative.
+
+Example 10
+
+Let
+
+A
+
+=
+
+1 3
+
+-21,
+
+B
+
+=
+
+0 -1
+
+1 0
+
+-
+
+23,
+
+and
+
+C
+
+=
+
+ 4 -1.  0
+
+Compute ABC.
+
+Solution.
+
+Which method is better?
+
+(1) (AB)C
+
+Count the number of multiplications.
+
+AB
+
+=
+
+1 3
+
+2 0 -1-1
+
+1 0
+
+-
+
+3 2
+
+=
+
+- 
+
+2 1
+
+1 3
+
+-111.
+
+(
+
+AB
+
+)C
+
+=
+
+- 
+
+2 1
+
+1 3
+
+-1 11
+
+ 4 -1  0
+
+=
+
+- 
+
+91.
+
+(2) A(BC)
+
+26+32 =12+6=18
+
+BC
+
+=
+
+0 -1
+
+1 0
+
+3 2
+
+ 4 -1  0
+
+=
+
+ -1 - 4
+
+A(BC
+
+)
+
+=
+
+1 3
+
+2 -1 -1- 4
+
+=
+
+- 
+
+91.
+
+32+22 =6+4=10
+ A(BC) is better.
+
+Caution
+
+In algebra we know that the following cancellation laws apply. If ab = ac and a  0 then b = c. If pq = 0 then p = 0 or q = 0.
+However the corresponding results are not true for matrices. AB = AC does not imply that B = C. PQ = O does not imply that P = O or Q = O.
+
+Example 11
+
+(1)
+
+Consider
+
+t he
+
+matrices
+
+A
+
+=
+
+1 2
+
+24,
+
+B
+
+=
+
+-1
+
+ 
+
+2
+
+12,
+
+and
+
+C
+
+=
+
+- 3
+
+ 
+
+3
+
+-82.
+
+Observe
+
+that
+
+AB
+
+=
+
+AC
+
+=
+
+3 6
+
+4 8,
+
+but
+
+B
+
+
+
+C.
+
+(2)
+
+Consider
+
+t he
+
+matrices
+
+P
+
+=
+
+ -
+
+1 2
+
+-
+
+2 4,
+
+and
+
+Q
+
+=
+
+2 1
+
+- 6 - 3.
+
+Observe that PQ = O, but P  O and Q  O.
+
+Powers of Matrices
+Definition
+If A is a square matrix, then
+Ak =  AAA
+k times
+Theorem 3 If A is an n  n square matrix and r and s are non-negative integers, then 1. ArAs = Ar+s. 2. (Ar)s = Ars. 3. A0 = In (by definition)
+
+More Matrix Operations
+
+Example 12 Solution
+
+1 If A = -1
+
+-
+
+2 0,
+
+compute
+
+A4.
+
+A2
+
+=
+
+1 -1
+
+- 2  1 0 -1
+
+- 2  3 0 = -1
+
+- 2 2
+
+A4
+
+=
+
+3 -1
+
+- 2  3 2 -1
+
+-
+
+2 2
+
+=
+
+ 11 - 5
+
+-106.
+
+Example 13 Simplify the following matrix expression.
+A( A + 2B) + 3B(2A - B) - A2 + 7B2 - 5AB Solution
+A( A + 2B) + 3B(2A - B) - A2 + 7B2 - 5AB = A2 + 2AB + 6BA - 3B2 - A2 + 7B2 - 5AB = -3AB + 6BA + 4B2 We cannot add the two matrices
+
+Transpose of Matrices
+
+Definition
+The transpose of a matrix A, denoted At, is the matrix whose columns are the rows of the given matrix A.
+i.e., A: m n  At : n m, (At )ij = Aji i, j.
+
+Example 14
+
+A
+
+=
+
+ -
+
+2 8
+
+70,
+
+B
+
+=
+
+1 4
+
+2 5
+
+- 76, and C = -1
+
+3
+
+4.
+
+At
+
+=
+
+2 7
+
+- 8 0
+
+ 1 4 Bt =  2 5
+- 7 6
+
+-1 Ct =  3.
+ 4
+
+Theorem 4: Properties of Transpose
+
+Let A and B be matrices and c be a scalar. Assume that the sizes of the matrices are such that the operations can be performed.
+
+1. (A + B)t = At + Bt
+
+Transpose of a sum
+
+2. (cA)t = cAt
+
+Transpose of a scalar multiple
+
+3. (AB)t = BtAt
+
+Transpose of a product
+
+4. (At)t = A
+
+Section 3
+
+Inverse of a Matrix
+
+27
+
+The Inverse of a Matrix
+
+Important Slide
+
+Definition
+
+Let A be an n  n matrix. If a matrix B can be found such that
+
+AB = BA = In, then A is said to be invertible and B is called the inverse of A. If such a matrix B does not exist, then A has no
+inverse. (denote B = A-1, and A-k=(A-1)k )
+
+Example 15
+
+Prove
+
+that
+
+the
+
+matrix
+
+A
+
+=
+
+1 3
+
+Proof
+
+2 4
+
+has inverse
+
+- 2 B= 3
+ 2
+
+1
+
+-
+
+1 2
+
+. 
+
+AB
+
+=
+
+1 3
+
+2- 2
+
+4 
+
+3 2
+
+-
+
+1
+
+1 2
+
+
+
+=
+
+1 0
+
+0 1
+
+=
+
+I
+
+2
+
+BA
+
+=
+
+- 
+
+2
+3
+2
+
+-
+
+1
+
+1 2
+
+
+
+1 3
+
+2 4
+
+=
+
+1 0
+
+0 1
+
+=
+
+I2
+
+Thus AB = BA = I2, proving that the matrix A has inverse B.
+
+Theorem 5
+The inverse of an invertible matrix is unique.
+Proof
+Let B and C be inverses of A. Thus AB = BA = In, and AC = CA = In. Multiply both sides of the equation AB = In by C.
+C(AB) = CIn (CA)B = C Theorem 2
+InB = C B=C Thus an invertible matrix has only one inverse.
+
+Gauss-Jordan Elimination for finding the Inverse of a Matrix
+Let A be an n  n matrix. 1. Adjoin the identity n  n matrix In to A to form the matrix
+[A : In]. 2. Compute the reduced echelon form of [A : In].
+If the reduced echelon form is of the type [In : B], then B is the inverse of A. If the reduced echelon form is not of the type [In : B], in that the first n  n submatrix is not In, then A has no inverse.
+An n  n matrix A is invertible if and only if its reduced echelon form is In.
+
+Example 16
+
+ 1 -1 - 2
+
+Determine the inverse of the matrix A =  2 - 3 - 5
+
+Solution
+
+-1 3 5
+
+ 1 -1 - 2 1 0 0 
+
+1 -1 - 2 1 0 0
+
+[ A : I3] =  2 - 3 - 5 0 1 0 R2 + (-2) R10 -1 -1 - 2 1 0
+
+-1 3 5 0 0 1 R3 + R1 0 2 3 1 0 1
+
+ 1 -1 - 2 1 0 0 (-1)R2 0 1 1 2 -1 0
+
+ R1+ R2
+
+1 0 -1 0 1 1
+
+3 -1 0 2 -1 0
+
+0 2 3 1 0 1 R3 + (-2)R2 0 0 1 - 3 2 1
+
+ 1 0 0 0 1 0 R1+ R3 0 1 0 5 - 3 -1 R2 + (-1)R3 0 0 1 - 3 2 1
+
+ 0 1 1 Thus, A-1 =  5 - 3 -1.
+- 3 2 1
+
+Example 17
+
+Determine the inverse of the following matrix, if it exist.
+
+Solution
+
+1 1 5 A = 1 2 7
+2 -1 4
+
+1 1 5 1 0 0Solution 1 1 5 1 0 0 [ A : I3] = 1 2 7 0 1 0 R2 + (-1)R10 1 2 -1 1 0
+2 -1 4 0 0 1 R3 + (-2)R10 - 3 - 6 - 2 0 1
+
+ 1 0 3 2 -1 0 R1 + (-1)R2 0 1 2 -1 1 0
+R3 + 3R2 0 0 0 - 5 3 1
+
+There is no need to proceed further.
+The reduced echelon form cannot have a one in the (3, 3) location.
+The reduced echelon form cannot be of the form [In : B]. Thus A­1 does not exist.
+
+Properties of Matrix Inverse
+
+Let A and B be invertible matrices and c a nonzero scalar, Then
+
+1. ( A-1)-1 = A 2. (cA)-1 = 1 A-1
+c 3. ( AB )-1 = B-1A-1
+
+4. ( An )-1 = ( A-1)n 5. ( At )-1 = ( A-1)t
+
+Proof
+
+1. By definition, AA-1=A-1A=I.
+
+2.
+
+( cA)(
+
+1 c
+
+A-1)
+
+=
+
+I
+
+=
+
+(1c
+
+A-1)(cA)
+
+3. ( AB)(B-1A-1) = A(BB-1) A-1 = AA-1 = I = (B-1A-1)( AB)
+
+4. An ( A-1)n =  A A  A-1 A-1 = I = ( A-1)n An
+n times n times
+5. AA-1 = I , ( AA-1)t = ( A-1)t At = I ,
+
+A-1A = I , ( A-1A)t = At ( A-1)t = I ,
+
+Example 18
+
+If
+
+A
+
+=
+
+4 3
+
+11, then it can be shown that
+
+A-1
+
+=
+
+ -
+
+1 3
+
+-41. Use this
+
+information to compute ( At )-1.
+
+Solution
+
+t
+
+( At )-1
+
+= (A-1)t
+
+=
+
+1 -3
+
+-1 4
+
+=
+
+1 -1
+
+-43.
+
+Theorem 6
+
+Important Slide
+
+Let AX = B be a system of n linear equations in n variables. If A­1 exists, the solution is unique and is given by X = A­1B.
+Proof (X = A­1B is a solution.) Substitute X = A­1B into the matrix equation.
+AX = A(A­1B) = (AA­1)B = In B = B.
+(The solution is unique.) Let Y be any solution, thus AY = B. Multiplying both sides of this equation by A­1 gives
+A­1A Y= A­1B In Y= A­1B Y = A­1B. Then Y=X .
+
+Example 19 (Use the inverse of a matrix)
+
+x1 - x2 - 2x3 = 1 Solve the system of equations 2x1 - 3x2 - 5x3 = 3
+
+Solution
+
+- x1 + 3x2 + 5x3 = -2
+
+This system can be written in the following matrix form:
+
+ 1 -1 - 2 x1   1
+
+2 -1
+
+-3 3
+
+-
+
+5 5
+
+ 
+
+x2 x3
+
+ 
+
+=
+
+ -
+
+3 2
+
+If the matrix of coefficients is invertible, the unique solution is
+
+ x1   1 -1 - 2-1  1
+
+ 
+
+x2 x3
+
+ 
+
+=
+
+2 -1
+
+-3 3
+
+- 5  3 5 - 2
+
+This inverse has already been found in Example 16. We get
+
+ x1   0 1 1 1  1
+
+ 
+
+x2 x3
+
+ 
+
+=
+
+ -
+
+5 3
+
+-3 2
+
+-1 3 = - 2 1- 2  1
+
+The unique solution is x1 = 1, x2 = -2, x3 = 1.
+
+Example 20
+
+If
+
+A
+
+=
+
+a c
+
+b d
+
+  
+
+,
+
+show
+
+that
+
+A-1
+
+=
+
+(ad
+
+1 -
+
+bc)
+
+d - c
+
+- b
+
+a
+
+. 
+
+Step 1:
+
+SStoelpu2t:ion
+
+determinant
+
+Section 4
+
+Determinant
+
+38
+
+Introduction to Determinants
+
+Important Slide
+
+Definition
+
+The determinant of a 2  2 matrix A is denoted |A| and is given
+
+by
+
+a11 a21
+
+a12 a22
+
+= a11a22 - a12a21
+
+Observe that the determinant of a 2  2 matrix is given by the
+
+difference of the products of the two diagonals of the matrix.
+
+The notation det(A) is also used for the determinant of A.
+
+Example 1
+
+A
+
+=
+
+ -
+
+2 3
+
+4 1
+
+det( A)
+
+=
+
+2 -3
+
+4 1
+
+=
+
+(2 1)
+
+-
+
+(4
+
+
+
+(-3))
+
+=
+
+2
+
++12
+
+=
+
+14
+
+39
+
+Computing Determinants of 2  2 and 3  3 Matrices
+
+A
+
+=
+
+ a11 a21
+
+a12  a22 
+
+ A = a11a22 - a12a21
+
+ a11 a12 a13 
+
+ a11 a12 a13  a11 a12
+
+A = aa2311
+
+a22 a32
+
+a23 a33
+
+ 
+
+ aa2311
+
+a22 a32
+
+a23 a33
+
+ 
+
+a21 a31
+
+a22 a32
+
+ A = a11a22a33 + a12a23a31 + a13a21a32 (diagonal products from left to right) - a13a22a31 - a11a23a32 - a12a21a33 (diagonal products from right to left)
+
+40
+
+Example 21
+1 -2 4 Evaluation the determinant of -1 2 - 5
+2 - 2 11 Solution
+1 -2 4 = 1 -2 4 -1 2 - 5 R2 + R1 0 0 -1
+2 - 2 11 R3 + (-2)R1 0 2 3 1 -2 4
+= (-1) 0 2 3
+R2  R3 0 0 -1
+= (-1)1 2(-1) = 2
+41
+
+Theorem 7
+A square matrix A is invertible if and only if |A|  0. Proof () Assume that A is invertible.
+ AA­1 = In.  |AA­1| = |In|.  |A||A­1| = 1  |A|  0. () Theorem 7 tells us that if |A|  0, then A is invertible.
+A­1 exists if and only if |A|  0.
+42
+
+Example 22
+
+Use a determinant to find out which of the following matrices are
+
+invertible.
+
+A
+
+=
+
+1 3
+
+-1 2
+
+B
+
+=
+
+4 2
+
+2 1
+
+2 C= 4
+-1
+
+4 12 0
+
+- 3 - 7
+1
+
+1 D = -1
+ 2
+
+2 1 8
+
+-1 2 0
+
+Solution |A| = 5  0. A is invertible.
+
+|B| = 0. B is singular. The inverse does not exist.
+
+|C| = 0. C is singular. The inverse does not exist.
+
+|D| = 2  0. D is invertible.
+
+Key learning: If the determinant is zero (singular), it does not have an inverse. If it is non-zero, the inverse exists.
+
+General forms of determinants, cofactors, adjoint are not covered in
+
+COMP1016. Further concepts of determinants lead to advanced topics such
+
+as eigenvalues, eigenvectors, and matrix decompositions.
+
+43
+
+Lecture 11 Summary (Matrix Section)
+· Addition, Subtraction and Scalar Multiplication of Matrix · Multiplication of Two Matrices C = AB (ONLY exist if the
+number of columns in matrix A be the same as the number of rows in matrix B) · Theorem 1: Matrix operation involving zero and identity matrix · Theorem 2: Algebraic Properties of Matrix · Theorem 3: Power of Matrix · Theorem 4: Transpose of Matrix · Theorem 5 and 6: Inverse Matrix
+44
+
+Summary of Determinant section
+
+[A][X]= [B]
+
+Consistent System
+
+|A| = 0
+Inconsistent System
+
+|A|  0
+Unique solution
+
+|A| = 0
+Many /Infinite solutions
+
+(1) If |A|  0, there is a unique solution. (2) If |A| = 0 (also known as singular ), there may be infinite solutions or no solution.
+
+Tutorial 2
+
+Q1.
+
+If  =
+
+2 -1
+
+-2 2
+
+,
+
+compute 3.
+
+Q2. A and B are two matrices. Simplify the following matrix expression. 2( + )2+2 + 
+
+Tutorial 2
+Q3. Check if AB=BA Q4.
+Determine if M is invertible. If it is, find -1
+
+Tutorial 3
+21 + 2 + 3 = 5
+Solve the system of equations 1 + 22 + 3 = 3
+1 + 2 + 23 = -2
+Consider the matrix form, AX = B
+211  = 1 2 1
+112
+Solve it using the inverse of matrix A
+Take note that if the matrix is invertible, it implies that only one unique solution exist.
+
+Tutorial 4
+Evaluate the determinant of A,
+
+211  = 1 2 1
+112
+
+Determine if the matrix, A is invertible or singular. Solution
+
+Solution:
+
+Det(A) = 2 * 2 * 2 + 1 * 1 * 1 + 1 * 1 * 1 ­ 1 * 2 * 1 ­ 1 * 1 * 2­1*1*2=4
+
+Det(A) is not equal to 0, hence, Matrix A is invertible.
+
+Tutorial 2 Solution
+
+Q1.
+
+If  =
+
+2 -1
+
+-2 2
+
+,
+
+compute S3.olution
+
+Solution
+
+2 =
+
+2 -1
+
+-2 2
+
+2 -1
+
+-2 2
+
+=
+
+6 -4
+
+-8 6
+
+3 =
+
+6 -4
+
+-8 6
+
+2 -1
+
+-2 2
+
+=
+
+20 -14
+
+-28 20
+
+.
+
+Q2. A and B are two matrices. Simplify the following matrix expression.
+
+2( + )2+2 + 
+
+Solution
+
+2 2 +  +  + 2 + 2 +  = 22 + 2 + 2 + 22 + 2 + 
+= 22 + 4 + 3 + 22
+
+Tutorial 2 Solution
+
+· Q3.
+
+Solution
+
+Thus, AB  BA · Q4.
+
+Tutorial 2 Solution
+Solution
+
+Tutorial 3 Solution
+
+21 + 2 + 3 = 5
+Solve the system of equations 1 + 22 + 3 = 3
+1 + 2 + 23 = -2
+
+Solution
+
+This system can be written inSothluetifoonllowing matrix form:
+
+2 1 1 1
+
+5
+
+1 2 1 2 = 3
+
+1 1 2 3 -2
+
+If the matrix of coefficients is invertible, the unique solution is
+
+1
+
+2 1 1 -1 5
+
+2 = 1 2 1
+
+3
+
+3 1 1 2 -2
+
+1
+
+3 -1 -1 1
+
+14
+
+2 = -1 3 -1 3 = 6
+
+3 -1 -1 3 -2 -14
+
+The unique solution is 1 = 14, 2 = 6, 3 = -14.
+
+

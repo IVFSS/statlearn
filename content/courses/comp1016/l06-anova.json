@@ -1,0 +1,1046 @@
+{
+  "slug": "l06-anova",
+  "title": "ANOVA",
+  "lectureNumber": "L06",
+  "unit": "Hypothesis Testing",
+  "order": 6,
+  "estimatedMinutes": 45,
+  "prerequisiteKnowledge": [
+    "Hypothesis testing",
+    "F-distribution",
+    "t-tests",
+    "Variance and sum of squares"
+  ],
+  "learningObjectives": [
+    "Understand the basic concepts of experimental design",
+    "Use one-way analysis of variance to test for differences among the means of several populations",
+    "Use two-way analysis of variance and interpret the interaction effect"
+  ],
+  "formulas": [
+    {
+      "asciimath": "SST = sum_(j=1)^c sum_(i=1)^(n_j) (X_(ij) - bar(bar(X)))^2",
+      "label": "Total Sum of Squares (SST)",
+      "plainEnglish": "Total variation of all observations around the grand mean. SST = SSA + SSW.",
+      "variables": [
+        {
+          "symbol": "c",
+          "name": "Number of groups",
+          "description": "Number of treatment levels being compared."
+        },
+        {
+          "symbol": "n_j",
+          "name": "Group sample size",
+          "description": "Number of observations in group j."
+        },
+        {
+          "symbol": "X_(ij)",
+          "name": "Observation i in group j",
+          "description": "Individual data point."
+        },
+        {
+          "symbol": "bar(bar(X))",
+          "name": "Grand mean",
+          "description": "Mean of all observations across all groups."
+        }
+      ]
+    },
+    {
+      "asciimath": "SSA = sum_(j=1)^c n_j (bar(X)_j - bar(bar(X)))^2",
+      "label": "Among-Group Sum of Squares (SSA)",
+      "plainEnglish": "Variability attributed to differences between group means. Quantifies how much group means differ from the grand mean. Also called Between-Group Sum of Squares.",
+      "variables": [
+        {
+          "symbol": "bar(X)_j",
+          "name": "Group mean",
+          "description": "Mean of observations in group j."
+        }
+      ]
+    },
+    {
+      "asciimath": "SSW = sum_(j=1)^c sum_(i=1)^(n_j) (X_(ij) - bar(X)_j)^2",
+      "label": "Within-Group Sum of Squares (SSW)",
+      "plainEnglish": "Variability within each group — natural variation among observations that share the same treatment. Also called Error Sum of Squares.",
+      "variables": []
+    },
+    {
+      "asciimath": "MSA = (SSA)/(c-1)",
+      "label": "Mean Square Among (MSA)",
+      "plainEnglish": "Average among-group variance, obtained by dividing SSA by its degrees of freedom (c-1).",
+      "variables": [
+        {
+          "symbol": "c",
+          "name": "Number of groups",
+          "description": "Number of treatment levels."
+        }
+      ]
+    },
+    {
+      "asciimath": "MSW = (SSW)/(n-c)",
+      "label": "Mean Square Within (MSW)",
+      "plainEnglish": "Average within-group variance, obtained by dividing SSW by its degrees of freedom (n-c).",
+      "variables": [
+        {
+          "symbol": "n",
+          "name": "Total sample size",
+          "description": "Sum of all group sample sizes."
+        }
+      ]
+    },
+    {
+      "asciimath": "MST = (SST)/(n-1)",
+      "label": "Mean Square Total (MST)",
+      "plainEnglish": "Total mean square, obtained by dividing SST by its degrees of freedom (n-1).",
+      "variables": []
+    },
+    {
+      "asciimath": "F_(STAT) = (MSA)/(MSW)",
+      "label": "F Test Statistic (One-Way ANOVA)",
+      "plainEnglish": "Compares among-group variance (Signal) to within-group variance (Noise). A large F indicates the group means are significantly different.",
+      "variables": [
+        {
+          "symbol": "MSA",
+          "name": "Mean Square Among",
+          "description": "Among-group variance estimate (Signal)."
+        },
+        {
+          "symbol": "MSW",
+          "name": "Mean Square Within",
+          "description": "Within-group variance estimate (Noise)."
+        }
+      ]
+    },
+    {
+      "asciimath": "SST = sum_(i=1)^r sum_(j=1)^c sum_(k=1)^(n') (X_(ijk) - bar(bar(X)))^2",
+      "label": "Total Sum of Squares (Two-Way ANOVA) [Reference Only]",
+      "plainEnglish": "Total variation in two-way ANOVA.",
+      "variables": [
+        {
+          "symbol": "r",
+          "name": "Levels of Factor A",
+          "description": "Number of levels of factor A."
+        },
+        {
+          "symbol": "c",
+          "name": "Levels of Factor B",
+          "description": "Number of levels of factor B."
+        },
+        {
+          "symbol": "n'",
+          "name": "Replications per cell",
+          "description": "Number of replications for each cell."
+        },
+        {
+          "symbol": "X_(ijk)",
+          "name": "Observation",
+          "description": "Value of the kth observation of level i of factor A and level j of factor B."
+        }
+      ]
+    },
+    {
+      "asciimath": "SSA = cn' sum_(i=1)^r (bar(X)_(i..) - bar(bar(X)))^2",
+      "label": "Factor A Variation [Reference Only]",
+      "plainEnglish": "Variation due to Factor A in two-way ANOVA.",
+      "variables": [
+        {
+          "symbol": "bar(X)_(i..)",
+          "name": "Mean of ith level of Factor A",
+          "description": "Mean of all observations at level i of factor A."
+        }
+      ]
+    },
+    {
+      "asciimath": "SSB = rn' sum_(j=1)^c (bar(X)_(.j.) - bar(bar(X)))^2",
+      "label": "Factor B Variation [Reference Only]",
+      "plainEnglish": "Variation due to Factor B in two-way ANOVA.",
+      "variables": [
+        {
+          "symbol": "bar(X)_(.j.)",
+          "name": "Mean of jth level of Factor B",
+          "description": "Mean of all observations at level j of factor B."
+        }
+      ]
+    },
+    {
+      "asciimath": "SSAB = n' sum_(i=1)^r sum_(j=1)^c (bar(X)_(ij.) - bar(X)_(i..) - bar(X)_(.j.) + bar(bar(X)))^2",
+      "label": "Interaction Variation [Reference Only]",
+      "plainEnglish": "Variation due to interaction between Factor A and Factor B.",
+      "variables": [
+        {
+          "symbol": "bar(X)_(ij.)",
+          "name": "Mean of cell ij",
+          "description": "Mean of observations in cell (i,j)."
+        }
+      ]
+    },
+    {
+      "asciimath": "SSE = sum_(i=1)^r sum_(j=1)^c sum_(k=1)^(n') (X_(ijk) - bar(X)_(ij.))^2",
+      "label": "Error Sum of Squares [Reference Only]",
+      "plainEnglish": "Random variation (error) in two-way ANOVA.",
+      "variables": []
+    },
+    {
+      "asciimath": "MSA = (SSA)/(r-1)",
+      "label": "Mean Square Factor A [Reference Only]",
+      "plainEnglish": "Mean square for Factor A.",
+      "variables": []
+    },
+    {
+      "asciimath": "MSB = (SSB)/(c-1)",
+      "label": "Mean Square Factor B [Reference Only]",
+      "plainEnglish": "Mean square for Factor B.",
+      "variables": []
+    },
+    {
+      "asciimath": "MSAB = (SSAB)/((r-1)(c-1))",
+      "label": "Mean Square Interaction [Reference Only]",
+      "plainEnglish": "Mean square for the interaction between Factor A and Factor B.",
+      "variables": []
+    },
+    {
+      "asciimath": "MSE = (SSE)/(rc(n'-1))",
+      "label": "Mean Square Error [Reference Only]",
+      "plainEnglish": "Mean square error in two-way ANOVA.",
+      "variables": []
+    },
+    {
+      "asciimath": "F_A = (MSA)/(MSE)",
+      "label": "F Test for Factor A [Reference Only]",
+      "plainEnglish": "F statistic for testing the effect of Factor A.",
+      "variables": []
+    },
+    {
+      "asciimath": "F_B = (MSB)/(MSE)",
+      "label": "F Test for Factor B [Reference Only]",
+      "plainEnglish": "F statistic for testing the effect of Factor B.",
+      "variables": []
+    },
+    {
+      "asciimath": "F_AB = (MSAB)/(MSE)",
+      "label": "F Test for Interaction [Reference Only]",
+      "plainEnglish": "F statistic for testing the interaction between Factor A and Factor B.",
+      "variables": []
+    }
+  ],
+  "sections": [
+    {
+      "type": "heading",
+      "text": "Lecture Overview",
+      "level": 2
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Section",
+        "Topics"
+      ],
+      "rows": [
+        [
+          "1. Experimental Design",
+          "Experiments, treatments, factors, and groups"
+        ],
+        [
+          "2. One-Way ANOVA",
+          "SST, SSA, SSW, MSA, MSW, F-test for comparing 3+ means"
+        ],
+        [
+          "3. Two-Way ANOVA (Reference)",
+          "Factor A, Factor B, Interaction, F-tests (calculation not required)"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Section 1: Basic of Experiment Design",
+      "level": 2
+    },
+    {
+      "type": "prose",
+      "content": "An experiment is a procedure carried out to investigate cause-and-effect relationships. For example, test if a new treatment can cure a disease. Experiments rely on sample data to test the null hypothesis."
+    },
+    {
+      "type": "definition",
+      "term": "Null Hypothesis",
+      "content": "The null hypothesis is the statement subjected to a statistical test in an experiment. H0: `mu_i = mu_j` — all population means are equal (no factor effect).",
+      "examples": []
+    },
+    {
+      "type": "definition",
+      "term": "Alternative Hypothesis",
+      "content": "The alternative hypothesis is the hypothesis if the null hypothesis is rejected. H1: `mu_i != mu_j` — at least one population mean is different (factor effect exists).",
+      "examples": []
+    },
+    {
+      "type": "heading",
+      "text": "Experiment Design (Cause-and-Effect)",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "This experiment has two factors (known as independent variables) — dosage and gender. The dosage factor has three levels (0 mg, 50 mg, and 100 mg), and the gender factor has two levels (male and female). Six treatment groups are defined. The dependent variable is total cholesterol level. One independent variable is dosage, and since some drugs affect men and women differently, the researchers include a second independent variable — gender."
+    },
+    {
+      "type": "table",
+      "title": "Treatment Groups: Dosage * Gender",
+      "headers": [
+        "Gender",
+        "0 mg",
+        "50 mg",
+        "100 mg"
+      ],
+      "rows": [
+        [
+          "Male",
+          "Group 1",
+          "Group 2",
+          "Group 3"
+        ],
+        [
+          "Female",
+          "Group 4",
+          "Group 5",
+          "Group 6"
+        ]
+      ],
+      "caption": "Six treatment groups defined by two factors: dosage (3 levels) and gender (2 levels). The dependent variable is total cholesterol level."
+    },
+    {
+      "type": "prose",
+      "content": "In some cases, experiments measure the level of 'dependent variables' to determine if the factors (independent variables) could be the cause(s) on the effect (dependent variable). In the case of only one factor, we use ONE-WAY ANOVA to examine the 'cause-and-effect' relationship, i.e. whether gender has an effect on the measurement. In the case of two factors (i.e. dose and gender), we use TWO-WAY ANOVA."
+    },
+    {
+      "type": "heading",
+      "text": "Section 2: One-Way ANOVA",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Concept of ANOVA",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "ANOVA (Analysis of Variance) tests whether the means of three or more groups are equal. You control one or more factors (independent variables), each with two or more levels, and observe the effect on the dependent variable. The key question: are the group means the same?"
+    },
+    {
+      "type": "table",
+      "title": "ANOVA vs. Two Sample Test",
+      "headers": [
+        "Basis for Comparison",
+        "T-Test",
+        "ANOVA (F-Test)"
+      ],
+      "rows": [
+        [
+          "Meaning",
+          "T-test is a hypothesis test used to compare the means of two populations.",
+          "ANOVA determines if the factors (independent variables) could be the cause(s) on the effect (dependent variable)."
+        ],
+        [
+          "Test Statistic",
+          "`t_STAT = (X_1 - X_2 - (`mu_1` - `mu_2`)) / sqrt(S_p^2 * (1/n_1 + 1/n_2))`",
+          "`F_STAT = MSA/MSW`"
+        ],
+        [
+          "Purpose",
+          "Compare the means of two populations.",
+          "Compare the means of more than two populations (rarely applied to 2 populations case)."
+        ]
+      ],
+      "caption": "The t-test compares two means; ANOVA extends this to three or more groups."
+    },
+    {
+      "type": "prose",
+      "content": "One-way analysis of variance evaluates the difference among the means of three or more groups. Examples include accident rates for 1st, 2nd, and 3rd shift, and expected mileage for five brands of tires. The assumptions are: populations are normally distributed, populations have equal variances, and samples are randomly and independently drawn."
+    },
+    {
+      "type": "heading",
+      "text": "Hypotheses of One-Way ANOVA",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "H0: `mu_1 = `mu_2` = mu_3 = ... = mu_c` — all population means are equal, i.e., no factor effect (no variation in means among groups). H1: Not all of the population means are the same — at least one population mean is different, i.e., there is a factor effect. This does not mean that all population means are different (some pairs may be the same)."
+    },
+    {
+      "type": "callout",
+      "variant": "remember",
+      "title": "When the Null Hypothesis is True",
+      "content": "If H0 is true, all means are the same (no factor effect): `mu_1 = `mu_2` = mu_3`. The variation among groups and within groups both reflect only random variation, so `F ~~ 1`."
+    },
+    {
+      "type": "callout",
+      "variant": "remember",
+      "title": "When the Null Hypothesis is Not True",
+      "content": "If H0 is not true, at least one of the means is different (factor effect is present). For example, `mu_1 = `mu_2` != mu_3` or `mu_1 != `mu_2` != mu_3`. The variation among groups will be larger relative to within groups, producing a large F."
+    },
+    {
+      "type": "heading",
+      "text": "Partitioning the Variation",
+      "level": 3
+    },
+    {
+      "type": "callout",
+      "variant": "remember",
+      "title": "Variation Decomposition",
+      "content": "`SST = SSA + SSW`\n\n• SST (Total): Total variation of all observations around the grand mean.\n• SSA (Among): Variation between group means — the signal from the factor.\n• SSW (Within): Variation within each group — the noise (random error)."
+    },
+    {
+      "type": "example",
+      "title": "Example 1 — Effect of Education",
+      "steps": [
+        {
+          "label": "Problem",
+          "content": "Study the effect of 'educational qualification' on Salary. Group 1 (PG), Group 2 (UG), and Group 3 (secondary). Reference: https://datatab.net/tutorial/anova",
+          "formula": ""
+        },
+        {
+          "label": "Case A",
+          "content": "Most variance in salary CAN be explained by the factor (Education level). Variances among the groups (SSA) are Large. Variances within the groups (SSW) are Small. Conclusion: Reject Null Hypothesis. Not all the means (from all groups) are the same.",
+          "formula": ""
+        },
+        {
+          "label": "Case B",
+          "content": "Most variance in salary CANNOT be explained by the factor (Education level). Variances among the groups (SSA) are Small. Variances within the groups (SSW) are Large.",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Total Sum of Squares",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "`SST = SSA + SSW`. Where: `SST = sum sum (X_(ij) - bar(bar(X)))^2` for j=1 to c, i=1 to n_j. SST is the total sum of squares. c is the number of groups or levels. n_j is the number of observations in group j. X_ij is the ith observation from group j. `bar(bar(X))` is the grand mean (mean of all data values). Expanded form: `SST = (X_11 - bar(bar(X)))^2 + (X_12 - bar(bar(X)))^2 +`... + (X_cnc - bar(bar(X)))^2."
+    },
+    {
+      "type": "heading",
+      "text": "Among-Group Variation",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "`SSA = sum n_j(bar(X)_j - bar(bar(X)))^2` for j=1 to c. SSA is the sum of squares among groups. c is the number of groups. n_j is the sample size from group j. `bar(X)_j` is the sample mean from group j. `bar(bar(X))` is the grand mean. Expanded form: `SSA = n_1(bar(X)_1 - bar(bar(X)))^2 + n_2(bar(X)_2 - bar(bar(X)))^2 +`... + n_c(bar(X)_c - bar(bar(X)))^2. `MSA = SSA/(c-1)` is the Mean Square Among, with degrees of freedom d.f. = c-1."
+    },
+    {
+      "type": "heading",
+      "text": "Within-Group Variation",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "`SSW = sum sum (X_(ij) - bar(X)_j)^2` for j=1 to c, i=1 to n_j. SSW is the sum of squares within groups. This sums the variation within each group and then adds over all groups. Expanded form: `SSW = (X_11 - bar(X)_1)^2 + (X_12 - bar(X)_2)^2 +`... + (X_cnc - bar(X)_c)^2. `MSW = SSW/(n-c)` is the Mean Square Within, with degrees of freedom d.f. = n-c."
+    },
+    {
+      "type": "heading",
+      "text": "Obtaining the Mean Squares",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "The Mean Squares are obtained by dividing the various sum of squares by their associated degrees of freedom. `MSA = SSA/(c-1)` — Mean Square Among (d.f. = c-1). `MSW = SSW/(n-c)` — Mean Square Within (d.f. = n-c). `MST = SST/(n-1)` — Mean Square Total (d.f. = n-1)."
+    },
+    {
+      "type": "table",
+      "title": "One-Way ANOVA Table",
+      "headers": [
+        "Source of Variation",
+        "Degrees of Freedom",
+        "Sum of Squares",
+        "Mean Square (Variance)",
+        "F"
+      ],
+      "rows": [
+        [
+          "Among Groups",
+          "c - 1",
+          "SSA",
+          "MSA = SSA/(c - 1)",
+          "F_STAT = MSA/MSW"
+        ],
+        [
+          "Within Groups",
+          "n - c",
+          "SSW",
+          "MSW = SSW/(n - c)",
+          ""
+        ],
+        [
+          "Total",
+          "n - 1",
+          "SST",
+          "",
+          ""
+        ]
+      ],
+      "caption": "c = number of groups (columns). n = sum of the sample sizes from all groups. df = degrees of freedom."
+    },
+    {
+      "type": "heading",
+      "text": "One-Way ANOVA — F Test Statistic",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "H0: `mu_1 = `mu_2` = ... = mu_c`. H1: At least two population means are different. Test statistic (only two-tail test): `F_STAT = MSA/MSW`. MSA is mean squares among/between groups (Signal). MSW is mean squares within groups (Noise). The F-stat compares 'Signal' against 'Noise'. Degrees of freedom: df1 = c - 1 (c = number of groups), df2 = n - c (n = sum of sample sizes from all populations)."
+    },
+    {
+      "type": "heading",
+      "text": "Interpreting One-Way ANOVA F Statistic",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "The F statistic is the ratio of the among estimate of variance and the within estimate of variance. The ratio must always be positive. df1 = c - 1 will typically be small. df2 = n - c will typically be large. Decision Rule: Reject H0 if `F_STAT > F_alpha`, otherwise do not reject H0."
+    },
+    {
+      "type": "heading",
+      "text": "One-Way ANOVA F Test Example",
+      "level": 3
+    },
+    {
+      "type": "example",
+      "title": "Golf Club Distance Test",
+      "steps": [
+        {
+          "label": "Problem",
+          "content": "You want to see if three different golf clubs yield different distances. You randomly select five measurements from trials on an automated driving machine for each club. At the 0.05 significance level, is there a difference in mean distance?",
+          "formula": ""
+        },
+        {
+          "label": "Data",
+          "content": "Club 1: 254, 263, 241, 237, 251. Club 2: 234, 218, 235, 227, 216. Club 3: 200, 222, 197, 206, 204.",
+          "formula": ""
+        },
+        {
+          "label": "Step 1: Group & Grand Means",
+          "content": "X_bar1 = 249.2, X_bar2 = 226.0, X_bar3 = 205.8. Grand mean X̿ = 227.0. n1 = n2 = n3 = 5. n = 15. c = 3.",
+          "formula": ""
+        },
+        {
+          "label": "Step 2: SSA (Among Groups)",
+          "content": "SSA = 5(249.2 - 227)^2 + 5(226 - 227)^2 + 5(205.8 - 227)^2 = 4716.4.",
+          "formula": "SSA = sum n_j (bar(X)_j - bar(bar(X)))^2"
+        },
+        {
+          "label": "Step 3: SSW (Within Groups)",
+          "content": "SSW = (254 - 249.2)^2 + (263 - 249.2)^2 + ... + (204 - 205.8)^2 = 1119.6.",
+          "formula": "SSW = sum sum (X_(ij) - bar(X)_j)^2"
+        },
+        {
+          "label": "Step 4: Mean Squares",
+          "content": "MSA = 4716.4 / (3-1) = 2358.2. MSW = 1119.6 / (15-3) = 93.3.",
+          "formula": ""
+        },
+        {
+          "label": "Step 5: F Statistic",
+          "content": "F_STAT = MSA/MSW = 2358.2 / 93.3 = 25.275.",
+          "formula": "F_(STAT) = (MSA)/(MSW)"
+        },
+        {
+          "label": "Step 6: Decision",
+          "content": "H0: `mu_1 = `mu_2` = mu_3`. H1: `mu_j` not all equal. `alpha = 0.05.` df1 = 2, df2 = 12. Critical Value: F_0.05 = 3.89. Since F_STAT = 25.275 > 3.89, Reject H0 at `alpha = 0.05.` Conclusion: There is evidence that at least one `mu_j` differs from the rest.",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "chart",
+      "chartType": "box-plot",
+      "config": {
+        "datasets": [
+          {
+            "label": "Club 1",
+            "data": [
+              254,
+              263,
+              241,
+              237,
+              251
+            ],
+            "color": "var(--color-chart-1)"
+          },
+          {
+            "label": "Club 2",
+            "data": [
+              234,
+              218,
+              235,
+              227,
+              216
+            ],
+            "color": "var(--color-chart-2)"
+          },
+          {
+            "label": "Club 3",
+            "data": [
+              200,
+              222,
+              197,
+              206,
+              204
+            ],
+            "color": "var(--color-chart-3)"
+          }
+        ]
+      },
+      "caption": "Scatter plot of golf club distances. Club 1 mean = 249.2, Club 2 mean = 226.0, Club 3 mean = 205.8. Grand mean = 227.0."
+    },
+    {
+      "type": "table",
+      "title": "ANOVA Table — Golf Clubs Example",
+      "headers": [
+        "Source of Variation",
+        "SS",
+        "df",
+        "MS",
+        "F",
+        "P-value",
+        "F crit"
+      ],
+      "rows": [
+        [
+          "Among Groups",
+          "4716.4",
+          "2",
+          "2358.2",
+          "25.275",
+          "4.99E-05",
+          "3.89"
+        ],
+        [
+          "Within Groups",
+          "1119.6",
+          "12",
+          "93.3",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Total",
+          "5836.0",
+          "14",
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "caption": "F(2, 12) = 25.275, p = 4.99E-05. The among-group variation overwhelmingly dominates within-group variation."
+    },
+    {
+      "type": "prose",
+      "content": "Df1 = V1 = number of columns (c) - 1. Df2 = V2 = number of data fields (n) - number of columns (c)."
+    },
+    {
+      "type": "heading",
+      "text": "One-Way ANOVA Excel Output",
+      "level": 3
+    },
+    {
+      "type": "table",
+      "title": "SUMMARY — Golf Clubs",
+      "headers": [
+        "Groups",
+        "Count",
+        "Sum",
+        "Average",
+        "Variance"
+      ],
+      "rows": [
+        [
+          "Club 1",
+          "5",
+          "1246",
+          "249.2",
+          "108.2"
+        ],
+        [
+          "Club 2",
+          "5",
+          "1130",
+          "226.0",
+          "77.5"
+        ],
+        [
+          "Club 3",
+          "5",
+          "1029",
+          "205.8",
+          "94.2"
+        ]
+      ],
+      "caption": "Summary statistics from Excel output for the golf clubs example."
+    },
+    {
+      "type": "heading",
+      "text": "Section 3: Two-Way ANOVA",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Factorial Design: Two-Way ANOVA",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "Two-way ANOVA examines the effect of two factors of interest on the dependent variable. For example, percent carbonation and line speed on soft drink bottling process. It also examines the interaction between the different levels of these two factors — for example, does the effect of one particular carbonation level depend on which level the line speed is set? The assumptions are: populations are normally distributed, populations have equal variances, and independent random samples are drawn."
+    },
+    {
+      "type": "heading",
+      "text": "Two-Way ANOVA Sources of Variation",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "Two factors of interest: A and B. r = number of levels of factor A. c = number of levels of factor B. n' = number of replications for each cell. n = total number of observations in all cells, where n = (r)(c)(n'). Xijk = value of the kth observation of level i of factor A and level j of factor B."
+    },
+    {
+      "type": "prose",
+      "content": "`SST = SSA + SSB + SSAB + SSE`. SST is the Total Variation with d.f. = n-1. SSA is the Factor A Variation with d.f. = r-1. SSB is the Factor B Variation with d.f. = c-1. SSAB is the Variation due to interaction between A and B with d.f. = (r-1)(c-1). SSE is the Random variation (Error) with d.f. = rc(n'-1)."
+    },
+    {
+      "type": "callout",
+      "variant": "remember",
+      "title": "Reference Only — Two-Way ANOVA Equations",
+      "content": "The following two-way ANOVA equations, mean square calculations, F test statistics, and summary table are provided for reference only. Calculation of the interaction effect is not required in the exam."
+    },
+    {
+      "type": "heading",
+      "text": "Two-Way ANOVA Equations (Reference Only)",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "Total Variation: `SST = sum sum sum (X_(ijk) - bar(bar(X)))^2` for i=1 to r, j=1 to c, k=1 to n'. Factor A Variation: `SSA = cn' sum (bar(X)_(i..) - bar(bar(X)))^2` for i=1 to r. Factor B Variation: `SSB = rn' sum (bar(X)_(.j.) - bar(bar(X)))^2` for j=1 to c. Interaction Variation: `SSAB = n' sum sum (bar(X)_(ij.) - bar(X)_(i..) - bar(X)_(.j.) + bar(bar(X)))^2` for i=1 to r, j=1 to c. Sum of Squares Error: `SSE = sum sum sum (X_(ijk) - bar(X)_(ij.))^2` for i=1 to r, j=1 to c, k=1 to n'."
+    },
+    {
+      "type": "prose",
+      "content": "Where: `bar(bar(X)) = (sum sum sum X_(ijk)) / (rcn')` = Grand Mean. `bar(X)_(i..) = (sum sum X_(ijk)) / (cn')` = Mean of ith level of factor A (i = 1, 2, ..., r). `bar(X)_(.j.) = (sum sum X_(ijk)) / (rn')` = Mean of jth level of factor B (j = 1, 2, ..., c). `bar(X)_(ij.) = (sum X_(ijk)) / n'` = Mean of cell ij. r = number of levels of factor A. c = number of levels of factor B. n' = number of replications in each cell."
+    },
+    {
+      "type": "heading",
+      "text": "Mean Square Calculations (Reference Only)",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "`MSA = SSA/(r-1)` — Mean square factor A. `MSB = SSB/(c-1)` — Mean square factor B. `MSAB = SSAB/((r-1)(c-1))` — Mean square interaction. `MSE = SSE/(rc(n'-1))` — Mean square error."
+    },
+    {
+      "type": "heading",
+      "text": "Two-Way ANOVA: The F Test Statistics (Reference Only)",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "F Test for Factor A Effect: H0: `mu_1.. = `mu_2`.. = mu_3.. = ... = mu_r..`. H1: Not all `mu_i..` are equal. `F_STAT = MSA/MSE`. Reject H0 if `F_STAT > F_alpha`. F Test for Factor B Effect: H0: `mu_.1. = mu_.2. = mu_.3. = ... = mu_.c.`. H1: Not all `mu_.j.` are equal. `F_STAT = MSB/MSE`. Reject H0 if `F_STAT > F_alpha`. F Test for Interaction Effect: H0: the interaction of A and B is equal to zero. H1: interaction of A and B is not zero. `F_STAT = MSAB/MSE`. Reject H0 if `F_STAT > F_alpha`."
+    },
+    {
+      "type": "table",
+      "title": "Two-Way ANOVA Summary Table (Reference Only)",
+      "headers": [
+        "Source of Variation",
+        "Sum of Squares",
+        "Degrees of Freedom",
+        "Mean Squares",
+        "F"
+      ],
+      "rows": [
+        [
+          "Factor A",
+          "SSA",
+          "r - 1",
+          "MSA = SSA/(r - 1)",
+          "MSA/MSE"
+        ],
+        [
+          "Factor B",
+          "SSB",
+          "c - 1",
+          "MSB = SSB/(c - 1)",
+          "MSB/MSE"
+        ],
+        [
+          "AB (Interaction)",
+          "SSAB",
+          "(r - 1)(c - 1)",
+          "MSAB = SSAB/((r - 1)(c - 1))",
+          "MSAB/MSE"
+        ],
+        [
+          "Error",
+          "SSE",
+          "rc(n' - 1)",
+          "MSE = SSE/(rc(n' - 1))",
+          ""
+        ],
+        [
+          "Total",
+          "SST",
+          "n - 1",
+          "",
+          ""
+        ]
+      ],
+      "caption": "Two-way ANOVA summary table showing the decomposition of variance into Factor A, Factor B, Interaction, and Error components."
+    },
+    {
+      "type": "heading",
+      "text": "Features of Two-Way ANOVA F Test (Reference Only)",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "Degrees of freedom always add up: `n-1 = rc(n'-1) + (r-1) + (c-1) + (r-1)(c-1)`. Total = error + factor A + factor B + interaction. The denominators of the F Test are always the same (MSE) but the numerators are different. The sums of squares always add up: `SST = SSE + SSA + SSB + SSAB`. Total = error + factor A + factor B + interaction."
+    },
+    {
+      "type": "heading",
+      "text": "Interaction vs. No Interaction (Reference Only)",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "No interaction: line segments are parallel when plotting mean response against Factor A levels for each level of Factor B. Interaction is present: some line segments are not parallel. When lines are parallel, the effect of Factor A is the same regardless of the level of Factor B. When lines are not parallel, the effect of Factor A depends on the level of Factor B."
+    },
+    {
+      "type": "chart",
+      "chartType": "line",
+      "config": {
+        "datasets": [
+          {
+            "label": "Factor B Level 1 (No Interaction)",
+            "data": [
+              20,
+              25,
+              30
+            ],
+            "color": "var(--color-chart-1)"
+          },
+          {
+            "label": "Factor B Level 2 (No Interaction)",
+            "data": [
+              30,
+              35,
+              40
+            ],
+            "color": "var(--color-chart-2)"
+          },
+          {
+            "label": "Factor B Level 3 (No Interaction)",
+            "data": [
+              40,
+              45,
+              50
+            ],
+            "color": "var(--color-chart-3)"
+          }
+        ],
+        "xLabels": [
+          "Factor A Level 1",
+          "Factor A Level 2",
+          "Factor A Level 3"
+        ]
+      },
+      "caption": "No interaction: line segments are parallel. The effect of Factor A is the same across all levels of Factor B."
+    },
+    {
+      "type": "chart",
+      "chartType": "line",
+      "config": {
+        "datasets": [
+          {
+            "label": "Factor B Level 1 (Interaction)",
+            "data": [
+              20,
+              30,
+              35
+            ],
+            "color": "var(--color-chart-1)"
+          },
+          {
+            "label": "Factor B Level 2 (Interaction)",
+            "data": [
+              30,
+              28,
+              45
+            ],
+            "color": "var(--color-chart-2)"
+          },
+          {
+            "label": "Factor B Level 3 (Interaction)",
+            "data": [
+              40,
+              50,
+              42
+            ],
+            "color": "var(--color-chart-3)"
+          }
+        ],
+        "xLabels": [
+          "Factor A Level 1",
+          "Factor A Level 2",
+          "Factor A Level 3"
+        ]
+      },
+      "caption": "Interaction present: line segments are not parallel. The effect of Factor A depends on the level of Factor B."
+    },
+    {
+      "type": "heading",
+      "text": "Lecture Summary",
+      "level": 2
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Topic",
+        "Key Points"
+      ],
+      "rows": [
+        [
+          "One-Way ANOVA",
+          "Tests whether 3+ group means are equal. `F = MSA/MSW`."
+        ],
+        [
+          "Hypotheses",
+          "H0: all means equal. H1: at least one differs."
+        ],
+        [
+          "Variation Split",
+          "`SST = SSA + SSW`. Signal (SSA) vs Noise (SSW)."
+        ],
+        [
+          "Decision Rule",
+          "`Reject H0 if F_STAT > F_alpha with df_1 = c-1, df_2 = n-c.`"
+        ],
+        [
+          "Two-Way ANOVA",
+          "Examines two factors + interaction. `SST = SSA + SSB + SSAB + SSE`."
+        ],
+        [
+          "Interaction",
+          "Non-parallel lines in a plot indicate interaction between factors."
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Tutorial 1",
+      "level": 2
+    },
+    {
+      "type": "example",
+      "title": "Chemitech Filtration System",
+      "steps": [
+        {
+          "label": "Problem",
+          "content": "Chemitech developed a new filtration system for municipal water supplies. There are different methods that can be used to assemble the system. Chemitech has narrowed down to three methods: A, B and C and wants to determine if their outputs are equal or not. For the purpose, it selected 15 workers and then randomly assigned each of the three treatments to 5 of the workers at 0.05 level of significance.",
+          "formula": ""
+        },
+        {
+          "label": "Identify Test",
+          "content": "One-Way ANOVA — only one factor: assembly method. Cannot use two-sample t-tests because with 3 groups, doing multiple t-tests would inflate the Type I error rate.",
+          "formula": ""
+        },
+        {
+          "label": "Hypotheses",
+          "content": "",
+          "formula": "H_{0}: mu_A = mu_B = mu_C (all method means are equal)\nH_{1}: At least one method mean is different"
+        },
+        {
+          "label": "Step 1: Compute Group Means",
+          "content": "Calculate X_bar_{1}, X_bar_{2}, X_bar_{3} for each method and the overall mean X_bar.",
+          "formula": ""
+        },
+        {
+          "label": "Step 2: Sum of Squares",
+          "content": "",
+          "formula": "SST = ΣΣ(Xᵢⱼ - X_bar)^2 (total variation)\nSSA = n * Σ(X_barᵢ - X_bar)^2 (between-group variation)\nSSW = SST - SSA (within-group variation)"
+        },
+        {
+          "label": "Step 3: Mean Squares and F",
+          "content": "df_A = k - 1 = 2, df_W = N - k = 12.",
+          "formula": "MSA = SSA / (k-1)\nMSW = SSW / (N-k)\nF = MSA / MSW"
+        },
+        {
+          "label": "Step 4: Decision",
+          "content": "Compare F to F_{0}._{0}_{5},_{2},_{1}_{2} = 3.89. If F > 3.89, reject H_{0} and conclude at least one method produces different output.",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Tutorial 2",
+      "level": 2
+    },
+    {
+      "type": "example",
+      "title": "GMAT Preparation Programmes",
+      "steps": [
+        {
+          "label": "Problem",
+          "content": "A study was conducted to determine if the GMAT preparation programmes affect GMAT scores. The GMAT exam is generally taken by students from College of business, College of engineering and the College of Arts and Sciences. The test also intended to check if the student's undergraduate college affected the GMAT scores. Six students from each of the undergraduate schools are selected and two of them are randomly assigned to each preparation program, resulting in 18 students being used in the study. (at 0.05 level of significance)",
+          "formula": ""
+        },
+        {
+          "label": "Identify Test",
+          "content": "Two-Way ANOVA — two factors: preparation program and undergraduate college. This also tests for an interaction effect between the two factors.",
+          "formula": ""
+        },
+        {
+          "label": "Factor A Hypotheses (Preparation Program)",
+          "content": "",
+          "formula": "H_{0}: mu_program1 = mu_program2 = mu_program3\nH_{1}: At least one program mean is different"
+        },
+        {
+          "label": "Factor B Hypotheses (Undergraduate College)",
+          "content": "",
+          "formula": "H_{0}: mu_college1 = mu_college2 = mu_college3\nH_{1}: At least one college mean is different"
+        },
+        {
+          "label": "Interaction Hypotheses",
+          "content": "",
+          "formula": "H_{0}: No interaction between program and college\nH_{1}: There is an interaction effect"
+        },
+        {
+          "label": "Interpretation",
+          "content": "If the interaction is significant, the effect of preparation program depends on which college the student is from. In that case, main effects (program and college alone) should be interpreted with caution."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Interactive Tools",
+      "level": 2
+    },
+    {
+      "type": "interactive",
+      "toolType": "anova-simulator",
+      "config": {},
+      "caption": "Adjust group means and standard deviations to see how the F-statistic changes"
+    },
+    {
+      "type": "heading",
+      "text": "Practice Exercises",
+      "level": 2
+    },
+    {
+      "type": "exercise-ref",
+      "exerciseId": "l06-mcq-1",
+      "prompt": "Test your understanding of what ANOVA tests."
+    },
+    {
+      "type": "exercise-ref",
+      "exerciseId": "l06-numerical-1",
+      "prompt": "Make a decision about H0 given an F-statistic."
+    },
+    {
+      "type": "exercise-ref",
+      "exerciseId": "l06-formula-match-1",
+      "prompt": "Identify the F-statistic formula."
+    }
+  ]
+}

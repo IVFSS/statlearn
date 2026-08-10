@@ -1,0 +1,595 @@
+COMP1016 Mathematical Methods for
+Business Computing
+SAMPLING AND CENTRAL LIMIT THEOREM
+
+BY DR. WILSON YU 2024-25 2ND SEMESTER
+1
+
+Lecture 2 Outline
+Section 1: What is Sampling and Sampling Variability Section 2: The Sampling Distribution of a Sample Mean Section 3: The Sampling Distribution of Proportion
+Key learning outcomes: The concept of the sampling distribution The importance of the Central Limit Theorem To compute probabilities related to the sample mean and the sample proportion
+2
+
+Why Sampling?
+Sometimes we want to select a sample but find it is not possible to obtain a list of all elements in the population - unable to construct a frame for the population realistically. Selecting a sample is less time-consuming than selecting every item in the population (census). Selecting a sample is less costly than selecting every item in the population. An analysis of a sample is less cumbersome and more practical than an analysis of the entire population.
+3
+
+A Sampling Process Begins With A Sampling Frame
+The sampling frame is a listing of items that make up the population Frames are data sources such as population lists, directories, or maps Inaccurate or biased results can result if a frame excludes certain portions of the population Using different frames to generate data can lead to dissimilar conclusions
+4
+
+Types of Samples
+
+Samples
+
+Non-Probability Samples
+
+Probability Samples
+
+Judgment
+
+Convenience
+
+Simple Random
+
+Stratified
+
+Systematic
+
+Cluster
+
+5
+
+Types of Samples: Nonprobability Sample
+In a nonprobability sample, items included are chosen without regard to their probability of occurrence.  In convenience sampling, items are selected based only on the
+fact that they are easy, inexpensive, or convenient to sample.  In a judgment sample, you get the opinions of pre-selected
+experts in the subject matter.
+6
+
+Types of Samples: Probability Sample
+In a probability sample, items in the sample are chosen on the basis of known probabilities.
+Probability Samples
+
+Simple Random
+
+Systematic
+
+Stratified
+
+Cluster
+
+7
+
+Probability Sample: Simple Random Sample
+Every individual or item from the frame has an equal chance of being selected
+Selection may be with replacement (selected individual is returned to frame for possible reselection) or without replacement (selected individual isn't returned to the frame).
+Samples obtained from table of random numbers or computer random number generators.
+8
+
+Selecting a Simple Random Sample Using A Random Number Table
+
+Sampling Frame For Population With 850 Items
+
+Item Name Item #
+
+Bev R.
+
+001
+
+Ulan X.
+
+002
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+Joann P.
+
+849
+
+Paul F.
+
+850
+
+Portion Of A Random Number Table
+49280 88924 35779 00283 81163 07275 11100 02340 12860 74697 96644 89439 09893 23997 20048 49420 88872 08401
+The First 5 Items in a simple random sample
+Item # 492 Item # 808 Item # 892 -- does not exist so ignore Item # 435 Item # 779 Item # 002
+
+9
+
+Probability Sample: Systematic Sample
+Decide on sample size: n Divide frame of N individuals into groups of k individuals: k=N/n Randomly select one individual from the 1st group Select every kth individual thereafter
+
+N = 40 n=4 k = 10
+
+First Group
+
+10
+
+Probability Sample:
+Stratified Sample ()
+Divide population into two or more subgroups (called strata )
+according to some common characteristic
+A simple random sample is selected from each subgroup, with sample sizes proportional to strata sizes. Samples from subgroups are combined into one Common technique when sampling population of voters, stratifying across racial or socio-economic lines.
+Population Divided into 4 strata
+11
+
+Probability Sample Cluster Sample
+
+Population is divided into several "clusters," each representative of the population
+A simple random sample of clusters is selected
+All items in the selected clusters can be used, or items can be chosen from a cluster using another probability sampling technique
+A common application of cluster sampling involves election exit polls, where certain election districts are selected and sampled.
+
+Population divided into 16 clusters.
+
+Randomly selected clusters for sample
+12
+
+Probability Sample: Comparing Sampling Methods
+Simple random sample and Systematic sample  Simple to use  May not be a good representation of the population's
+underlying characteristics
+Stratified sample  Ensures representation of individuals across the entire
+population
+Cluster sample  More cost effective  Less efficient (need larger sample to acquire the same
+level of precision)
+13
+
+Quick Question - 1
+There are four types of Sampling: Simple random sample, Systematic sample, Stratified sample and Cluster sample In Python, we use "random" function to generate a number (mean = 10, std = 1), what type of sampling is this method?
+14
+
+Quick Question - 2
+Stratified sampling is commonly used in Census reports, what is the key reason? How to do it? Below is an example of hourly wage survey.
+15
+
+Section 1
+
+Statistics and Sampling Variability
+
+16 16
+
+Exploring Sampling Variability
+
+Consider a small population consisting of the 20 students enrolled in a class. The amount of money (in dollars) each of the 20 students spent on textbooks for the current semester is shown in the following table:
+
+Student 1 2 3 4 5 6 7
+
+Amount Spent on Books 367 358 442 361 375 395 322
+
+Student 8 9 10 11 12 13 14
+
+Amount Spent on Books 370 378 268 419 363 365 362
+
+Student 15 16 17 18 19 20
+
+Amount Spent on Books 433 284 331 259 330 423
+
+8 6 4 2 0
+250 270 290 310 330 350 370 390 410 430 450 470
+17
+
+Exploring Sampling Variability
+For this population,
+Suppose we don't know the value of the population mean, so we decide to estimate  by taking a random sample of five students and calculating  , the sample mean amount spent on textbooks. Is this a reasonable thing to do? Is the estimate that results likely to be close to the value of , the population mean?
+18
+
+Exploring Sampling Variability
+Sampling: We obtain five random numbers between 1 and 20, resulting in 17, 20, 7, 11, and 9. This results in the following sample of amounts spent on books:
+331 423 322 419 378 For this sample,
+The sample mean is larger than the population mean of $360.25 by about $15. Is this difference typical, or is this particular sample mean unusually far away from ? Taking more samples will provide additional insight.
+19
+
+Exploring Sampling Variability
+Four more random samples (Samples 2­5) from this same population are shown here. What are the observations?
+- Sampling variability (refers to the variability of the mean value) - Some samples' means are higher than population mean, some are lower. - Samples 2, 3 and 4 produced the sample mean values which are close to population mean.
+20
+
+Exploring Sampling Variability ­ WITH MORE SAMPLES
+Continuing with the experiment, we selected 45 additional random samples of size n = 5. The resulting sample means are as follows.
+21
+
+Exploring Sampling Variability ­ WITH MORE SAMPLES
+The figure shown below is a density histogram of the 50 sample means. What are the observations?
+Density histogram of  values from the 50 random samples
+Most samples resulted in values that are reasonably near  = 360.25, falling between 335 and 395. A few samples, however, produced values that were far from .
+22
+
+Exploring Sampling Variability ­ WITH MORE SAMPLES
+Density histogram of  values from the 50 random samples
+
+Scenario n=5 n = 50
+
+Accuracy
+ is not a good estimator of   is a good estimator of 
+
+Variability
+
+Distribution
+
+Unstable and hard to measure
+Can measure
+
+Cannot tell
+ looks like a normal distribution
+
+23
+
+The Sampling Distribution
+
+Section 2
+
+of Sample Mean
+
+24 24
+
+Sample Mean Sampling Distribution: Standard Error of the Mean
+Different samples of the same size from the same population will yield different sample means A measure of the variability in the mean from sample to sample is given by the Standard Error of the Mean:
+(This assumes that sampling is with replacement or sampling is without replacement from an infinite population)
+ X = n
+Note that the standard error of the mean decreases as the sample size increases
+25
+
+Sample Mean Sampling Distribution: If the Population is Normal
+If a population is normal with mean  and standard deviation , the sampling distribution of  is also normally distributed with
+
+X =  and
+
+ X = n
+
+26
+
+Sample Mean Sampling Distribution: If the Population is not Normal
+We can apply the Central Limit Theorem:  Even if the population is not normal,  ...sample means from the population will be approximately normal
+as long as the sample size is large enough.
+Properties of the sampling distribution:
+ x =  and x = n
+27
+
+Central Limit Theorem (CLT)
+
+As the
+
+sample size
+
+n
+
+gets large
+
+enough...
+
+the sampling distribution becomes almost normal regardless of shape of population
+
+
+
+Note: Sample sizes equal to or greater than 30 are often considered sufficient for the
+
+CLT to hold
+
+28
+
+How Large is Large Enough?
+For most distributions, n > 30 will give a sampling distribution that is nearly normal For fairly symmetric distributions, n > 15 For normal population distributions, the sampling distribution of the mean is always normally distributed
+29
+
+CLT holds regardless of shape of population
+
+8 6 4 2 0
+250 270 290 310 330 350 370 390 410 430 450 470
+
+The case that the population seems to
+
+
+
+be normal
+
+4 3 2 1 0
+250 270 290 310 330 350 370 390 410 430 450 470
+
+The case that the population is not
+
+
+
+normal
+
+30
+
+Z-value for Sampling Distribution of the Mean
+
+Z-value for the sampling distribution of  :
+
+Z
+
+=
+
+(X
+
+- X) X
+
+=
+
+(X
+
+- ) 
+n
+
+where:
+
+ = sample mean  = population mean  = population standard deviation n = sample size
+
+31
+
+Example 1: Determining An Interval of Sample Means (containing 95% samples)
+Find a symmetrically distributed interval around µ that will include 95% of the sample means when µ = 368,  = 15, and n = 25.
+ Since the interval contains 95% of the sample means 5% of the sample means will be outside the interval
+ Since the interval is symmetric 2.5% will be above the upper limit and 2.5% will be below the lower limit.
+ From the standardized normal table, the Z score with 2.5% (0.0250) below it is -1.96 and the Z score with 2.5% (0.0250) above it is 1.96.
+32
+
+Example 1: Determining An Interval of Sample Means (containing 95% samples)
+
+Calculating the lower limit of the interval
+
+
+
+=  + 
+
+  = 368 + (-1.96)
+
+15 = 362.12
+25
+
+Calculating the upper limit of the interval
+
+
+
+=  + 
+
+  = 368 + (1.96)
+
+15 = 373.88
+25
+
+95% of all sample means of sample size 25 are between 362.12 and 373.88
+
+33
+
+Example 2: Probability of Sample Mean
+Suppose a population has mean  = 8 and standard deviation  = 3. Suppose a random sample of size n = 36 is selected. What is the probability that the sample mean is between 7.8 and 8.2?
+34
+
+Example 2: Probability of Sample Mean
+
+Solution: Even if the population is not normally distributed, the central limit
+
+theorem can be used (n > 30) so the sampling distribution is approximately
+
+normal with mean  = 8 and standard deviation is
+
+3
+
+x =
+
+n=
+
+= 0.5 36
+
+7.8-8 X - 8.2-8 P(7.8 < X < 8.2) = P 3 36 <  n < 3 36 = P(-0.4 < Z < 0.4) = 0.3108
+
+Population
+
+Sampling
+
+Standard Normal
+
+Distribution
+
+? ??? ??
+
+???
+
+???
+
+Distribution
+Sample
+
+Distribution
+Standardize
+
+.1554 +.1554
+
+=8
+
+X
+
+7.8 X = 8 8.2
+
+
+
+-0.4
+
+0.4
+
+z = 0
+
+Z
+
+35
+
+General Properties of the Sampling Distribution of
+When random samples are selected from a population, the following are properties of the sampling distribution of
+Property 1.
+Property 2.
+
+Property 3. When the population distribution is normal, the sampling distribution of is also normal for any sample size n.
+
+Property 4. (Central Limit Theorem) When n is
+
+sufficiently large, the sampling distribution of is well
+
+approximated by a normal curve, even when the
+
+population distribution is not normal.
+
+36 36
+
+The Sampling Distribution
+
+Section 3
+
+of Proportion
+
+37 37
+
+Population Proportions
+
+ = the proportion of the population having some characteristic
+
+Sample proportion (p) provides an estimate of  population proportion :
+
+X
+
+number of items in the sample having the characteristic of interest
+
+p= n =
+
+sample size
+
+0 p1
+p is approximately distributed as a normal distribution when n is large
+(assuming sampling with replacement from a finite population or without replacement from an infinite population)
+
+38
+
+Sampling Distribution of p
+
+Approximated by a normal distribution if:
+
+n  5 and n(1 - )  5
+where
+p = 
+
+p =
+
+P( ps) Sampling Distribution
+
+0 . 2 .4 .6 8 1 p
+
+(1 - ) n
+
+Do you recall the mean and standard deviation formula for binomial distribution?  = n
+ = n (1 -  )
+
+(where  = population proportion)
+39
+
+Z-Value for Proportions
+
+Standardize p to a Z value with the formula:
+
+2
+
+3
+
+p -  p -  Z = p = (1 - )
+
+1
+
+n
+
+Can you tell the meaning of three notations, circled by 1, 2 and 3?
+
+40
+
+Example 3 ­ Voters
+If the true proportion of voters who support Proposition A is  = 0.4, what is the probability that a sample of size 200 yields a sample proportion between 0.40 and 0.45?
+ i.e.: if  = 0.4 and n = 200, what is P(0.40  p  0.45) ?
+41
+
+Example 3 ­ Voters
+if  = 0.4 and n = 200, what is P(0.40  p  0.45) ?
+
+(continued)
+
+Find p :
+
+(1 - ) 0.4(1 - 0.4)
+
+p =
+
+n=
+
+200 = 0.03464
+
+Convert to standardized normal:
+
+0.40 - 0.40
+
+0.45 - 0.40
+
+P(0.40  p  0.45) = P 0.03464  Z  0.03464
+
+= P(0  Z  1.44)
+
+42
+
+Example 3 ­ Voters
+if  = 0.4 and n = 200, what is P(0.40  p  0.45) ?
+
+(continued)
+
+Use standardized normal table: P(0  Z  1.44) = 0.4251
+
+Sampling Distribution
+
+Standardized Normal Distribution
+0.4251
+
+0.40
+
+Standardize
+0.45 p
+
+0
+
+1.44 Z
+
+43
+
+Lecture Summary
+Introduced sampling distributions Described the sampling distribution of the mean
+ For normal populations  Using the Central Limit Theorem
+Described the sampling distribution of a proportion Calculated probabilities using sampling distributions
+44
+
+Tutorial 1: Sampling Distribution of A Sample Mean
+
+Question: Out of a total number of 2,500 employees (N), a simple random sample of 30 employees (n) and corresponding data on annual salary is extracted. Suppose the director believes the sample mean will be an acceptable estimate of population mean if the sample mean  is within $500 of the population mean, where  =   = 71,800. What is the probability that the sample mean  computed using a simple random sample of 30 employees will be within $500 of population mean?
+
+Bonus Question: Does the ratio between sample size (n) and population size (N)
+
+matter when we apply Central Limit Theorem (CLT) to calculate sampling
+
+distribution?
+
+45
+
+Tutorial 2: Sampling Distribution of Proportion
+Question: Out of a total number of 2,500 employees (N), a simple random sample of 30 employees (n) and corresponding data is extracted. What is the probability that a simple random sample of 30 employees will provide an estimate of the population proportion of employees attending management program that is within plus or minus 0.05 of the actual population proportion? It is given that population proportion of employees who participated in the management training program is 0.6.
+46
+
+

@@ -1,0 +1,768 @@
+COMP1016 - Mathematical Methods for Business Computing
+LINEAR REGRESSION
+
+BY DR. WILSON YU
+2024-25 2ND SEMESTER
+
+Introduction to Regression Analysis
+Regression analysis is used to:  Predict the value of a dependent variable based on the value of at least one independent variable  Explain the impact of changes in an independent variable on the dependent variable
+Dependent variable: the variable we wish to predict or explain Independent variable: the variable used to predict or explain the dependent variable
+Simple Linear Regression - one independent variable, X (Linear Impact) Multiple Linear Regression (Optional) - two or more independent variables, X1 + X2
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+Types of Relationships
+
+Linear relationships Y
+
+Curvilinear relationships Y
+
+X
+
+X
+
+Y
+
+Y
+
+X
+
+X
+
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+Section 1
+SIMPLE LINEAR REGRESSION
+
+Simple Linear Regression Model
+
+Dependent Variable
+
+Population Y intercept
+
+Population Slope Coefficient
+
+Independent Variable
+
+Yi = 0 + 1Xi + i
+
+Random Error term
+
+Linear component
+
+Random Error component
+
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+Simple Linear Regression Model
+
+(continued)
+
+Y
+
+Yi = 0 + 1Xi + i
+
+Observed Value of Y for Xi
+Predicted Value of Y for Xi
+
+i
+
+Slope = 1
+
+Random Error for this Xi value
+
+Intercept = 0
+
+Xi
+
+X
+
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+Simple Linear Regression Model (Prediction)
+
+The simple linear regression equation provides an estimate of the population regression line
+
+Estimated (or predicted) Y value for observation i
+
+Estimate of the Estimate of the
+
+regression
+
+regression slope
+
+intercept
+
+Y^i = b0 + b1Xi
+
+Value of X for observation i
+
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+The Least Squares Method
+b0 and b1 are obtained by finding the values of that minimize the sum of the squared differences between Y and Y^ :
+  min (Yi -Y^i )2 = min (Yi - (b0 + b1Xi ))2
+The coefficients b0 and b1 ,and other regression results in this chapter, will be found using Excel
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+Simple Linear Regression Example
+A real estate agent wishes to examine the relationship between the selling price of a home and its size (measured in square feet)
+A random sample of 10 houses is selected  Dependent variable (Y) = house price in $1000s  Independent variable (X) = square feet
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+Simple Linear Regression Example: Data and Scatter Plot
+
+House Price ($1000s)
+
+House price model: Scatter Plot
+
+450 400 350 300 250 200 150 100
+50 0 0
+
+500 1000 1500 2000 2500 Square Feet
+
+House Price in $1000s (Y) 245 312 279 308 199 219 405 324 319 255
+3000
+
+Square Feet (X)
+1400 1600 1700 1875 1100 1550 2350 2450 1425 1700
+
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+Simple Linear Regression Example: Using Excel
+
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+Chap 1311
+
+Simple Linear Regression Example: Excel Output
+
+Regression Statistics
+
+Multiple R
+
+0.76211
+
+R Square
+
+0.58082
+
+Adjusted R Square
+
+0.52842
+
+Standard Error
+
+41.33032
+
+Observations
+
+10
+
+The regression equation is:
+house price = 98.24833 + 0.10977 (square feet)
+
+ANOVA
+Regression Residual Total
+
+df 1 8 9
+
+SS 18934.9348 13665.5652 32600.5000
+
+MS 18934.9348
+1708.1957
+
+F
+
+Significance F
+
+11.0848
+
+0.01039
+
+Intercept Square Feet
+
+Coefficients 98.24833 0.10977
+
+Standard Error 58.03348 0.03297
+
+t Stat 1.69296 3.32938
+
+P-value 0.12892 0.01039
+
+Lower 95% -35.57720 0.03374
+
+Upper 95% 232.07386 0.18580
+
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+Simple Linear Regression Example: Graphical Representation
+
+House price model: Scatter Plot and Prediction Line
+
+Intercept (b1) = 98.248
+
+House Price ($1000s)
+
+450 400 350 300 250 200 150 100
+50 0 0
+
+Slope (bo) = 0.10977
+500 1000 1500 2000 2500 3000 Square Feet
+
+house price = 98.24833 + 0.10977 (square feet)
+
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+Interpretation of b1 and bo
+house price = 98.24833 + 0.10977 (square feet)
+b0 is the estimated average value of Y when the value of X is zero (if X = 0 is in the range of observed X values) Because a house cannot have a square footage of 0, b0 has no practical application b1 estimates the change in the average value of Y as a result of a one-unit increase in X Here, b1 = 0.10977 tells us that the mean value of a house increases by .10977($1000) = $109.77, on average, for each additional one square foot of size
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+Making Predictions
+Predict the price for a house with 2000 square feet:
+house price = 98.25 + 0.1098 (sq.ft.)
+= 98.25 + 0.1098(2000)
+= 317.85
+The predicted price for a house with 2000 square feet is 317.85($1,000s) = $317,850
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+Section 2
+RESIDUAL ANALYSIS AND AUTOCORRELATION
+
+Residual Analysis
+ei = Yi - Y^i
+The residual for observation i, ei, is the difference between its observed and predicted value
+Check the assumptions of regression by examining the residuals  Examine for linearity assumption  Evaluate independence assumption  Evaluate normal distribution assumption  Examine for constant variance for all levels of X
+(homoscedasticity)
+Graphical Analysis of Residuals  Can plot residuals vs. X BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+1. Residual Analysis for Linearity
+
+Y
+
+Y
+
+residuals residuals
+
+x
+
+x
+
+Not Linear
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+ Linear
+
+x x
+
+2. Residual Analysis for Independence
+
+residuals
+
+residuals
+
+Not Independent
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+residuals
+
+ Independent
+X X
+X
+
+3. Residual Analysis for Normality
+When using a normal probability plot, normal errors will approximately display in a straight line
+Percent
+10 0
+0 -3 -2 -1 0 1 2 3
+Residual
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+4. Residual Analysis for Equal Variance
+
+Y
+
+Y
+
+residuals residuals
+
+x x Non-constant variance
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+x x
+ Constant variance
+
+Summary
+1. linearity assumption ­ It should a linear model
+2. Independence assumption ­ residual is not depended on the independent variable
+3. Normality assumption ­ residuals are scattered like a normal distribution
+4. Equal variance assumption: the residual variance do not change with the independent variable
+
+Section 3
+MEASURE OF VARIATION
+
+Measures of Variation
+
+Total variation is made up of two parts:
+SST = SSR +
+
+SSE
+
+Total Sum of Squares
+
+Regression Sum of Squares
+
+Error Sum of Squares
+
+   SST = (Yi - Y)2 SSR = (Y^i - Y)2 SSE = (Yi - Y^i )2
+
+where:
+
+Y = Mean value of the dependent variable
+Yi = Observed value of the dependent variable
+Y^i = Predicted value of Y for the given Xi value
+
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+Measures of Variation
+
+(continued)
+
+SST = total sum of squares (Total Variation)
+ Measures the variation of the Yi values around their mean Y
+SSR = regression sum of squares (Explained Variation)
+ Variation attributable to the relationship between X and Y
+SSE = error sum of squares (Unexplained Variation)
+ Variation in Y attributable to factors other than X
+
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+Measures of Variation
+
+Y Yi
+_
+SST = (Yi - Y)2  Y
+_
+Y
+
+ SSE = (Yi - Yi )2
+
+(continued)
+ Y
+
+_
+
+SSR = (Yi - Y)2
+
+_
+
+Y
+
+Xi
+X
+SST (Total Variance) = Measures the variation of the Yi values around their mean
+SSR (Variance explained by Regression) = Variation attributable to the
+relationship between X and Y
+SSE (Error sum of squares) = Variation attributable to factors other than X BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+Coefficient of Determination, r2
+The coefficient of determination is the portion of the total variation in the dependent variable that is explained by variation in the independent variable The coefficient of determination is also called rsquared and is denoted as r2
+r 2 = SSR = regression sum of squares SST total sum of squares
+note: 0  r 2  1
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+Examples of Approximate r2 Values
+
+Y
+
+Y
+
+Y
+
+X
+
+r2 = 1
+
+X
+
+Y Y
+
+X
+
+r2 = 1
+
+X
+
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+0 < r2 < 1
+
+r2 = 0
+
+X
+
+Simple Linear Regression Example: Coefficient of Determination, r2 in Excel
+
+Regression Statistics
+
+Multiple R
+
+0.76211
+
+R Square
+
+0.58082
+
+Adjusted R Square
+
+0.52842
+
+Standard Error
+
+41.33032
+
+Observations
+
+10
+
+ANOVA
+Regression Residual Total
+
+df 1 8 9
+
+r 2 = SSR = 18934.9348 = 0.58082 SST 32600.5000
+58.08% of the variation in house prices is explained by variation in square feet. (Model Fit)
+
+SS 18934.9348 13665.5652 32600.5000
+
+MS 18934.9348
+1708.1957
+
+F
+
+Significance F
+
+11.0848
+
+0.01039
+
+Intercept Square Feet
+
+Coefficients 98.24833 0.10977
+
+Standard Error 58.03348 0.03297
+
+t Stat 1.69296 3.32938
+
+P-value 0.12892 0.01039
+
+Lower 95% -35.57720 0.03374
+
+Upper 95% 232.07386 0.18580
+
+*MODEL WITH PREDICTOR IS BETTER THAN MODEL WITHOUT PREDICTOR
+
+Standard Error of Estimate
+
+The standard deviation of the variation of observations around the regression line is estimated by
+
+SYX =
+
+SSE = n-2
+
+n
+ (Yi - Y^i )2
+i=1
+n-2
+
+Where SSE = error sum of squares n = sample size
+
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+Simple Linear Regression Example: Standard Error of Estimate in Excel
+
+Regression Statistics
+
+Multiple R
+
+0.76211
+
+R Square
+
+0.58082
+
+Adjusted R Square
+
+0.52842
+
+Standard Error
+
+41.33032
+
+Observations
+
+10
+
+SYX = 41.33032
+
+ANOVA
+Regression Residual Total
+
+df 1 8 9
+
+SS 18934.9348 13665.5652 32600.5000
+
+MS 18934.9348
+1708.1957
+
+F
+
+Significance F
+
+11.0848
+
+0.01039
+
+Intercept Square Feet
+
+Coefficients 98.24833 0.10977
+
+Standard Error 58.03348 0.03297
+
+t Stat 1.69296 3.32938
+
+P-value 0.12892 0.01039
+
+Lower 95% -35.57720 0.03374
+
+Upper 95% 232.07386 0.18580
+
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+Comparing Standard Errors
+
+SYX is a measure of the variation of observed Y values from the regression line
+
+Y
+
+Y
+
+small S
+
+X
+
+YX
+
+X
+large S
+YX
+
+The magnitude of SYX should always be judged relative to the size of the Y values in the sample data
+i.e., SYX = $41.33K is moderately small relative to house prices in the $200K - $400K range
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+Inferences About the Slope
+The standard error of the regression slope coefficient (b1) is estimated by
+
+ Sb1 =
+
+SYX = SSX
+
+S YX (Xi - X)2
+
+where:
+Sb1 = Estimate of the standard error of the slope
+
+SYX =
+
+SSE = Standard error of the estimate n-2
+
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+Inferences About the Slope: t Test
+
+t test for a population slope  Is there a linear relationship between X and Y?
+
+Null and alternative hypotheses  H0: 1 = 0 (no linear relationship)  H1: 1  0 (linear relationship does exist)
+
+Test statistic
+
+t STAT
+
+= b1 - 1 Sb1
+
+d.f. = n - 2
+
+where:
+b1 = regression slope coefficient
+1 = hypothesized slope
+Sb1 = standard error of the slope
+
+Inferences About the Slope: t Test
+
+House Price in $1000s (y) 245 312 279 308 199 219 405 324 319 255
+
+Square Feet (x)
+1400 1600 1700 1875 1100 1550 2350 2450 1425 1700
+
+Estimated Regression Equation:
+house price = 98.25 + 0.1098 (sq.ft.)
+The slope of this model is 0.1098 Is there a relationship between the square footage of the house and its sales price?
+
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+Inferences About the Slope: t Test - Example
+
+From Excel output:
+
+Intercept Square Feet
+
+Coefficients 98.24833 0.10977
+
+Standard Error 58.03348 0.03297
+
+t Stat 1.69296 3.32938
+
+P-value 0.12892 0.01039
+
+H0: 1 = 0 H1: 1  0
+
+b1
+
+S b
+
+t
+
+1
+
+d.f. = 10- 2 = 8 /2=.025
+
+/2=.025
+
+Reject
+
+H0-t/D2o
+
+not
+
+reject
+0
+
+H0
+
+t/2
+
+Reject H0
+
+-2.30
+
+2.30 3.33
+
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+Decision: Reject H0
+There is sufficient evidence that square footage affects house price
+
+Summary - Regression
+The key purpose of linear regression is to model the relationship between predictors (also known as independent variables) and the outcome (dependent variable).
+In Linear Regression, Independent variables (continuous/discrete)  Dependent variables (continuous)
+
+Model Building (i.e. Least Square
+Method)
+
+Model Evaluation (Rsquare, standard error)
+
+Model Deployment (i.e. Prediction)
+
+Remark: Least Square Calculation is not required in COMP1016 Learning Focus: Concepts, How to interpret findings from output, measure of variation (SSR, SST, R-square value, standard error of estimate, standard error of slope coefficient)
+Question: What are the outputs from Least Square Method?
+
+Tutorial 1 Basic Concepts of Regression
+Data on levels of cholesterol in a group of people doing daily exercise for three months. Physical exercises tend to be associated with lower cholesterol levels.
+Q1: Should we consider physical exercises or cholesterol level as dependent variable (outcome)? Why?
+
+Tutorial 1 Basic Concepts of Regression
+Y = b0 + b1*x + e
+Q2. What do Y, X, e, b0 and b1 mean respectively? Q3. If Jason exercises for 15 mins daily, what is the expected cholesterol level for Jason?
+
+Tutorial 1 Basic Concepts of Regression
+Linearity Check: Is the relationship linear or non-linear? Independence Check: Are residual levels depended by x values? Normality Check: Do the errors distribute like a normal distribution? Equal variance: Do the variances have the same "scatter" as x changes?
+
+Tutorial 2 Basic Concepts of Regression
+Any observations from the below charts in terms of "Residual Analysis"?
+
+A
+
+B
+
+C
+
+D
+
+Do you know the meanings?
+
+Regression Statistics
+
+Multiple R
+
+0.76211
+
+R Square
+
+0.58082
+
+Adjusted R Square
+
+0.52842
+
+Standard Error
+
+41.33032
+
+Observations
+
+10
+
+ANOVA
+Regression Residual Total
+
+df 1 8 9
+
+SS 18934.9348 13665.5652 32600.5000
+
+MS 18934.9348
+1708.1957
+
+F
+
+Significance F
+
+11.0848
+
+0.01039
+
+Intercept Square Feet
+
+Coefficients 98.24833 0.10977
+
+Standard Error 58.03348 0.03297
+
+t Stat 1.69296 3.32938
+
+P-value 0.12892 0.01039
+
+Lower 95% -35.57720 0.03374
+
+Upper 95% 232.07386 0.18580
+
+Tutorial 2 Do you know the meanings?
+R-square Value = 0.58 (What does it mean?) Total Sum of Squares (SST) = Regression Sum of Squares (SSR) = Slope Coefficient (b1) = Intercept Coefficient (b0) = Standard Error of Estimate (Sxy) = Standard Error of Slope Coefficient (Sb1) =
+
+Lecture Summary
+What is Linear Regression?
+ Predict the value of a dependent variable based on the independent variable
+ Explain the impact of changes in an independent variable  Strong and Weak Relationship  R-square Value, R-square value = SSR/SST  Slope Coefficient and Intercept Coefficient  Standard Error of Estimate  Standard Error of Slope Coefficient
+The calculation of Regression is NOT required. Important to interpret the meaning of the regression output.
+Reference: https://maxstat.wordpress.com/regression/part-13-simple-linearregression/
+
+

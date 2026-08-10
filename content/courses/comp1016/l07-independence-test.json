@@ -1,0 +1,893 @@
+{
+  "slug": "l07-independence-test",
+  "title": "Independence (Chi-Square) Test",
+  "lectureNumber": "L07",
+  "unit": "Hypothesis Testing",
+  "order": 7,
+  "estimatedMinutes": 40,
+  "prerequisiteKnowledge": [
+    "Hypothesis testing",
+    "Probability basics",
+    "Chi-square distribution"
+  ],
+  "learningObjectives": [
+    "Use the chi-square goodness of fit test to test whether the frequency distribution of a categorical variable is different from expectations",
+    "Use the chi-square test of independence to test whether two categorical variables are related to each other"
+  ],
+  "formulas": [
+    {
+      "asciimath": "chi^2_(STAT) = sum_(all cells) ((f_o - f_e)^2)/(f_e)",
+      "label": "Chi-Square Test Statistic",
+      "plainEnglish": "Sum over all cells of the squared difference between observed frequency and expected frequency, divided by the expected frequency.",
+      "variables": [
+        {
+          "symbol": "f_o",
+          "name": "Observed frequency",
+          "description": "The actual count observed in a particular cell."
+        },
+        {
+          "symbol": "f_e",
+          "name": "Expected frequency",
+          "description": "The count expected in a particular cell if H0 is true."
+        }
+      ]
+    },
+    {
+      "asciimath": "E_(ij) = ((Row i Total) xx (Column j Total))/n",
+      "label": "Expected Cell Frequency",
+      "plainEnglish": "The frequency we would expect in cell (i, j) if the row and column variables were truly independent.",
+      "variables": [
+        {
+          "symbol": "Row i Total",
+          "name": "Row marginal total",
+          "description": "Sum of all observed frequencies in row i."
+        },
+        {
+          "symbol": "Column j Total",
+          "name": "Column marginal total",
+          "description": "Sum of all observed frequencies in column j."
+        },
+        {
+          "symbol": "n",
+          "name": "Grand total",
+          "description": "Total number of observations in the entire table."
+        }
+      ]
+    },
+    {
+      "asciimath": "p = (X_1 + X_2 + ... + X_c)/(n_1 + n_2 + ... + n_c) = X/n",
+      "label": "Overall Proportion (Goodness of Fit)",
+      "plainEnglish": "The overall proportion across all groups, used to compute expected frequencies in the goodness of fit test.",
+      "variables": [
+        {
+          "symbol": "X_j",
+          "name": "Number of successes in group j",
+          "description": "Count of the category of interest in group j."
+        },
+        {
+          "symbol": "n_j",
+          "name": "Sample size of group j",
+          "description": "Total number of observations in group j."
+        }
+      ]
+    },
+    {
+      "asciimath": "df = (r - 1)(c - 1)",
+      "label": "Degrees of Freedom",
+      "plainEnglish": "For a 2 x 2 table, df = 1. For a 2 x c table, df = c - 1. For an r x c table, df = (r - 1)(c - 1).",
+      "variables": [
+        {
+          "symbol": "r",
+          "name": "Number of rows",
+          "description": "Number of categories in the row variable."
+        },
+        {
+          "symbol": "c",
+          "name": "Number of columns",
+          "description": "Number of categories in the column variable."
+        }
+      ]
+    },
+    {
+      "asciimath": "Reject H_0 if chi^2_(STAT) > chi^2_(alpha)",
+      "label": "Decision Rule",
+      "plainEnglish": "If the computed test statistic exceeds the critical value from the chi-squared distribution at significance level alpha, we reject H0.",
+      "variables": [
+        {
+          "symbol": "chi^2_(STAT)",
+          "name": "Computed test statistic",
+          "description": "The value obtained from the observed and expected frequencies."
+        },
+        {
+          "symbol": "chi^2_(alpha)",
+          "name": "Critical value",
+          "description": "Threshold from the chi-squared distribution table at significance level alpha and appropriate degrees of freedom."
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "type": "heading",
+      "text": "Goodness of Fit Test",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Recall Contingency Tables",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "Contingency tables are useful in situations involving multiple population proportions. They are used to classify sample observations according to two or more characteristics, also called a cross-classification table."
+    },
+    {
+      "type": "example",
+      "title": "2 x 2 Contingency Table: Dominant Hand vs Gender",
+      "steps": [
+        {
+          "label": "Given",
+          "content": "Dominant Hand: Left vs Right. Gender: Male vs Female. Two categories for each variable, so called a 2 x 2 table.",
+          "formula": ""
+        },
+        {
+          "label": "Observed Data",
+          "content": "Sample size n = 300. 120 Females, 12 were left handed. 180 Males, 24 were left handed.",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Observed Contingency Table",
+      "headers": [
+        "Hand Preference",
+        "Gender",
+        "Left",
+        "Right",
+        "Total"
+      ],
+      "rows": [
+        [
+          "",
+          "Female",
+          "12",
+          "108",
+          "120"
+        ],
+        [
+          "",
+          "Male",
+          "24",
+          "156",
+          "180"
+        ],
+        [
+          "",
+          "Total",
+          "36",
+          "264",
+          "300"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Chi-Square Test for Difference Between Two Proportions",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "We test whether the proportion of left-handed females equals the proportion of left-handed males."
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Hypotheses",
+      "content": "H0: pi_1 = pi_2 (Proportion of females who are left handed is equal to the proportion of males who are left handed). H1: pi_1 != pi_2 (The two proportions are not the same, so hand preference is not independent of gender). If H0 is true, then the proportion of left-handed females should be the same as the proportion of left-handed males, and both should equal the proportion of left-handed people overall."
+    },
+    {
+      "type": "heading",
+      "text": "The Chi-Square Test Statistic",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "The chi-square test statistic is: `chi^2_(STAT) = sum ((f_o - f_e)^2)/(f_e)`, where f_o = observed frequency in a particular cell, and f_e = expected frequency in a particular cell if H0 is true. For the 2 x 2 case, the test has 1 degree of freedom."
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Assumptions",
+      "content": "1. Each observation should be independent of the others. 2. Each cell in the contingency table has expected frequency of at least 5. 3. The groups of the categorical variables must be mutually exclusive."
+    },
+    {
+      "type": "heading",
+      "text": "Decision Rule",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "The test statistic `chi^2_(STAT)` approximately follows a chi-squared distribution with one degree of freedom. Decision Rule: If `chi^2_(STAT) > `chi^2`_(alpha)`, reject H0; otherwise, do not reject H0."
+    },
+    {
+      "type": "heading",
+      "text": "Computing the Average Proportion",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "The average proportion is: `p = (X_1 + X_2) / (n_1 + n_2) = X / n`."
+    },
+    {
+      "type": "example",
+      "title": "Computing the Average Proportion",
+      "steps": [
+        {
+          "label": "Given",
+          "content": "120 Females, 12 were left handed. 180 Males, 24 were left handed.",
+          "formula": ""
+        },
+        {
+          "label": "Calculation",
+          "content": "p = (12 + 24) / (120 + 180) = 36 / 300 = 0.12. That is, of all the children the proportion of left handers is 0.12, that is, 12%.",
+          "formula": "p = 36/300 = 0.12"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Finding Expected Frequencies",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "To obtain the expected frequency for left handed females, multiply the average proportion left handed (p) by the total number of females. To obtain the expected frequency for left handed males, multiply the average proportion left handed (p) by the total number of males. If the two proportions are equal, then P(Left Handed | Female) = P(Left Handed | Male) = 0.12."
+    },
+    {
+      "type": "example",
+      "title": "Expected Frequencies for Left-Handed Example",
+      "steps": [
+        {
+          "label": "Calculation",
+          "content": "Expected left-handed females = (0.12)(120) = 14.4. Expected left-handed males = (0.12)(180) = 21.6.",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Observed vs Expected Frequencies",
+      "headers": [
+        "Gender",
+        "Left (Obs/Exp)",
+        "Right (Obs/Exp)",
+        "Total"
+      ],
+      "rows": [
+        [
+          "Female",
+          "Obs = 12, Exp = 14.4",
+          "Obs = 108, Exp = 105.6",
+          "120"
+        ],
+        [
+          "Male",
+          "Obs = 24, Exp = 21.6",
+          "Obs = 156, Exp = 158.4",
+          "180"
+        ],
+        [
+          "",
+          "36",
+          "264",
+          "300"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "The Chi-Square Test Statistic Calculation",
+      "level": 3
+    },
+    {
+      "type": "example",
+      "title": "Computing `chi^2` for the 2 x 2 Table",
+      "steps": [
+        {
+          "label": "Formula",
+          "content": "`chi^2`_(STAT) = sum over all cells of (f_o - f_e)^2 / f_e",
+          "formula": "`chi^2`_(STAT) = sum ((f_o - f_e)^2)/(f_e)"
+        },
+        {
+          "label": "Calculation",
+          "content": "= (12 - 14.4)^2/14.4 + (108 - 105.6)^2/105.6 + (24 - 21.6)^2/21.6 + (156 - 158.4)^2/158.4 = 0.7576",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Decision",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "The test statistic is `chi^2_(STAT) = 0.7576`. With 1 degree of freedom at `alpha = 0.05`, `chi^2_(0.05) = 3.841`."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Conclusion",
+      "content": "Since `chi^2_(STAT) = 0.7576 < `chi^2`_(0.05) = 3.841`, we do not reject H0. We conclude that there is not sufficient evidence that the two proportions are different at `alpha = 0.05.`"
+    },
+    {
+      "type": "heading",
+      "text": "Chi-Square Test for More Than Two Proportions",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "Extend the chi-square test to the case with more than two independent populations."
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Hypotheses",
+      "content": "H0: pi_1 = pi_2 = ... = pi_c. H1: Not all of the pi_j are equal (j = 1, 2, ..., c)."
+    },
+    {
+      "type": "prose",
+      "content": "The chi-square test statistic is the same formula. Where f_o = observed frequency in a particular cell of the 2 x c table, f_e = expected frequency in a particular cell if H0 is true. For the 2 x c case, degrees of freedom = `(2 - 1)(c - 1) = c - 1`."
+    },
+    {
+      "type": "prose",
+      "content": "The overall proportion is: `p = (X_1 + X_2 + ... + X_c) / (n_1 + n_2 + ... + n_c) = X / n`. Expected cell frequencies for the c categories are calculated as in the 2 x 2 case, and the decision rule is the same: If `chi^2_(STAT) > `chi^2`_(alpha)`, reject H0; otherwise, do not reject H0. Where `chi^2_(alpha)` is from the chi-squared distribution with c - 1 degrees of freedom."
+    },
+    {
+      "type": "heading",
+      "text": "Test for Independence",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Chi-Square Test of Independence",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "Similar to the chi-square test for equality of more than two proportions, but extends the concept to contingency tables with r rows and c columns."
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Hypotheses",
+      "content": "H0: The two categorical variables are independent (i.e., there is no relationship between them). H1: The two categorical variables are dependent (i.e., there is a relationship between them)."
+    },
+    {
+      "type": "prose",
+      "content": "The chi-square test statistic is: `chi^2_(STAT) = sum ((f_o - f_e)^2)/(f_e)`. Where f_o = observed frequency in a particular cell of the r x c table, f_e = expected frequency in a particular cell if H0 is true. For the r x c case, degrees of freedom = `(r - 1)(c - 1)`."
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Assumptions",
+      "content": "1. Each observation should be independent of the others. 2. The groups of the categorical variables must be mutually exclusive. 3. Each cell in the contingency table has expected frequency of at least 5. Hence, the test statistic follows a chi-square distribution."
+    },
+    {
+      "type": "heading",
+      "text": "Expected Cell Frequencies",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "Expected cell frequencies: `f_e = (row total x column total) / n`. Where row total = sum of all frequencies in the row, column total = sum of all frequencies in the column, n = overall sample size."
+    },
+    {
+      "type": "heading",
+      "text": "Decision Rule",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "If `chi^2_(STAT) > `chi^2`_(alpha)`, reject H0; otherwise, do not reject H0. Where `chi^2_(alpha)` is from the chi-squared distribution with `(r - 1)(c - 1)` degrees of freedom."
+    },
+    {
+      "type": "heading",
+      "text": "Meal Plan Example",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "The meal plan selected by 200 students is shown below."
+    },
+    {
+      "type": "table",
+      "title": "Meal Plan Observed Frequencies",
+      "headers": [
+        "Class Standing",
+        "20/wk",
+        "10/wk",
+        "None",
+        "Total"
+      ],
+      "rows": [
+        [
+          "Fresh.",
+          "24",
+          "32",
+          "14",
+          "70"
+        ],
+        [
+          "Soph.",
+          "22",
+          "26",
+          "12",
+          "60"
+        ],
+        [
+          "Junior",
+          "10",
+          "14",
+          "6",
+          "30"
+        ],
+        [
+          "Senior",
+          "14",
+          "16",
+          "10",
+          "40"
+        ],
+        [
+          "Total",
+          "70",
+          "88",
+          "42",
+          "200"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Hypotheses",
+      "content": "H0: Meal plan and class standing are independent (i.e., there is no relationship between them). H1: Meal plan and class standing are dependent (i.e., there is a relationship between them)."
+    },
+    {
+      "type": "heading",
+      "text": "Meal Plan Example: Expected Cell Frequencies",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "Expected cell frequencies if H0 is true are computed as `f_e = (row total x column total) / n`."
+    },
+    {
+      "type": "example",
+      "title": "Computing Expected Frequencies for Meal Plan",
+      "steps": [
+        {
+          "label": "Example Calculation",
+          "content": "For Junior / 20/wk: f_e = (30 x 70) / 200 = 10.5",
+          "formula": "f_e = (row total * column total)/n"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Meal Plan Expected Frequencies",
+      "headers": [
+        "Class Standing",
+        "20/wk",
+        "10/wk",
+        "None",
+        "Total"
+      ],
+      "rows": [
+        [
+          "Fresh.",
+          "24.5",
+          "30.8",
+          "14.7",
+          "70"
+        ],
+        [
+          "Soph.",
+          "21.0",
+          "26.4",
+          "12.6",
+          "60"
+        ],
+        [
+          "Junior",
+          "10.5",
+          "13.2",
+          "6.3",
+          "30"
+        ],
+        [
+          "Senior",
+          "14.0",
+          "17.6",
+          "8.4",
+          "40"
+        ],
+        [
+          "Total",
+          "70",
+          "88",
+          "42",
+          "200"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Meal Plan Example: The Test Statistic",
+      "level": 3
+    },
+    {
+      "type": "example",
+      "title": "Computing `chi^2` for Meal Plan",
+      "steps": [
+        {
+          "label": "Formula",
+          "content": "`chi^2`_(STAT) = sum over all cells of (f_o - f_e)^2 / f_e",
+          "formula": ""
+        },
+        {
+          "label": "Calculation",
+          "content": "= (24 - 24.5)^2/24.5 + (32 - 30.8)^2/30.8 + ... + (10 - 8.4)^2/8.4 = 0.709",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "content": "`chi^2_(0.05) = 12.592` from the chi-squared distribution with `(4 - 1)(3 - 1) = 6` degrees of freedom."
+    },
+    {
+      "type": "heading",
+      "text": "Meal Plan Example: Decision and Interpretation",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "The test statistic is `chi^2_(STAT) = 0.709`. `chi^2_(0.05)` with 6 d.f. = 12.592."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Conclusion",
+      "content": "Decision Rule: If `chi^2_(STAT) > 12.592`, reject H0; otherwise, do not reject H0. Here, `chi^2_(STAT) = 0.709 < `chi^2`_(0.05) = 12.592`, so do not reject H0. Conclusion: there is not sufficient evidence that meal plan and class standing are related at `alpha = 0.05.`"
+    },
+    {
+      "type": "heading",
+      "text": "Chi-Square Test and ANOVA",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Confusion Between Chi-Square Test and ANOVA",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "A chi-squared test is used to help determine if observed results are in line with expected results."
+    },
+    {
+      "type": "table",
+      "title": "One-Way ANOVA vs Chi-Square Test",
+      "headers": [
+        "",
+        "One-Way ANOVA",
+        "Chi-Square Test"
+      ],
+      "rows": [
+        [
+          "Variables",
+          "At least one categorical variable and one continuous dependent variable",
+          "Distribution (i.e. proportion) of Categorical Data"
+        ],
+        [
+          "Test statistic",
+          "F value",
+          "Chi-square value"
+        ],
+        [
+          "Purpose",
+          "Determine if the mean of treatment group 1 is different from the mean of treatment group 2",
+          "Determine if observed results are in line with expected results"
+        ]
+      ]
+    },
+    {
+      "type": "example",
+      "title": "Examples A and B",
+      "steps": [
+        {
+          "label": "Example A",
+          "content": "Suppose a basketball trainer wants to know if three different training techniques lead to different mean jump height among his players. To test this, he should use a one-way ANOVA because he is analyzing one categorical variable (training technique) and one continuous dependent variable (jump height).",
+          "formula": ""
+        },
+        {
+          "label": "Example B",
+          "content": "Suppose an economist wants to determine if the proportion of residents who support a certain law differ between the three cities. To test this, he should use a Chi-Square Goodness of Fit Test because he is only analyzing the distribution of one categorical variable.",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Parametric vs Non-Parametric Tests",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "Parametric tests (L3 to L6) apply to cases where the population parameters information are known (usually normal distribution), from which the samples are drawn. They involve parameters such as mean, proportion and standard deviation. Examples: Z-test on mean, proportion, t-test on mean value, F-test and ANOVA."
+    },
+    {
+      "type": "prose",
+      "content": "Non-parametric tests (L7 to L8) apply to cases where assumptions of parametric tests are not met (not normal distribution, not involving mean and standard deviation). Examples: In Lecture 7, Chi-square Test compares frequencies and it applies to any distribution. In Lecture 8, Wilcoxon Rank Sum Test and Kruskal-Wallis Rank Test look into ranks and median values."
+    },
+    {
+      "type": "heading",
+      "text": "Lecture Summary",
+      "level": 2
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Topic",
+        "Key Points"
+      ],
+      "rows": [
+        [
+          "Goodness of Fit Test",
+          "Tests whether a single categorical variable follows an expected distribution. `chi^2 = sum ((f_o - f_e)^2)/(f_e)`, df = k - 1"
+        ],
+        [
+          "Independence Test",
+          "Tests whether two categorical variables are related. df = `(r - 1)(c - 1)`. Expected frequency = `(row total x column total) / grand total`"
+        ],
+        [
+          "Expected Frequencies",
+          "`Must be >= 5 in each cell. If not, combine categories.`"
+        ],
+        [
+          "Chi-Square Distribution",
+          "Right-skewed. Critical value increases with df. Reject H0 if `chi^2_(STAT) > `chi^2`_(alpha)`"
+        ],
+        [
+          "ANOVA vs Chi-Square",
+          "ANOVA compares means of continuous data across groups. Chi-square compares frequencies of categorical data."
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Tutorial Questions",
+      "level": 2
+    },
+    {
+      "type": "example",
+      "title": "Tutorial 1: Market Share Goodness of Fit Test",
+      "steps": [
+        {
+          "label": "Question",
+          "content": "Scott Marketing research has identified that the market for product X is shared by three companies: A, B and C. Company C plans to introduce a new and improved product to replace its current entry in the market. It wants Scott Marketing research to determine whether the new product will alter the market share for the three companies. Using the historical market shares, we have a multinomial probability distribution with PA = 0.3, PB = 0.5, PC = 0.2. It conducts a sample study using a consumer panel of 200 customers. Run a test using 0.05 level of significance to determine if the new product changes the market share.",
+          "formula": ""
+        },
+        {
+          "label": "H0 and H1",
+          "content": "H_{0}: The market shares are PA = 0.3, PB = 0.5, PC = 0.2. H_{1}: The market shares differ from the historical values.",
+          "formula": ""
+        },
+        {
+          "label": "Step 1: Expected Frequencies",
+          "content": "Compute expected counts from historical proportions and total sample size.",
+          "formula": "E_A = 0.3 * 200 = 60\nE_B = 0.5 * 200 = 100\nE_C = 0.2 * 200 = 40"
+        },
+        {
+          "label": "Step 2: Chi-Square Statistic",
+          "content": "Let O_A, O_B, O_C be the observed counts from the sample.",
+          "formula": "`chi^2` = Σ (Oᵢ - Eᵢ)^2 / Eᵢ\n= (O_A - 60)^2/60 + (O_B - 100)^2/100 + (O_C - 40)^2/40"
+        },
+        {
+          "label": "Step 3: Degrees of Freedom",
+          "content": "df = k - 1 = 3 - 1 = 2 (k = number of categories).",
+          "formula": ""
+        },
+        {
+          "label": "Step 4: Critical Value",
+          "content": "For `alpha = 0.05`, df = 2: `chi^2`_{0}._{0}_{5},_{2} = 5.991.",
+          "formula": ""
+        },
+        {
+          "label": "Step 5: Decision",
+          "content": "If `chi^2 >` 5.991, reject H_{0} and conclude the new product has changed market shares. If `chi^2 <=` 5.991, do not reject H_{0}.",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "example",
+      "title": "Tutorial 2: Beer Preference Independence Test",
+      "steps": [
+        {
+          "label": "Question",
+          "content": "A sample of 200 beer drinkers is taken. The sample result is summarised in a table. Test if beer preference is independent of gender.",
+          "formula": ""
+        },
+        {
+          "label": "H0 and H1",
+          "content": "H_{0}: Beer preference and gender are independent. H_{1}: Beer preference and gender are dependent.",
+          "formula": ""
+        },
+        {
+          "label": "Step 1: Construct Contingency Table",
+          "content": "Organise observed counts in a rows * columns table (e.g., gender as rows, beer brand as columns).",
+          "formula": ""
+        },
+        {
+          "label": "Step 2: Expected Frequencies",
+          "content": "For each cell, compute E = (row total * column total) / grand total.",
+          "formula": "Eᵢⱼ = (Rᵢ * Cⱼ) / n"
+        },
+        {
+          "label": "Step 3: Chi-Square Statistic",
+          "content": "Sum over all cells:",
+          "formula": "`chi^2` = Σ (Oᵢⱼ - Eᵢⱼ)^2 / Eᵢⱼ"
+        },
+        {
+          "label": "Step 4: Degrees of Freedom",
+          "content": "df = (rows - 1) * (columns - 1).",
+          "formula": ""
+        },
+        {
+          "label": "Step 5: Critical Value and Decision",
+          "content": "Compare `chi^2` to `chi^2`_{0}._{0}_{5},df. If `chi^2 >` critical value, reject H_{0} and conclude beer preference depends on gender.",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Statistical Inference Questions",
+      "level": 2
+    },
+    {
+      "type": "example",
+      "title": "Identifying the Correct Test",
+      "steps": [
+        {
+          "label": "Q1",
+          "content": "Do the majority of community college students qualify for federal student loans? (Test of proportions, one sample)",
+          "formula": ""
+        },
+        {
+          "label": "Q2",
+          "content": "If you had a sample of data from rolling a dice and wanted to determine whether it followed a uniform distribution. (Chi-Square Goodness of Fit Test)",
+          "formula": ""
+        },
+        {
+          "label": "Q3",
+          "content": "In HKBU do female students have a higher average GPA than male students? (Two-sample t-test on means)",
+          "formula": ""
+        },
+        {
+          "label": "Q4",
+          "content": "Test whether a coin is fair or not. Flip the coin 100 times. Then compare these results to the expected outcome of 50 heads and 50 tails. (Chi-Square Goodness of Fit Test)",
+          "formula": ""
+        },
+        {
+          "label": "Q5",
+          "content": "Determine if there is a relationship between the type of car someone drives and their political affiliation. (Chi-Square Test of Independence)",
+          "formula": ""
+        },
+        {
+          "label": "Q6",
+          "content": "Suppose an economist wants to determine if the proportion of residents who support a certain law differ between the three cities. (Chi-Square Goodness of Fit Test)",
+          "formula": ""
+        },
+        {
+          "label": "Q7",
+          "content": "Test if the average score on a math test for a group of students is different before and after receiving extra tutoring. (Paired t-test on means)",
+          "formula": ""
+        },
+        {
+          "label": "Q8",
+          "content": "Determine if there is a relationship between gender and political affiliation. (Chi-Square Test of Independence)",
+          "formula": ""
+        },
+        {
+          "label": "Q9",
+          "content": "Examine if two different golf clubs yield different distances. Maybe one golf club can produce very long distances. (Two-sample t-test on means)",
+          "formula": ""
+        },
+        {
+          "label": "Q10",
+          "content": "To examine the effect of gender (male/female) and diet (low-fat/high-fat) on cholesterol levels. (Two-way ANOVA)",
+          "formula": ""
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Choosing the Right Test",
+      "level": 2
+    },
+    {
+      "type": "table",
+      "title": "Test Selection by Data Type",
+      "headers": [
+        "Data Type",
+        "Test of Means",
+        "Test of Proportions / Variance / Independence / Goodness of Fit"
+      ],
+      "rows": [
+        [
+          "Continuous",
+          "One sample (unknown popul. s.d.), One sample (known popul. s.d.), Two independent samples, Two paired samples, Three or more independent samples",
+          "Test of Variance"
+        ],
+        [
+          "Categorical",
+          "",
+          "Test of Proportions, Test of Independence, Goodness of Fit"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "remember",
+      "title": "Key Takeaway",
+      "content": "The chi-square goodness of fit test is used to test whether the frequency distribution of a single categorical variable differs from expectations. The chi-square test of independence is used to test whether two categorical variables are related to each other. Both are non-parametric tests that apply to categorical data and compare observed frequencies to expected frequencies."
+    },
+    {
+      "type": "heading",
+      "text": "Chi-Square Distribution Table (Critical Values)",
+      "level": 3
+    },
+    {
+      "type": "table",
+      "title": "`chi^2` Critical Values at `alpha = 0.05`",
+      "headers": [
+        "df",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "rows": [
+        [
+          "`chi^2`(0.05)",
+          "3.841",
+          "5.991",
+          "7.815",
+          "9.488",
+          "11.070",
+          "12.592",
+          "14.067",
+          "15.507",
+          "16.919",
+          "18.307"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "How to Read the Table",
+      "content": "For a test at `alpha = 0.05` with df = `(r-1)(c-1)`, find the critical value in the column corresponding to your df. If `chi^2_(STAT)` exceeds this value, reject H0. For other significance levels, consult a full chi-square table."
+    }
+  ]
+}

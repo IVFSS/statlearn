@@ -1,0 +1,942 @@
+{
+  "slug": "l03-confidence-interval",
+  "title": "Confidence Interval and t Distribution",
+  "lectureNumber": "L03",
+  "unit": "Sampling & Inference",
+  "order": 3,
+  "estimatedMinutes": 45,
+  "prerequisiteKnowledge": [
+    "Central Limit Theorem",
+    "Standard error",
+    "Normal distribution"
+  ],
+  "learningObjectives": [
+    "Construct confidence intervals for a population mean with known `sigma`",
+    "Construct confidence intervals for a population mean with unknown `sigma` using the t-distribution",
+    "Construct confidence intervals for a population proportion",
+    "Determine the required sample size for a desired margin of error"
+  ],
+  "formulas": [
+    {
+      "asciimath": "bar(X) +- z_{alpha/2} * sigma / sqrt(n)",
+      "label": "CI for Mean (Known `sigma`)",
+      "plainEnglish": "Confidence interval for the population mean when the population standard deviation is known.",
+      "variables": [
+        {
+          "symbol": "X_bar",
+          "name": "Sample mean",
+          "description": "Point estimate of `mu`."
+        },
+        {
+          "symbol": "z_(alpha/2)",
+          "name": "Critical z-value",
+          "description": "Normal distribution critical value for a probability of `alpha/2` in each tail."
+        },
+        {
+          "symbol": "sigma",
+          "name": "Population std dev",
+          "description": "Known population standard deviation."
+        },
+        {
+          "symbol": "n",
+          "name": "Sample size",
+          "description": "Number of observations."
+        }
+      ]
+    },
+    {
+      "asciimath": "bar(X) +- t_{alpha/2} * S / sqrt(n)",
+      "label": "CI for Mean (Unknown `sigma`)",
+      "plainEnglish": "Confidence interval using the t-distribution when `sigma` is unknown and estimated by sample standard deviation S.",
+      "variables": [
+        {
+          "symbol": "t_(alpha/2)",
+          "name": "Critical t-value",
+          "description": "Critical value of the t distribution with n-1 degrees of freedom and area `alpha/2` in each tail."
+        },
+        {
+          "symbol": "S",
+          "name": "Sample std dev",
+          "description": "Sample standard deviation, estimating the unknown population `sigma`."
+        }
+      ]
+    },
+    {
+      "asciimath": "p +- z_{alpha/2} * sqrt((p(1-p))/n)",
+      "label": "CI for Population Proportion",
+      "plainEnglish": "Confidence interval for the population proportion.",
+      "variables": [
+        {
+          "symbol": "p",
+          "name": "Sample proportion",
+          "description": "Point estimate of the population proportion `pi`."
+        },
+        {
+          "symbol": "z_(alpha/2)",
+          "name": "Critical z-value",
+          "description": "Standard normal value for the desired confidence level."
+        },
+        {
+          "symbol": "n",
+          "name": "Sample size",
+          "description": "Number of observations."
+        }
+      ]
+    },
+    {
+      "asciimath": "n = (z_{alpha/2}^2 * sigma^2) / e^2",
+      "label": "Required Sample Size (Mean)",
+      "plainEnglish": "Required sample size to estimate the mean within margin of error e at a given confidence level.",
+      "variables": [
+        {
+          "symbol": "e",
+          "name": "Sampling error",
+          "description": "Desired margin of error (half-width of the confidence interval)."
+        },
+        {
+          "symbol": "sigma",
+          "name": "Population std dev",
+          "description": "Known or estimated population standard deviation."
+        }
+      ]
+    },
+    {
+      "asciimath": "n = (z_{alpha/2}^2 * pi(1-pi)) / e^2",
+      "label": "Required Sample Size (Proportion)",
+      "plainEnglish": "Required sample size to estimate the proportion within margin of error e at a given confidence level.",
+      "variables": [
+        {
+          "symbol": "pi",
+          "name": "Population proportion",
+          "description": "Estimated from a pilot sample or assumed value."
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "type": "heading",
+      "text": "Lecture Outline",
+      "level": 2
+    },
+    {
+      "type": "prose",
+      "content": "This lecture covers four topics: (1) Confidence Interval for `mu` (known `sigma`), (2) Confidence Interval for `mu` (unknown `sigma`), (3) Confidence Interval for population proportion `pi`, (4) Determining the Required Sample Size."
+    },
+    {
+      "type": "heading",
+      "text": "Confidence Interval for `mu` (Known `sigma`)",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Point and Interval Estimates",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "A point estimate is a single number, a confidence interval provides additional information about the variability of the estimate. The lower confidence limit, point estimate, and upper confidence limit define the width of the confidence interval."
+    },
+    {
+      "type": "heading",
+      "text": "Point Estimates",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "We can estimate a Population Parameter with a Sample Statistic (a Point Estimate). For the population mean `mu`, the point estimate is the sample mean `X_bar`. For the population proportion `pi`, the point estimate is the sample proportion p."
+    },
+    {
+      "type": "heading",
+      "text": "Confidence Intervals",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "How much uncertainty is associated with a point estimate of a population parameter? An interval estimate provides more information about a population characteristic than does a point estimate. Such interval estimates are called confidence intervals."
+    },
+    {
+      "type": "callout",
+      "variant": "remember",
+      "title": "Why Use Confidence Intervals?",
+      "content": "1. They quantify how close our estimate is likely to be to the true population parameter.\n2. They are stated in terms of confidence level (e.g., 95% confident).\n3. We can never be 100% confident — there is always some uncertainty."
+    },
+    {
+      "type": "example",
+      "title": "Confidence Interval Example — Cereal Fill",
+      "steps": [
+        {
+          "label": "Given",
+          "content": "Population has `mu = 368` and `sigma = 15`. If you take a sample of size `n = 25` you know `368 +- 1.96 * 15/sqrt(25) = (362.12, 373.88)` contains 95% of the sample means.",
+          "formula": ""
+        },
+        {
+          "label": "Step 1",
+          "content": "When you don't know `mu`, you use `X_bar` to estimate `mu`. If `X_bar = 362.3` the interval is `362.3 +- 1.96 * 15/sqrt(25) = (356.42, 368.18)`.",
+          "formula": ""
+        },
+        {
+          "label": "Step 2",
+          "content": "Since `356.42 <= mu <= 368.18`, the interval based on this sample makes a correct statement about `mu`. But what about the intervals from other possible samples of size 25?"
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "content": "Sample intervals from 5 different samples of size 25 (containing 95% of sample means between 362.12 and 373.88):",
+      "table": {
+          "headers": [
+          "Sample #",
+          "`X_bar`",
+          "Lower Limit",
+          "Upper Limit",
+          "Contains `mu`?"
+        ],
+        "rows": [
+          [
+            "1",
+            "362.30",
+            "356.42",
+            "368.18",
+            "Yes"
+          ],
+          [
+            "2",
+            "369.50",
+            "363.62",
+            "375.38",
+            "Yes"
+          ],
+          [
+            "3",
+            "360.00",
+            "354.12",
+            "365.88",
+            "No"
+          ],
+          [
+            "4",
+            "362.12",
+            "356.24",
+            "368.00",
+            "Yes"
+          ],
+          [
+            "5",
+            "373.88",
+            "368.00",
+            "379.76",
+            "Yes"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "prose",
+      "content": "In practice you only take one sample of size n. In practice you do not know `mu` so you do not know if the interval actually contains `mu`. However you do know that 95% of the intervals formed in this manner will contain `mu`. Thus, based on the one sample you actually selected you can be 95% confident your interval will contain `mu` (this is a 95% confidence interval). Note: 95% confidence is based on the fact that we used `Z = 1.96`."
+    },
+    {
+      "type": "heading",
+      "text": "Estimation Process",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "Starting from a Population with unknown mean `mu`, we take a Random Sample and compute the sample mean `X_bar` (e.g., `X_bar = 50`). We then state: 'I am 95% confident that `mu` is between 40 and 60.'"
+    },
+    {
+      "type": "heading",
+      "text": "General Formula",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "The general formula for all confidence intervals is: Point Estimate `+-` (Critical Value)(Standard Error). Where: Point Estimate is the sample statistic estimating the population parameter of interest. Critical Value is a table value based on the sampling distribution of the point estimate and the desired confidence level. Standard Error is the standard deviation of the point estimate."
+    },
+    {
+      "type": "heading",
+      "text": "Confidence Level `(1-alpha)`",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "Suppose confidence level = 95%. Also written `(1 - alpha) = 0.95`, so `alpha = 0.05`. `alpha` refers to Type I error. A relative frequency interpretation: 95% of all the confidence intervals that can be constructed will contain the unknown true parameter."
+    },
+    {
+      "type": "heading",
+      "text": "Confidence Intervals Overview",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "Confidence intervals can be constructed for the Population Mean (with `sigma` known or `sigma` unknown) and for the Population Proportion."
+    },
+    {
+      "type": "heading",
+      "text": "CI for `mu` (Known `sigma`)",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "Assumptions: Population standard deviation `sigma` is known. Population is normally distributed. If population is not normal, use large sample."
+    },
+    {
+      "type": "prose",
+      "content": "Confidence interval estimate: `X_bar +- z_(alpha/2) * sigma / sqrt(n)`, where `X_bar` is the point estimate, `z_(alpha/2)` is the normal distribution critical value for a probability of `alpha/2` in each tail, and `sigma/sqrt(n)` is the standard error."
+    },
+    {
+      "type": "heading",
+      "text": "Finding the Critical Value, `z_(alpha/2)`",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "Consider a 95% confidence interval: `(1 - alpha) = 0.95`, so `alpha = 0.05`, `alpha/2 = 0.025`. `z_(alpha/2) = 1.96`. The lower confidence limit is at `z = -1.96` and the upper confidence limit is at `z = 1.96`."
+    },
+    {
+      "type": "heading",
+      "text": "Common Levels of Confidence",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "Commonly used confidence levels are 90%, 95%, and 99%.",
+      "table": {
+        "headers": [
+          "Confidence Level",
+          "`1-alpha`",
+          "`z_(alpha/2)` value"
+        ],
+        "rows": [
+          [
+            "80%",
+            "0.80",
+            "1.28"
+          ],
+          [
+            "90%",
+            "0.90",
+            "1.645"
+          ],
+          [
+            "95%",
+            "0.95",
+            "1.96"
+          ],
+          [
+            "98%",
+            "0.98",
+            "2.33"
+          ],
+          [
+            "99%",
+            "0.99",
+            "2.58"
+          ],
+          [
+            "99.8%",
+            "0.998",
+            "3.08"
+          ],
+          [
+            "99.9%",
+            "0.999",
+            "3.27"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "heading",
+      "text": "Intervals and Level of Confidence",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "Intervals extend from `X_bar - z_(alpha/2) * sigma / sqrt(n)` to `X_bar + z_(alpha/2) * sigma / sqrt(n)`. `(1-alpha)*100%` of intervals constructed contain `mu`; `alpha*100%` do not."
+    },
+    {
+      "type": "example",
+      "title": "Example — Circuits",
+      "steps": [
+        {
+          "label": "Given",
+          "content": "A sample of 11 circuits from a large normal population has a mean resistance of 2.20 ohms. We know from past testing that the population standard deviation is 0.35 ohms. Determine a 95% confidence interval for the true mean resistance of the population.",
+          "formula": ""
+        },
+        {
+          "label": "Step 1",
+          "content": "Apply the formula: `X_bar +- z_(alpha/2) * sigma/sqrt(n)`",
+          "formula": "bar(X) +- z_{alpha/2} * sigma / sqrt(n)"
+        },
+        {
+          "label": "Step 2",
+          "content": "Substitute values: `2.20 +- 1.96 * (0.35/sqrt(11))`",
+          "formula": "2.20 +- 1.96 * (0.35 / sqrt(11))"
+        },
+        {
+          "label": "Step 3",
+          "content": "Compute: `2.20 +- 0.2068`",
+          "formula": "2.20 +- 0.2068"
+        },
+        {
+          "label": "Result",
+          "content": "`1.9932 <= mu <= 2.4068`. We are 95% confident that the true mean resistance is between 1.9932 and 2.4068 ohms. Although the true mean may or may not be in this interval, 95% of intervals formed in this manner will contain the true mean."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Confidence Interval for `mu` (Unknown `sigma`)",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Do You Ever Truly Know `sigma`?",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "In practice, `sigma` is almost never known. If we knew `sigma`, we would likely already know `mu` — making the entire exercise unnecessary. The solution is to estimate `sigma` with the sample standard deviation S."
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Why the t-Distribution?",
+      "content": "Using S instead of `sigma` introduces extra uncertainty. The t-distribution accounts for this by having heavier tails than the normal distribution. As n increases, t approaches Z."
+    },
+    {
+      "type": "heading",
+      "text": "Confidence Interval for `mu` (Unknown `sigma`)",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "Assumptions: Population standard deviation is unknown. Population is normally distributed. If population is not normal, use large sample."
+    },
+    {
+      "type": "prose",
+      "content": "Use Student's t Distribution. Confidence interval estimate: `X_bar +- t_(alpha/2) * S / sqrt(n)`, where `t_(alpha/2)` is the critical value of the t distribution with n-1 degrees of freedom and an area of `alpha/2` in each tail."
+    },
+    {
+      "type": "heading",
+      "text": "Student's t Distribution",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "The t is a family of distributions. The `t_(alpha/2)` value depends on degrees of freedom (d.f.). Number of observations that are free to vary after sample mean has been calculated: `d.f. = n - 1`."
+    },
+    {
+      "type": "heading",
+      "text": "Degrees of Freedom (df)",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "Idea: Number of observations that are free to vary after sample mean has been calculated. Example: Suppose the mean of 3 numbers is 8.0. Let `X_1 = 7`, `X_2 = 8`. What is `X_3`? If the mean of these three values is 8.0, then `X_3` must be 9 (i.e., `X_3` is not free to vary). Here, `n = 3`, so degrees of freedom = `n - 1 = 3 - 1 = 2`. Two values can be any numbers, but the third is not free to vary for a given mean."
+    },
+    {
+      "type": "heading",
+      "text": "Student's t Distribution Properties",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "Note: `t -> Z` as n increases. Standard Normal is t with `df = oo`. t-distributions are bell-shaped and symmetric, but have 'fatter' tails than the normal. The t-distribution with `df = 13` and `df = 5` have heavier tails than the standard normal."
+    },
+    {
+      "type": "heading",
+      "text": "Student's t Table",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "The body of the table contains t values, not probabilities.",
+      "table": {
+        "headers": [
+          "df",
+          ".25",
+          ".10",
+          ".05"
+        ],
+        "rows": [
+          [
+            "1",
+            "1.000",
+            "3.078",
+            "6.314"
+          ],
+          [
+            "2",
+            "0.817",
+            "1.886",
+            "2.920"
+          ],
+          [
+            "3",
+            "0.765",
+            "1.638",
+            "2.353"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "prose",
+      "content": "Example: `n = 3, df = n - 1 = 2`, `alpha = 0.10`, `alpha/2 = 0.05`. The critical value is `t = 2.920`."
+    },
+    {
+      "type": "heading",
+      "text": "Selected t Distribution Values",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "With comparison to the Z value:",
+      "table": {
+        "headers": [
+          "Confidence Level",
+          "t (10 df)",
+          "t (20 df)",
+          "t (30 df)",
+          "Z (`oo` df)"
+        ],
+        "rows": [
+          [
+            "0.80",
+            "1.372",
+            "1.325",
+            "1.310",
+            "1.28"
+          ],
+          [
+            "0.90",
+            "1.812",
+            "1.725",
+            "1.697",
+            "1.645"
+          ],
+          [
+            "0.95",
+            "2.228",
+            "2.086",
+            "2.042",
+            "1.96"
+          ],
+          [
+            "0.99",
+            "3.169",
+            "2.845",
+            "2.750",
+            "2.58"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "prose",
+      "content": "Note: `t -> Z` as n increases."
+    },
+    {
+      "type": "example",
+      "title": "Example — t Distribution Confidence Interval",
+      "steps": [
+        {
+          "label": "Given",
+          "content": "A random sample of `n = 25` has `X_bar = 50` and `S = 8`. Form a 95% confidence interval for `mu`.",
+          "formula": ""
+        },
+        {
+          "label": "Step 1",
+          "content": "`df = n - 1 = 24`, so `t_(alpha/2) = t_(0.025) = 2.0639`.",
+          "formula": ""
+        },
+        {
+          "label": "Step 2",
+          "content": "Apply formula: `X_bar +- t_(alpha/2) * S/sqrt(n) = 50 +- (2.0639)(8/sqrt(25))`",
+          "formula": "bar(X) +- t_{alpha/2} * S / sqrt(n)"
+        },
+        {
+          "label": "Result",
+          "content": "`46.698 <= mu <= 53.302`."
+        },
+        {
+          "label": "Note",
+          "content": "Interpreting this interval requires the assumption that the population you are sampling from is approximately a normal distribution (especially since n is only 25). This condition can be checked by creating a Normal probability plot or Boxplot."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Confidence Interval for Population Proportion",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Confidence Intervals for the Population Proportion, `pi`",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "An interval estimate for the population proportion (`pi`) can be calculated by adding an allowance for uncertainty to the sample proportion (p). Recall that the distribution of the sample proportion is approximately normal if the sample size is large, with standard deviation `sigma_p = sqrt(pi(1-pi)/n)`. We will estimate this with sample data: `sigma_p ~~ sqrt(p(1-p)/n)`."
+    },
+    {
+      "type": "heading",
+      "text": "Confidence Interval Endpoints",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "Upper and lower confidence limits for the population proportion are calculated with the formula: `p +- z_(alpha/2) * sqrt((p(1-p))/n)`, where `z_(alpha/2)` is the standard normal value for the level of confidence desired, p is the sample proportion, n is the sample size. Note: must have `np > 5` and `n(1-p) > 5`. Note: No student's t distribution for proportion questions. Always use Z distribution."
+    },
+    {
+      "type": "example",
+      "title": "Example — Left-Handed",
+      "steps": [
+        {
+          "label": "Given",
+          "content": "A random sample of 100 people shows that 25 are left-handed. Form a 95% confidence interval for the true proportion of left-handers.",
+          "formula": ""
+        },
+        {
+          "label": "Step 1",
+          "content": "`p = 25/100 = 0.25`. Apply formula: `p +- z_(alpha/2) * sqrt(p(1-p)/n)`",
+          "formula": "p +- z_{alpha/2} * sqrt((p(1-p))/n)"
+        },
+        {
+          "label": "Step 2",
+          "content": "Substitute: `0.25 +- 1.96 * sqrt(0.25 * 0.75 / 100)`",
+          "formula": "0.25 +- 1.96 * sqrt(0.25 * 0.75 / 100)"
+        },
+        {
+          "label": "Step 3",
+          "content": "Compute: `0.25 +- 1.96 * 0.0433 = 0.25 +- 0.0849`",
+          "formula": "0.25 +- 1.96 * 0.0433"
+        },
+        {
+          "label": "Result",
+          "content": "`0.1651 <= pi <= 0.3349`. We are 95% confident that the true percentage of left-handers in the population is between 16.51% and 33.49%. Although the interval from 0.1651 to 0.3349 may or may not contain the true proportion, 95% of intervals formed from samples of size 100 in this manner will contain the true proportion."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Determining Sample Size",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Determining Sample Size — For the Mean",
+      "level": 3
+    },
+    {
+      "type": "heading",
+      "text": "Sampling Error",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "The required sample size can be found to reach a desired margin of error (e) with a specified level of confidence `(1 - alpha)`. The margin of error is also called sampling error — the amount of imprecision in the estimate of the population parameter; the amount added and subtracted to the point estimate to form the confidence interval."
+    },
+    {
+      "type": "prose",
+      "content": "Starting from the CI formula: `e = z_(alpha/2) * sigma / sqrt(n)`. Solving for n gives: `n = z_(alpha/2)^2 * sigma^2 / e^2`."
+    },
+    {
+      "type": "prose",
+      "content": "To determine the required sample size for the mean, you must know: The desired level of confidence `(1 - alpha)`, which determines the critical value `z_(alpha/2)`; The acceptable sampling error, e; The standard deviation, `sigma`."
+    },
+    {
+      "type": "example",
+      "title": "Required Sample Size Example — Mean",
+      "steps": [
+        {
+          "label": "Given",
+          "content": "If `sigma = 45`, what sample size is needed to estimate the mean within `+-5` with 90% confidence?",
+          "formula": ""
+        },
+        {
+          "label": "Step 1",
+          "content": "For 90% confidence, `z_(alpha/2) = 1.645`. `e = 5`, `sigma = 45`.",
+          "formula": ""
+        },
+        {
+          "label": "Step 2",
+          "content": "Apply formula: `n = z_(alpha/2)^2 * sigma^2 / e^2`",
+          "formula": "n = (z_{alpha/2}^2 * sigma^2) / e^2"
+        },
+        {
+          "label": "Step 3",
+          "content": "Substitute: `n = (1.645)^2 * (45)^2 / 5^2 = 219.19`",
+          "formula": "n = (1.645)^2 * (45)^2 / 5^2"
+        },
+        {
+          "label": "Result",
+          "content": "The required sample size is n = 220 (Always round up)."
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "content": "If `sigma` is unknown: `sigma` can be estimated when using the required sample size formula. Use a value for `sigma` that is expected to be at least as large as the true `sigma`. Or select a pilot sample and estimate `sigma` with the sample standard deviation, S."
+    },
+    {
+      "type": "heading",
+      "text": "Determining Sample Size — For the Proportion",
+      "level": 3
+    },
+    {
+      "type": "prose",
+      "content": "Starting from the CI formula for proportion: `e = z_(alpha/2) * sqrt(pi(1-pi)/n)`. Solving for n gives: `n = z_(alpha/2)^2 * pi(1-pi) / e^2`."
+    },
+    {
+      "type": "example",
+      "title": "Required Sample Size Example — Proportion",
+      "steps": [
+        {
+          "label": "Given",
+          "content": "How large a sample would be necessary to estimate the true proportion defective in a large population within `+-3%`, with 95% confidence? (Assume a pilot sample yields `p = 0.12`)",
+          "formula": ""
+        },
+        {
+          "label": "Step 1",
+          "content": "For 95% confidence, `z_(alpha/2) = 1.96`. `e = 0.03`. `p = 0.12`, so use this to estimate `pi`.",
+          "formula": ""
+        },
+        {
+          "label": "Step 2",
+          "content": "Apply formula: `n = z_(alpha/2)^2 * pi(1-pi) / e^2`",
+          "formula": "n = (z_{alpha/2}^2 * pi(1-pi)) / e^2"
+        },
+        {
+          "label": "Step 3",
+          "content": "Substitute: `n = (1.96)^2 * (0.12)(1 - 0.12) / (0.03)^2 = 450.74`",
+          "formula": "n = (1.96)^2 * 0.12 * (1 - 0.12) / (0.03)^2"
+        },
+        {
+          "label": "Result",
+          "content": "So use n = 451 (always round up)."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Statistical Inference",
+      "level": 2
+    },
+    {
+      "type": "prose",
+      "content": "Statistical inference makes propositions about a population, using data drawn from the population with some form of sampling. Topics include testing hypotheses, setting confidence intervals for estimated mean values, and experiment design."
+    },
+    {
+      "type": "prose",
+      "content": "Types of questions and corresponding techniques:",
+      "table": {
+        "headers": [
+          "Type of Question",
+          "Examples",
+          "Variable Type",
+          "Technique"
+        ],
+        "rows": [
+          [
+            "Make an estimate about the population (Lecture 2)",
+            "What proportion of all HK adults support the death penalty? What is the average number of hours that students work each week?",
+            "Categorical variable / Quantitative variable",
+            "Confidence Interval (Z-value) / Confidence Interval (t-value or Z-value)"
+          ],
+          [
+            "Test a claim about the population (Lecture 3)",
+            "Do the majority of community college students qualify for federal student loans? Has the average birth weight in Kowloon decreased from 3,500 grams? Are teenage girls more likely to suffer from depression than teenage boys? In HKBU do female students have a higher average GPA than male students?",
+            "Categorical variable / Quantitative variable",
+            "Inference for One Proportion (Z-test) / Inference for Mean (Z-test or t-test)"
+          ],
+          [
+            "Compare two populations (Lecture 4)",
+            "Are teenage girls more likely to suffer from depression than teenage boys? In HKBU do female students have a higher average GPA than male students?",
+            "Categorical variable / Quantitative variable",
+            "Inference for Two Proportions (Z-test) / Inference for Means (t-test)"
+          ],
+          [
+            "Compare two related samples (Lecture 5)",
+            "Test if the average score on a math test for a group of students is different before and after receiving extra tutoring",
+            "Quantitative variable",
+            "The Paired Difference Test (t-test)"
+          ],
+          [
+            "Compare two variances (Lecture 5)",
+            "Test if the two variances of two datasets are different",
+            "Quantitative variable",
+            "F-test (Skip this)"
+          ],
+          [
+            "Examine the effect of single/multiple factors (Lecture 6)",
+            "Examine if three different golf clubs yield different distances. To examine the effect of gender (male/female) and diet (low-fat/high-fat) on cholesterol levels",
+            "Quantitative variable",
+            "One-way ANOVA (F-test) / Two-way ANOVA (F-test)"
+          ],
+          [
+            "Check for Independence (Lecture 7)",
+            "Test whether a coin is fair or not (flip 100 times, compare to 50 heads/50 tails). Determining if there is a relationship between the type of car someone drives and their political affiliation",
+            "Categorical variable",
+            "Chi-square test (Goodness of Fit) / Chi-square test (Test for independence)"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "heading",
+      "text": "Learning Path",
+      "level": 2
+    },
+    {
+      "type": "prose",
+      "content": "Data Types: Continuous and Categorical. Tests: Test of Means (Z-test, T-test, ANOVA), Test of Proportions (Z-test), Test of Variance (F-Test), Test of Independence (Chi-square Test). One Sample, Two Samples (Independent Samples, Paired Samples), 2+ Samples (Effects of Factors). Goodness of Fit Test, Test for Independence."
+    },
+    {
+      "type": "heading",
+      "text": "Tutorial Questions",
+      "level": 2
+    },
+    {
+      "type": "example",
+      "title": "Tutorial 1",
+      "steps": [
+        {
+          "label": "Problem",
+          "content": "This question is about credit card debt for the population of US households. The credit card balances of a sample of 70 households provided a mean credit card debt of $9,312 with a sample standard deviation of $4,007. Provide a 95% confidence interval estimate of the mean credit card debt for the population of US households. Assume this population to be normally distributed.",
+          "formula": ""
+        },
+        {
+          "label": "Step 1: Identify Formula",
+          "content": "This is a CI for a mean. Population `sigma` is unknown (we only have sample S), so use the t-distribution with `df = n - 1`.",
+          "formula": "`CI = X_bar +- t_(alpha/2) * S/sqrt(n)`"
+        },
+        {
+          "label": "Step 2: Critical Value",
+          "content": "`df = 70 - 1 = 69`. For 95% confidence, `alpha/2 = 0.025`. From t-table: `t_(0.025, 69) ~~ 1.994`.",
+          "formula": ""
+        },
+        {
+          "label": "Step 3: Margin of Error",
+          "content": "",
+          "formula": "`ME = 1.994 * 4007/sqrt(70) = 1.994 * 479.2 = 955.5`"
+        },
+        {
+          "label": "Step 4: Confidence Interval",
+          "content": "",
+          "formula": "`CI = 9312 +- 955.5 = (8356.5, 10267.5)`"
+        },
+        {
+          "label": "Interpretation",
+          "content": "We are 95% confident that the true mean credit card debt for all US households is between $8,356.50 and $10,267.50."
+        }
+      ]
+    },
+    {
+      "type": "example",
+      "title": "Tutorial 2",
+      "steps": [
+        {
+          "label": "Problem",
+          "content": "A national survey of 900 women golfers was conducted to learn how women golfers view their treatment at golf courses in United States. The survey found that 396 of the women golfers were satisfied with the availability of tee times. Develop a 95% confidence interval estimate for the proportion of the population of women golfers satisfied with the availability of tee times.",
+          "formula": ""
+        },
+        {
+          "label": "Step 1: Identify Formula",
+          "content": "This is a CI for a proportion. Use the Z-distribution.",
+          "formula": "`CI = p +/- z_(alpha/2) * sqrt(p(1-p)/n)`"
+        },
+        {
+          "label": "Step 2: Sample Proportion",
+          "content": "",
+          "formula": "`p = 396/900 = 0.44`"
+        },
+        {
+          "label": "Step 3: Critical Value",
+          "content": "For 95% confidence: `Z_(0.025) = 1.96`.",
+          "formula": ""
+        },
+        {
+          "label": "Step 4: Margin of Error",
+          "content": "",
+          "formula": "`ME = 1.96 * sqrt(0.44 * 0.56 / 900) = 1.96 * sqrt(0.2464/900) = 1.96 * 0.0165 = 0.0324`"
+        },
+        {
+          "label": "Step 5: Confidence Interval",
+          "content": "",
+          "formula": "`CI = 0.44 +- 0.0324 = (0.4076, 0.4724)`"
+        },
+        {
+          "label": "Interpretation",
+          "content": "We are 95% confident that the true proportion of women golfers satisfied with tee time availability is between 40.8% and 47.2%."
+        }
+      ]
+    },
+    {
+      "type": "example",
+      "title": "Tutorial 3",
+      "steps": [
+        {
+          "label": "Problem",
+          "content": "Suppose the survey director wants to estimate the population proportion with a margin of error of 0.025 at 95% confidence. How large of a sample size is needed to meet the required precision? (A previous sample of similar units yielded 0.44 for the sample proportion.)",
+          "formula": ""
+        },
+        {
+          "label": "Step 1: Formula",
+          "content": "Rearrange the margin of error formula to solve for n.",
+          "formula": "`n = (Z_(alpha/2))^2 * p(1-p) / e^2`"
+        },
+        {
+          "label": "Step 2: Substitute Values",
+          "content": "`Z_(0.025) = 1.96`, `p = 0.44`, `e = 0.025`.",
+          "formula": "`n = (1.96)^2 * 0.44 * 0.56 / (0.025)^2\n= 3.8416 * 0.2464 / 0.000625\n= 0.9466 / 0.000625\n= 1514.5`"
+        },
+        {
+          "label": "Step 3: Round Up",
+          "content": "Always round up to the next whole number for sample size.",
+          "formula": "n = 1515"
+        },
+        {
+          "label": "Interpretation",
+          "content": "A sample of at least 1,515 women golfers is needed to estimate the proportion within `+-0.025` at 95% confidence, using the prior estimate of `p = 0.44`."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Lecture Summary",
+      "level": 2
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Topic",
+        "Key Points"
+      ],
+      "rows": [
+        [
+          "CI for `mu` (`sigma` known)",
+          "`X_bar +- z_(alpha/2) * sigma/sqrt(n)`. Use z-distribution."
+        ],
+        [
+          "CI for `mu` (`sigma` unknown)",
+          "`X_bar +- t_(alpha/2) * S / sqrt(n)`. Use t-distribution with `df = n-1`."
+        ],
+        [
+          "CI for proportion",
+          "`p +- z_(alpha/2) * sqrt(p(1-p)/n)`. Always use z-distribution."
+        ],
+        [
+          "Sample Size (mean)",
+          "`n = (z_{alpha/2}^2 * sigma^2) / e^2. Always round up.`"
+        ],
+        [
+          "Sample Size (proportion)",
+          "`n = (z_{alpha/2}^2 * pi(1-pi)) / e^2. Always round up.`"
+        ]
+      ]
+    }
+  ]
+}

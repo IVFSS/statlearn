@@ -1,0 +1,111 @@
+[
+  {
+    "id": "l02-mcq-1",
+    "type": "mcq",
+    "questionText": "What does the Central Limit Theorem state?",
+    "topicTags": ["sampling", "central-limit-theorem"],
+    "difficulty": 1,
+    "timeEstimateSeconds": 60,
+    "explanationCorrect": "The CLT states that for a large enough sample size (n ≥ 30), the sampling distribution of the sample mean is approximately normal regardless of the population distribution shape.",
+    "explanationIncorrect": "The CLT is about the distribution of sample means approaching normality, not about individual observations.",
+    "hints": [
+      { "level": 1, "text": "Think about what happens to the distribution of sample means as n grows." },
+      { "level": 2, "text": "The CLT applies to sample means, not individual data points." }
+    ],
+    "config": {
+      "options": [
+        "The sampling distribution of the sample mean approaches normality as n increases, regardless of population shape",
+        "All data must be normally distributed to perform inference",
+        "The sample mean always equals the population mean",
+        "The standard deviation of the sample equals the population standard deviation"
+      ],
+      "correctIndex": 0,
+      "distractorExplanations": [
+        "",
+        "Normality of individual data is not required when n is large.",
+        "The sample mean estimates μ but is almost never exactly equal to it.",
+        "Sample standard deviation s estimates σ but has sampling variability."
+      ]
+    }
+  },
+  {
+    "id": "l02-numerical-1",
+    "type": "numerical",
+    "questionText": "A population has μ = 50 and σ = 12. For a sample of n = 36, what is the standard error of the mean? (Round to 2 decimal places)",
+    "topicTags": ["sampling", "standard-error"],
+    "difficulty": 2,
+    "timeEstimateSeconds": 60,
+    "explanationCorrect": "Standard error = σ/√n = 12/√36 = 12/6 = 2.00.",
+    "hints": [
+      { "level": 1, "text": "The standard error formula is σ divided by the square root of n." }
+    ],
+    "config": {
+      "correctValue": 2,
+      "tolerance": 0.01,
+      "unit": ""
+    }
+  },
+  {
+    "id": "l02-numerical-2",
+    "type": "numerical",
+    "questionText": "A population has μ = 100 and σ = 15. For a sample of n = 49, what is P(X̄ > 103)? (Round to 4 decimal places)",
+    "topicTags": ["sampling", "central-limit-theorem"],
+    "difficulty": 3,
+    "timeEstimateSeconds": 90,
+    "explanationCorrect": "SE = 15/√49 = 15/7 = 2.1429. Z = (103 - 100)/2.1429 = 1.40. P(Z > 1.40) = 1 - 0.9192 = 0.0808.",
+    "hints": [
+      { "level": 1, "text": "First compute the standard error, then find the Z-score." },
+      { "level": 2, "text": "SE = 15/√49 ≈ 2.1429, then Z = (103-100)/2.1429." }
+    ],
+    "config": {
+      "correctValue": 0.0808,
+      "tolerance": 0.001,
+      "unit": ""
+    }
+  },
+  {
+    "id": "l02-mcq-2",
+    "type": "mcq",
+    "questionText": "Which sampling method divides the population into groups and samples proportionally from each?",
+    "topicTags": ["sampling", "sampling-methods"],
+    "difficulty": 1,
+    "timeEstimateSeconds": 60,
+    "explanationCorrect": "Stratified sampling divides the population into strata (subgroups) and takes a random sample from each stratum in proportion to its size.",
+    "explanationIncorrect": "Cluster sampling selects entire clusters, while stratified samples from each group.",
+    "hints": [
+      { "level": 1, "text": "The key is sampling FROM each group, not selecting entire groups." }
+    ],
+    "config": {
+      "options": [
+        "Stratified sampling",
+        "Cluster sampling",
+        "Systematic sampling",
+        "Simple random sampling"
+      ],
+      "correctIndex": 0,
+      "distractorExplanations": [
+        "",
+        "Cluster sampling randomly selects entire clusters, not individuals from each.",
+        "Systematic sampling selects every kth individual after a random start.",
+        "Simple random sampling gives every individual an equal chance without grouping."
+      ]
+    }
+  },
+  {
+    "id": "l02-numerical-3",
+    "type": "numerical",
+    "questionText": "A population proportion is π = 0.35. For a sample of n = 200, what is the standard error of the proportion? (Round to 4 decimal places)",
+    "topicTags": ["sampling", "proportion"],
+    "difficulty": 2,
+    "timeEstimateSeconds": 60,
+    "explanationCorrect": "SE = √(π(1-π)/n) = √(0.35 × 0.65 / 200) = √(0.2275/200) = √0.0011375 = 0.0337.",
+    "hints": [
+      { "level": 1, "text": "Use the formula SE = √(π(1-π)/n)." }
+    ],
+    "config": {
+      "correctValue": 0.0337,
+      "tolerance": 0.001,
+      "unit": ""
+    }
+  }
+]

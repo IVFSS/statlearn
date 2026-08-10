@@ -1,0 +1,938 @@
+COMP1016 - Mathematical Methods for Business Computing
+INDEPENDENCE (CHI-SQUARE) TEST
+
+BY DR. WILSON YU
+2024-25 2ND SEMESTER
+
+Lecture 7's Learning Objectives
+The chi-square goodness of fit test is used to test whether
+the frequency distribution of a categorical variable is different from your expectations.
+The chi-square test of independence is used to test whether
+two categorical variables are related to each other
+Categorical Data Analysis
+
+Goodness of Fit Test
+Chi-square test
+
+Test of Independence
+Chi-square test
+2
+
+Section 1
+
+Goodness of Fit Test
+
+Recall Contingency Tables
+Contingency Tables Useful in situations involving multiple population proportions Used to classify sample observations according to two or more
+characteristics, also called a cross-classification table.
+Left-Handed vs. Gender Dominant Hand: Left vs. Right Gender: Male vs. Female
+
+ 2 categories for each variable, so
+
+called a 2 x 2 table
+
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+4
+
+Contingency Table Example
+(continued)
+Sample results organized in a contingency table:
+
+sample size = n = 300:
+120 Females, 12 were left handed
+180 Males, 24 were left handed
+
+Hand Preference Gender Left Right
+
+Female 12
+
+108 120
+
+Male
+
+24
+
+156 180
+
+36
+
+264 300
+
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+5
+
+2 Test for the Difference Between Two Proportions
+
+H0: 1 = 2 (Proportion of females who are left handed is equal to the proportion of males who are left handed)
+H1: 1  2 (The two proportions are not the same ­ hand preference is not independent of gender)
+If H0 is true, then the proportion of left-handed females should be the same as the proportion of left-handed males
+The two proportions above should be the same as the proportion of left-handed people overall
+
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+6
+
+The Chi-Square Test Statistic
+
+The Chi-square test statistic is:
+
+where:
+
+  2 = STAT
+
+( f - f )2
+
+o
+
+e
+
+f
+
+all cells
+
+e
+
+fo = observed frequency in a particular cell fe = expected frequency in a particular cell if H0 is true
+
+ 2 for the 2 x 2 case has 1 degree of freedom
+STAT
+
+Assumption: 1. Each observation should be independent of the others. 2. Each cell in the contingency table has expected frequency of at least 5 3. The groups of the categorical variables must be mutually exclusive
+7
+
+Decision Rule
+
+The  S2TATtest statistic approximately follows a chi-squared distribution
+with one degree of freedom
+
+Decision Rule:
+
+If
+
+
+
+2 STAT
+
+
+
+
+
+2 
+
+, reject H0,
+
+otherwise, do not reject
+
+
+
+H0
+
+0
+Do not
+
+Reject H0
+
+
+
+reject H0
+
+2
+
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+8
+
+Computing the Average Proportion
+
+The average p = X1 + X2 = X
+
+proportion is:
+
+n1 + n2 n
+
+120 Females, 12 were left handed
+180 Males, 24 were left handed
+
+Here:
+p = 12 + 24 = 36 = 0.12 120 + 180 300
+
+i.e., of all the children the proportion of left handers is 0.12, that is, 12%
+
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+9
+
+Finding Expected Frequencies
+To obtain the expected frequency for left handed females, multiply the average proportion left handed (p) by the total number of females
+To obtain the expected frequency for left handed males, multiply the average proportion left handed (p) by the total number of males
+
+If the two proportions are equal, then P(Left Handed | Female) = P(Left Handed | Male) = .12
+
+i.e., we would expect (.12)(120) = 14.4 females to be left handed (.12)(180) = 21.6 males to be left handed
+
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+10
+
+Observed vs. Expected Frequencies
+
+Gender Female
+Male
+
+Hand Preference
+
+Left
+
+Right
+
+Observed = 12 Observed = 108 120
+Expected = 14.4 Expected = 105.6
+
+Observed = 24 Observed = 156 180
+Expected = 21.6 Expected = 158.4
+
+36
+
+264
+
+300
+
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+11
+
+The Chi-Square Test Statistic
+
+Hand Preference
+
+Gender
+
+Left
+
+Right
+
+Female
+
+Observed = 12 Expected = 14.4
+
+Observed = 108 120
+Expected = 105.6
+
+Male
+
+Observed = 24 Expected = 21.6
+
+Observed = 156 180
+Expected = 158.4
+
+36
+
+264
+
+300
+
+The test statistic is:
+
+ 
+
+2 STAT
+
+=
+all cells
+
+(f
+o
+
+- f )2
+e
+fe
+
+= (12 - 14.4)2 + (108 - 105.6)2 + (24 - 21.6)2 + (156 - 158.4)2 = 0.7576
+
+14.4
+
+105.6
+
+21.6
+
+158.4
+
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+12
+
+Decision Rule
+
+The test statistic is  2 = 0.7576;  2 with 1 d.f. = 3.841
+
+STAT
+
+0.05
+
+0.05
+
+0
+
+Do not
+
+Reject H0
+
+reject H0 20.05 = 3.841
+
+Decision Rule:
+
+If
+
+
+
+2 STAT
+
+> 3.841, reject H0, otherwise, do
+
+not reject H0
+
+Here,
+
+2
+STAT
+
+=
+
+0.7576<
+
+
+
+2 0.05
+
+=
+
+3.841,
+
+so we do not reject H0 and  conclude that there is not
+
+sufficient evidence that the
+
+two proportions are different
+
+at  = 0.05
+
+13
+
+Chi-square table
+
+2 Test for Differences Among More Than Two Proportions
+Extend the 2 test to the case with more than two independent populations:
+H0: 1 = 2 = ... = c H1: Not all of the j are equal (j = 1, 2, ..., c)
+
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+15
+
+The Chi-Square Test Statistic
+
+The Chi-square test statistic is:
+
+Where:
+
+  2 = STAT
+
+( fo - fe)2 f
+
+all cells
+
+e
+
+fo = observed frequency in a particular cell of the 2 x c table fe = expected frequency in a particular cell if H0 is true
+
+ 2 for the 2 x c case has (2 - 1)(c - 1) = c - 1 degrees of freedom
+STAT
+
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+16
+
+Computing the Overall Proportion
+
+The overall proportion is:
+
+p=
+
+X1 + X2 +  + Xc n1 + n2 +  + nc
+
+=
+
+X n
+
+Expected cell frequencies for the c categories are calculated as in the 2 x 2 case, and the decision rule is the same:
+
+Decision Rule:
+
+If
+
+
+
+2 STAT
+
+ 2, reject H0,
+
+otherwise, do not reject H0
+
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+Where
+
+
+
+2 
+
+is
+
+from
+
+the
+
+chi-squared
+
+distribution with c ­ 1 degrees of
+
+freedom
+
+17
+
+Section 2
+
+Test for Independence
+
+2 Test of Independence
+Similar to the 2 test for equality of more than two proportions, but extends the concept to contingency tables with r rows and c columns
+H0: The two categorical variables are independent (i.e., there is no relationship between them)
+H1: The two categorical variables are dependent (i.e., there is a relationship between them)
+
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+19
+
+2 Test of Independence
+
+The Chi-square test statistic is:
+
+(continued)
+
+( f - f )2
+
+  2 = STAT all cells
+
+oe
+f
+e
+
+n where:
+
+fo = observed frequency in a particular cell of the r x c table fe = expected frequency in a particular cell if H0 is true
+
+
+
+2 STAT
+
+for the
+
+r x c case
+
+has
+
+(r -1)(c -1) degrees of freedom
+
+Assumption: 1. Each observation should be independent of the others. 2. The groups of the categorical variables must be mutually exclusive 3. Each cell in BASIC BUSINESS STATISTICS, 11E © 2t0h0e9 PRcENoTInCEt-HinALgL, IeNCn.. cy table has expected frequency of at least 5. Hence,
+the test statistic follows a chi-square distribution
+20
+
+Expected Cell Frequencies
+
+Expected cell frequencies:
+
+fe
+
+=
+
+row
+
+total
+
+
+
+column n
+
+total
+
+Where: row total = sum of all frequencies in the row column total = sum of all frequencies in the column n = overall sample size
+
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+21
+
+Decision Rule
+
+The decision rule is
+
+If
+
+
+
+2 STAT
+
+
+
+2
+
+
+, reject H0,
+
+otherwise, do not reject H0
+
+Where
+
+
+
+2 
+
+is from the chi-squared distribution
+
+with (r ­ 1)(c ­ 1) degrees of freedom
+
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+22
+
+Meal Plan Example
+
+The meal plan selected by 200 students is shown below:
+
+Class Number of meals per week Standing 20/week 10/week none
+
+Fresh.
+
+24
+
+32
+
+14
+
+Soph.
+
+22
+
+26
+
+12
+
+Junior
+
+10
+
+14
+
+6
+
+Senior
+
+14
+
+16
+
+10
+
+Total
+
+70
+
+88
+
+42
+
+The hypothesis to be tested is:
+
+Total 70 60 30 40 200
+
+H0: Meal plan and class standing are independent (i.e., there is no relationship between them)
+
+H1: Meal plan and class standing are dependent
+
+(i.e., there is a relationship between them)
+
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+23
+
+Meal Plan Example: Expected Cell
+
+Frequencies
+
+Observed:
+
+(continued)
+
+Number of meals
+
+Class
+
+per week
+
+Standing 20/wk 10/wk none
+
+Fresh.
+
+24
+
+32
+
+14
+
+Total 70
+
+Expected cell frequencies if H0 is true:
+
+Soph. Junior Senior
+
+22
+
+26
+
+10
+
+14
+
+14
+
+16
+
+12
+
+60
+
+6
+
+30
+
+10
+
+40
+
+Number of meals
+
+Class
+
+per week
+
+Standing 20/wk 10/wk none
+
+Total
+
+Total
+
+70
+
+88
+
+42 200 Fresh.
+
+24.5 30.8 14.7
+
+70
+
+Example for one cell:
+
+fe
+
+=
+
+row
+
+total
+
+ column n
+
+total
+
+Soph.
+
+21.0 26.4 12.6 60
+
+Junior
+
+10.5 13.2 6.3
+
+30
+
+Senior
+
+14.0 17.6 8.4
+
+40
+
+= 30  70 = 10.5 200
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+Total
+
+70
+
+88
+
+42
+
+200
+
+24
+
+Meal Plan Example: The Test Statistic
+(continued)
+
+The test statistic value is:
+
+  2 = STAT
+
+( fo - fe )2 f
+
+all cells
+
+e
+
+= ( 24 - 24.5 )2 + ( 32 - 30.8 )2 +  + (10 - 8.4 )2 = 0.709
+
+24.5
+
+30.8
+
+8.4
+
+
+
+2 0.05
+
+=
+
+12.592
+
+from
+
+the
+
+chi-squared
+
+distribution
+
+with (4 ­ 1)(3 ­ 1) = 6 degrees of freedom
+
+25
+
+Meal Plan Example: Decision and Interpretation
+
+(continued)
+
+The test statistic is
+
+
+
+2 STAT
+
+= 0.709;
+
+
+
+2 0.05
+
+with
+
+6
+
+d.f. = 12.592
+
+Decision Rule:
+
+If
+
+
+
+2 STAT
+
+>
+
+12.592,
+
+reject
+
+H0,
+
+otherwise,
+
+do
+
+not reject H0
+
+0.05
+
+0
+
+Do not
+
+Reject H0
+
+reject H0 20.05=12.592
+
+BASIC BUSINESS STATISTICS, 11E © 2009 PRENTICE-HALL, INC..
+
+H2ere, STAT = 0.709 <
+
+2 0.05= 12.592,
+
+
+
+so do not reject H0 Conclusion: there is not sufficient
+
+evidence that meal plan and class
+
+standing are related at  = 0.05
+
+26
+
+Section 3 Chi-square Test and ANOVA
+
+Confusion between Chi-square Test and ANOVA
+A chi-squared test is used to help determine if observed results are in line with expected results.
+
+ONE-WAY ANOVA
+
+CHI-SQUARE TEST
+
+at least one categorical variable and one continuous dependent variable
+
+Distribution (i.e. proportion) of Categorical Data
+
+Test statistic is F value.
+determine if the mean of treatment group 1 is different from the mean of treatment
+group 2
+
+Test statistic is Chi-square value.
+determine if observed results are in line with expected results
+
+28
+
+Example A and B
+Example A: Suppose a basketball trainer wants to know if three different training techniques lead to different mean jump height among his players.
+To test this, he should use a one-way ANOVA because he is analyzing one categorical variable (training technique) and one continuous dependent variable (jump height).
+Example B: Suppose an economist wants to determine if the proportion of residents who support a certain law differ between the three cities.
+To test this, he should use a Chi-Square Goodness of Fit Test because he is only analyzing the distribution of one categorical variable.
+29
+
+Parametric Tests (L3 to L6)
+Parametric tests (L3 to L6) apply on the cases that the population parameters information are known (usually normal distribution), from which the samples are drawn. They involves parameters such as mean,
+proportion and standard deviation.
+Examples: Z-test on mean, proportion, t-test on mean value, F-test and ANOVA.
+Non-parametric tests (L7 to L8) apply to cases where assumptions of parametric tests are not met (not normal distribution, not involving mean
+and standard deviation)
+Examples: In Lecture 7, Chi-square Test compares "frequencies" and it applies to any distribution. In Lecture 8, Wilcoxon Rank Sum Test and
+Kruskal-Wallis Rank Test look into ranks and median values.
+
+Tutorial 1
+
+Question
+
+H0 and H1
+
+Scott Marketing research has identified that the market for product X is shared by three companies: A, B and C. Company C plans to introduce a new and improved product to replace its current entry in the market. It wants Scott Marketing research to determine whether the new product will alter the market share for the three companies. Using the historical market shares, we have a multinomial probability distribution with PA = 0.3, PB = 0.5, PC = 0.2
+
+It conducts a sample study using a consumer panel of 200 customers. Below is the result. Run a test using 0.05 level of significance to determine if the new product change the market share.
+
+Tutorial 2
+
+Question
+A sample of 200 beer drinkers is taken. The sample result is summarised in the following table. Test if beer preference is independent of gender.
+
+H0 and H1
+
+Statistical Inference Questions
+
+Questions
+
+What test to use?
+
+Do the majority of community college students qualify for federal student loans?
+
+if you had a sample of data from rolling a dice and wanted to determine whether it followed a uniform distribution
+
+In HKBU do female students have a higher average GPA than male students?
+
+Test whether a coin is fair or not. Flip the coin 100 times. Then compare these results to the expected outcome of 50 heads and 50 tails.
+Determine if there is a relationship between the type of car someone drives and their political affiliation
+
+H0 and H1
+
+33
+
+Statistical Inference Questions
+
+Questions
+Suppose an economist wants to determine if the proportion of residents who support a certain law differ between the three cities.
+Test if the average score on a math test for a group of students is different before and after receiving extra tutoring
+
+What test to use?
+
+H0 and H1
+
+Determine if there is a relationship between gender and political affiliation
+
+Examine if two different golf clubs yield different distances. Maybe one golf club can produce very long distances.
+
+To examine the effect of gender (male/female) and diet (low-fat/high-fat) on cholesterol levels,
+
+34
+
+What test to use? What assumptions to take? Degree of freedom?
+
+Test of Means
+
+One sample (if unknown popul. s.d.)
+One sample (if known popul.
+s.d.)
+Two independent
+samples
+Two paired samples
+
+Continuous
+
+Three samples
+
+Data Types
+
+Categorical
+
+Test of Proportions
+Test of Variance
+Test of Independence
+Goodness of Fit
+
+What assumptions to take?
+
+Data Types
+
+Continuous Categorical
+
+Test of Means
+Test of Proportions
+Test of Variance Test for Independence Goodness of
+Fit
+
+One sample (if unknown popul. s.d.)
+One sample (if known popul.
+s.d.)
+Two independent
+samples
+Two paired samples
+Three or more independent
+samples
+
+Skip this.
+
+

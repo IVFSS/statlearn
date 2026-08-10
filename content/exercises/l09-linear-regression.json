@@ -1,0 +1,71 @@
+[
+  {
+    "id": "l09-mcq-1",
+    "type": "mcq",
+    "questionText": "What does the R² value represent in linear regression?",
+    "topicTags": ["r-squared", "regression"],
+    "difficulty": 1,
+    "timeEstimateSeconds": 60,
+    "explanationCorrect": "R² represents the proportion of variance in the dependent variable that is predictable from the independent variable(s).",
+    "explanationIncorrect": "R² measures how well the regression model fits the data, specifically the proportion of variance explained.",
+    "hints": [
+      { "level": 1, "text": "R² ranges from 0 to 1. What does 1 mean?" },
+      { "level": 2, "text": "Think about how much of the variation in Y is explained by X." }
+    ],
+    "config": {
+      "options": [
+        "The proportion of variance in Y that is predictable from X",
+        "The correlation between X and Y",
+        "The slope of the regression line",
+        "The y-intercept of the regression line"
+      ],
+      "correctIndex": 0,
+      "distractorExplanations": [
+        "",
+        "This is the correlation coefficient r, not R².",
+        "This is the slope coefficient β₁, not R².",
+        "This is the intercept β₀, not R²."
+      ]
+    }
+  },
+  {
+    "id": "l09-numerical-1",
+    "type": "numerical",
+    "questionText": "If the total sum of squares (SST) is 100 and the regression sum of squares (SSR) is 75, what is R²?",
+    "topicTags": ["r-squared", "sum-of-squares"],
+    "difficulty": 2,
+    "timeEstimateSeconds": 60,
+    "explanationCorrect": "R² = SSR/SST = 75/100 = 0.75, meaning 75% of the variance in Y is explained by the model.",
+    "hints": [
+      { "level": 1, "text": "R² = SSR/SST" }
+    ],
+    "config": {
+      "correctValue": 0.75,
+      "tolerance": 0.01,
+      "unit": ""
+    }
+  },
+  {
+    "id": "l09-formula-match-1",
+    "type": "formula-match",
+    "questionText": "Which formula represents the least squares estimate of the slope in simple linear regression?",
+    "topicTags": ["slope", "least-squares"],
+    "difficulty": 2,
+    "timeEstimateSeconds": 90,
+    "explanationCorrect": "The slope is estimated as the covariance of X and Y divided by the variance of X.",
+    "hints": [
+      { "level": 1, "text": "The slope measures how much Y changes per unit change in X." },
+      { "level": 2, "text": "Think about the ratio of how X and Y vary together." }
+    ],
+    "config": {
+      "scenario": "Estimating the slope of the least squares regression line for simple linear regression.",
+      "options": [
+        { "id": "slope", "latex": "\\hat{\\beta}_1 = \\frac{\\sum(x_i - \\bar{x})(y_i - \\bar{y})}{\\sum(x_i - \\bar{x})^2}", "label": "Slope estimate" },
+        { "id": "intercept", "latex": "\\hat{\\beta}_0 = \\bar{y} - \\hat{\\beta}_1 \\bar{x}", "label": "Intercept estimate" },
+        { "id": "r-squared", "latex": "R^2 = 1 - \\frac{SSE}{SST}", "label": "R² formula" },
+        { "id": "standard-error", "latex": "SE(\\hat{\\beta}_1) = \\sqrt{\\frac{MSE}{\\sum(x_i - \\bar{x})^2}}", "label": "Standard error of slope" }
+      ],
+      "correctId": "slope"
+    }
+  }
+]
